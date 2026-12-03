@@ -60,6 +60,16 @@ def features(b, mu):
     F[~np.isfinite(F)] = 0
     return F                                                                    # (n_feat, L, P)
 
+def fire_mask(b):
+    """INTERIM physics FIRE layer (Hades 2026-12-03), NOT the official v0 product.
+    MODIS-style: absolute 3.9um / 11um tests, or a hot 3.9um pixel that stands out from its 11um BT and from
+    its 15x15 neighbourhood. BT11 > 285 K excludes sunlit cold cloud tops (they reach ~336 K at 3.9um)."""
+    bt39, bt11 = b[30], b[47]
+    ctx = ndi.median_filter(bt39, 15)
+    absolute = (bt39 > 360) | (bt11 > 320)
+    context = (bt39 > 330) & (bt39 - bt11 > 25) & (bt11 > 285) & (bt39 - ctx > 15)
+    return absolute | context
+
 def blue_excess(b):
     """Dark-target idea: smoke is ~transparent at 2.16um, so 2.16um shows the ground. For clear land blue follows
     2.16um; thin smoke ADDS blue. Excess = r046 - (A*r216 + B), line fit per track on the lower quartile of blue
