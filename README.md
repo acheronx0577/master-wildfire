@@ -4,14 +4,15 @@ Private checkpoint repo for the MASTER wildfire project. We use NASA MASTER airb
 
 The working tree lives at `/workspace/master-fire/` on the project machine. This repository is a lean checkpoint: code, pins, manifests, logs, and figures. It does **not** contain raw granules, model weights, or large rasters.
 
-Checkpoint 1 (`cp1-gpu-inference`) is **Phase 1 setup + frozen GPU inference on all 19 tracks of 26-681-00 + result figures**. Phase 3 (a new cluster-to-class mapping and toggleable layers) is in progress in the working tree and is **not** in this checkpoint.
+Checkpoint 1 (`cp1-gpu-inference`) is **Phase 1 setup + frozen GPU inference on all 19 tracks of 26-681-00 + result figures**. Checkpoint 2 (`cp2-layers4-v0`) adds the **provisional v0 four-layer map** (LAND, FIRE, SMOKE, CLOUD), the cluster-to-class table, overview figures, and a simple HTML viewer with on/off toggles. Later v1 work and anything under `phase3/` stay out of this repo until they are frozen. The public website (`wildfire-showcase`) is a separate project and is never copied here.
 
 See `STATUS.md` for the current summary and `RESULTS.md` for the technical log.
 
 ## What works, and what does not
 
 - **Fire looks good.** On the Aug 11 flight, the model's fire pixels line up with the glowing fire front in every track (about 12 pixels on track 16 up to about 38,000 on track 10). GPU and CPU outputs on the test crop differ on only 3 of 884,069 pixels. This is not yet checked against independent ground-truth fire maps.
-- **Smoke is broken.** The original 2019 FIREX cluster-to-label table calls 98–100% of every Sand Creek track smoke, including clear green land. Fixing that mapping is Phase 3.
+- **Smoke from the 2019 table is broken.** The original FIREX cluster-to-label list calls 98–100% of every Sand Creek track smoke, including clear green land.
+- **v0 four-layer map is provisional.** A new cluster-to-class table labels LAND, FIRE, SMOKE, and CLOUD from spectral rules plus the upstream fire list. Thresholds were picked from the data and are not expert-validated. Cluster-level labels can mix thin smoke with land. Phase 3 expert spots are meant to replace this.
 
 ## Pinned versions
 
@@ -104,16 +105,23 @@ The 19-track GPU pipeline is `vast_run_26-681-00/scripts/run_all.sh` (chunked fr
 
 ## Figures in this checkpoint
 
-All under `figures/`, built by `figures/src/make_figures.py` (numbers also in `figures/figure_stats.json`):
+Fire-tracking figures under `figures/`, built by `figures/src/make_figures.py` (numbers also in `figures/figure_stats.json`):
 
 - `overview.png` — all 19 tracks, fire in red
 - `closeup_track09.png`, `closeup_track10.png`, `closeup_track11.png`
 - `smoke_problem.png` — upstream mapping calling nearly everything smoke
 - `parity.png` — GPU vs CPU check
 
+Four-layer v0 (LAND / FIRE / SMOKE / CLOUD), provisional:
+
+- `figures/layers4_overview.png`, `figures/layers4_track11.png`
+- Mapping table and counts: `vast_run_26-681-00/layers4/cluster_to_class4_v0.json`, `class4_pixel_counts.json`
+- Build scripts: `vast_run_26-681-00/layers4/src/`
+- Toggleable viewer: `vast_run_26-681-00/viewer/index.html` (open locally; per-track `.tif` masks are not in git)
+
 ## How to make the next checkpoint
 
-The working tree at `/workspace/master-fire` is not a git repo. Phase 3 work may appear under `phase3/` there; leave it out until that work is ready to freeze.
+The working tree at `/workspace/master-fire` is not a git repo. Leave `phase3/`, any `*_v1*` / `*-v1*` files, per-track `.tif` masks, and `/workspace/wildfire-showcase` out until they are ready to freeze in their own place.
 
 1. Get an explicit OK from Hades (one change per commit; no commit/push without OK).
 2. On the project machine:
@@ -129,4 +137,4 @@ git tag cpN-<slug>
 git push origin main --tags
 ```
 
-`./sync.sh` copies scripts, patches, env locks, manifests, inventories, logs, QA previews under 2 MB, official figures, and selected Vast-run logs/stats. It does **not** overwrite `README.md`, `.gitignore`, or `sync.sh`, and it never writes back to `/workspace/master-fire`.
+`./sync.sh` copies scripts, patches, env locks, manifests, inventories, logs, QA previews under 2 MB, official figures (including `layers4_*.png`), the v0 four-layer table and source, the viewer if it is under ~5 MB, and selected Vast-run logs/stats. It skips `phase3/`, `*_v1*` files, rasters, and the showcase site. It does **not** overwrite `README.md`, `.gitignore`, or the sync scripts, and it never writes back to `/workspace/master-fire`.

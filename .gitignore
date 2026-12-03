@@ -34,10 +34,18 @@ phase3/
 # Vast run products that do not belong in a source checkpoint
 vast_run_26-681-00/ingest/
 vast_run_26-681-00/runs/
-vast_run_26-681-00/layers4/
-vast_run_26-681-00/viewer/
+# Per-track class/mask rasters stay out; v0 table, src, and viewer are committed
+vast_run_26-681-00/layers4/tracks/
 vast/parity/*.tif
 vast_run_26-681-00/parity_box/*.tif
+
+# v1 work in progress (checkpoint includes v0 only).
+# Do not use a bare *v1* glob — that would also match MASTER ...V01... granule names.
+**/*_v1*
+**/*-v1*
+
+# The website is a separate repo; never checkpoint it here
+wildfire-showcase/
 
 # Secrets and keys (never commit)
 .env
