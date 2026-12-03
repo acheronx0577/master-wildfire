@@ -132,3 +132,13 @@ Median blue excess over the same ground on all 19 passes (warm, no water signal)
 
 ## Whole-flight run (`code/predict_all.py`)
 All 19 tracks: class maps on the raw swath grid with lat/lon in `out/final/tNN_classes.npz`, plus `out/final/summary.json` and `out/final/flight_contact_sheet.png`. Low-confidence pixels (< 0.6) are 0.3–1.4 % per track. FIRE is not produced; it stays the official v0 product.
+
+## Fire layer decision (Hades, 2026-12-03)
+The official v0 fire rasters cannot be used because their grid's georeference is lost. **Use a physics hot-pixel mask as an interim FIRE layer.** It is labelled "interim, not official v0" in every output. This relaxes the "FIRE frozen to v0" rule until the v0 GeoTIFFs with georeference turn up.
+- Implemented in `selflearn.fire_mask`, modelled on MODIS:
+  - absolute: BT3.9 > 360 K or BT11 > 320 K;
+  - contextual: BT3.9 > 330 K, BT3.9 − BT11 > 25 K, BT11 > 285 K, and more than 15 K above the 15×15 median.
+- B31 is usable at the hot end (1 pixel at its maximum on track 09). B32 saturates near 484 K, so it is not used.
+- Sunlit cold cloud tops reach ~336 K at 3.9 µm; the BT11 > 285 K test excludes them. Overlap with cold tops: 05 → 1 px, 13 → 66, 18 → 0. On 09, 714 px at the column base are the fire front seen through the thin column edge.
+- Fire overrides every class in `out/final` (code 1). Held-out shares: 05 0.64 %, 09 0.79 %, 13 0.68 %, 18 0.63 %.
+- Column connectivity still uses the original BT11 > 320 K hot seed, so the accepted column outlines are unchanged.
