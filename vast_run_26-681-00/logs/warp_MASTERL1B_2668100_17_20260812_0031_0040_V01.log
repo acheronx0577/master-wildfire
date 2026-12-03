@@ -1,0 +1,24 @@
+{'out': 'ingest/MASTERL1B_2668100_17_20260812_0031_0040_V01/MASTERL1B_2668100_17_20260812_0031_0040_V01_firedgrid.tif', 'size': [3442, 278], 'gt': (-113.40994906342544, 0.000269820637507, 0.0, 45.53096207006413, 0.0, -0.000269943010408), 'valid_px': 956666, 'lines': [0, 3420]}
+	Command being timed: "/root/.pixi/bin/pixi run --frozen --manifest-path env-cpu/pixi.toml python scripts/swath_to_fired_grid.py ingest/MASTERL1B_2668100_17_20260812_0031_0040_V01/MASTERL1B_2668100_17_20260812_0031_0040_V01.radiance.tif ingest/MASTERL1B_2668100_17_20260812_0031_0040_V01/MASTERL1B_2668100_17_20260812_0031_0040_V01.geoloc.tif 0 3420 ingest/MASTERL1B_2668100_17_20260812_0031_0040_V01/MASTERL1B_2668100_17_20260812_0031_0040_V01_firedgrid.tif"
+	User time (seconds): 13.51
+	System time (seconds): 1.32
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.87
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1434244
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 382123
+	Voluntary context switches: 177
+	Involuntary context switches: 58
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 195184
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

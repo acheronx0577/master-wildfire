@@ -1,0 +1,24 @@
+{"ok": true, "granule": "MASTERL1B_2668100_03_20260811_2107_2116_V01", "elapsed_s": 20.15, "outputs": {"radiance": {"path": "MASTERL1B_2668100_03_20260811_2107_2116_V01.radiance.tif", "sha256": "87dd82c8e17acec12d8f58832d4a81331657ce1e9d266d06d2fd5e67f9cb38b8"}, "geoloc": {"path": "MASTERL1B_2668100_03_20260811_2107_2116_V01.geoloc.tif", "sha256": "c4c3c64cadeeabff64bbf4dc005de64cd24e9452bb64741701b8e3e1f17fc42c"}}}
+	Command being timed: "/root/.pixi/bin/pixi run --frozen --manifest-path env-cpu/pixi.toml python scripts/ingest_master_l1b.py data/MASTERL1B_2668100_03_20260811_2107_2116_V01.hdf --out-dir ingest/MASTERL1B_2668100_03_20260811_2107_2116_V01 --split dev --incident Sand Creek (MT)"
+	User time (seconds): 16.40
+	System time (seconds): 4.43
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:20.99
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1381900
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 112
+	Minor (reclaiming a frame) page faults: 208111
+	Voluntary context switches: 692
+	Involuntary context switches: 53
+	Swaps: 0
+	File system inputs: 44536
+	File system outputs: 624632
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

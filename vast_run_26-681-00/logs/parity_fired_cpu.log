@@ -1,0 +1,66 @@
+/workspace/mf/env-cpu/.pixi/envs/default/lib/python3.11/site-packages/x_transformers/x_transformers.py:439: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+/workspace/mf/env-cpu/.pixi/envs/default/lib/python3.11/site-packages/x_transformers/x_transformers.py:461: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @autocast(enabled = False)
+2026-12-03 05:02:36,331 - learnergy.models.deep.dbn — INFO — Overriding class: Model -> DBN.
+2026-12-03 05:02:36,332 - learnergy.core.model — DEBUG — Device: cpu.
+2026-12-03 05:02:36,332 - learnergy.models.gaussian.gaussian_rbm — INFO — Overriding class: GaussianRBM -> GaussianSeluRBM.
+2026-12-03 05:02:36,333 - learnergy.models.gaussian.gaussian_rbm — INFO — Overriding class: RBM -> GaussianRBM.
+2026-12-03 05:02:36,333 - learnergy.models.bernoulli.rbm — INFO — Overriding class: Model -> RBM.
+2026-12-03 05:02:36,333 - learnergy.core.model — DEBUG — Device: cpu.
+2026-12-03 05:02:36,347 - learnergy.models.bernoulli.rbm — INFO — Class overrided.
+2026-12-03 05:02:36,348 - learnergy.models.bernoulli.rbm — DEBUG — Size: (450, 2000) | Learning: CD-1 | Hyperparameters: lr = 1e-05, momentum = 0.95, decay = 0.0001, T = 1.0.
+2026-12-03 05:02:36,348 - learnergy.models.gaussian.gaussian_rbm — INFO — Class overrided.
+2026-12-03 05:02:36,348 - learnergy.models.gaussian.gaussian_rbm — INFO — Class overrided.
+2026-12-03 05:02:36,348 - learnergy.models.gaussian.gaussian_rbm — INFO — Overriding class: GaussianRBM -> GaussianSeluRBM.
+2026-12-03 05:02:36,348 - learnergy.models.gaussian.gaussian_rbm — INFO — Overriding class: RBM -> GaussianRBM.
+2026-12-03 05:02:36,348 - learnergy.models.bernoulli.rbm — INFO — Overriding class: Model -> RBM.
+2026-12-03 05:02:36,348 - learnergy.core.model — DEBUG — Device: cpu.
+2026-12-03 05:02:36,377 - learnergy.models.bernoulli.rbm — INFO — Class overrided.
+2026-12-03 05:02:36,378 - learnergy.models.bernoulli.rbm — DEBUG — Size: (2000, 1000) | Learning: CD-1 | Hyperparameters: lr = 1e-05, momentum = 0.95, decay = 0.0001, T = 1.0.
+2026-12-03 05:02:36,378 - learnergy.models.gaussian.gaussian_rbm — INFO — Class overrided.
+2026-12-03 05:02:36,378 - learnergy.models.gaussian.gaussian_rbm — INFO — Class overrided.
+2026-12-03 05:02:36,378 - learnergy.models.deep.dbn — INFO — Class overrided.
+2026-12-03 05:02:36,378 - learnergy.models.deep.dbn — DEBUG — Number of layers: 2.
+/workspace/mf/env-cpu/.pixi/envs/default/lib/python3.11/site-packages/pytorch_lightning/utilities/parsing.py:213: Attribute 'encoder' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['encoder'])`.
+PARAMS 1 3708250
+PARAMS 2 3708250
+PARAMS 3 3879800
+/workspace/mf/env-cpu/.pixi/envs/default/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.2.2 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+HERE UTILS False _chunk_MASTERL1B_1981725_02_20190817_0025_0026_V01_0.tif gtiff ../runs/parity_fired_cpu/_chunk_MASTERL1B_1981725_02_20190817_0025_0026_V01_0.tif
+(50, 538, 302)
+SCENE 0 (538, 302) valid samples: 84343
+SCENE PASS RUNTIME 0.23931747092865407 TOTAL VALID 84343
+DATA (84343, 450) (84343, 3)
+  0%|          | 0/5 [00:00<?, ?it/s] 20%|██        | 1/5 [00:06<00:24,  6.09s/it] 40%|████      | 2/5 [00:12<00:17,  5.99s/it] 60%|██████    | 3/5 [00:17<00:11,  5.92s/it] 80%|████████  | 4/5 [00:23<00:05,  5.84s/it]100%|██████████| 5/5 [00:29<00:00,  5.71s/it]100%|██████████| 5/5 [00:29<00:00,  5.81s/it]
+AVERAGE INFERENCE 5.730788278579712
+{"core": [0, 300], "read": [0, 302], "valid": 83911, "sec": 30.63}
+/workspace/mf/env-cpu/.pixi/envs/default/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.2.2 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+HERE UTILS False _chunk_MASTERL1B_1981725_02_20190817_0025_0026_V01_300.tif gtiff ../runs/parity_fired_cpu/_chunk_MASTERL1B_1981725_02_20190817_0025_0026_V01_300.tif
+(50, 538, 304)
+SCENE 0 (538, 304) valid samples: 96671
+SCENE PASS RUNTIME 0.2035809149965644 TOTAL VALID 96671
+DATA (96671, 450) (96671, 3)
+  0%|          | 0/5 [00:00<?, ?it/s] 20%|██        | 1/5 [00:05<00:21,  5.27s/it] 40%|████      | 2/5 [00:10<00:15,  5.18s/it] 60%|██████    | 3/5 [00:15<00:10,  5.14s/it] 80%|████████  | 4/5 [00:20<00:05,  5.13s/it]100%|██████████| 5/5 [00:25<00:00,  5.07s/it]100%|██████████| 5/5 [00:25<00:00,  5.11s/it]
+AVERAGE INFERENCE 5.03167142868042
+{"core": [300, 600], "read": [298, 602], "valid": 96172, "sec": 27.13}
+/workspace/mf/env-cpu/.pixi/envs/default/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.2.2 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+HERE UTILS False _chunk_MASTERL1B_1981725_02_20190817_0025_0026_V01_600.tif gtiff ../runs/parity_fired_cpu/_chunk_MASTERL1B_1981725_02_20190817_0025_0026_V01_600.tif
+(50, 538, 36)
+SCENE 0 (538, 36) valid samples: 1125
+SCENE PASS RUNTIME 0.03824290609918535 TOTAL VALID 1125
+DATA (1125, 450) (1125, 3)
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00,  2.21it/s]100%|██████████| 1/1 [00:00<00:00,  2.21it/s]
+AVERAGE INFERENCE 0.45139503479003906
+{"core": [600, 634], "read": [598, 634], "valid": 1058, "sec": 0.59}
+{"input": "../data/MASTERL1B_1981725_02_20190817_0025_0026_V01.tif", "size": [634, 538], "device": "cpu", "torch": "2.13.0", "cuda": null, "gpu": null, "valid_px": 181141, "n_clusters": 83, "elapsed_s": 58.9, "peak_rss_mb": 3207.39453125, "peak_vram_mb": null, "outputs": {"MASTERL1B_1981725_02_20190817_0025_0026_V01.heir_id.tif": "ca9128a23b5a50334ecb4cc211f4ed325f185c14b6d23e2abe098b14390182ac", "MASTERL1B_1981725_02_20190817_0025_0026_V01.heir_prob.tif": "4f8dae1de5661b735c4f858ea945d5d6393dc1953353db92b43d513a8f6414c8", "MASTERL1B_1981725_02_20190817_0025_0026_V01.cluster_stats.npz": "c480d19c061641c4e77aab2fafe1165c87314adefdddd6d85e825f83cfa06a4a"}}
+
+real	1m26.055s
+user	1m9.096s
+sys	0m13.757s
