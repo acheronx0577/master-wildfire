@@ -1,0 +1,11 @@
+{
+ "granule": "MASTERL1B_2668100_13_20260811_2336_2345_V01.hdf",
+ "shape": [
+  3260,
+  716
+ ],
+ "seconds": 60.7,
+ "n_parent_used": 22,
+ "frac_pixels_with_child": 1.0,
+ "n_heir_used": 171
+}

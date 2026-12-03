@@ -1,0 +1,24 @@
+{
+ "rows": [
+  1500,
+  3635
+ ],
+ "otsu_BT11_K": 278.33,
+ "otsu_refl193": 1.6834,
+ "cold_frac": 0.0753,
+ "IoU(cold,high193)": 0.0,
+ "parent": {
+  "n_clusters": 25,
+  "oracle_IoU_vs_cold": 0.358,
+  "edge_agreement_1px": 0.092,
+  "n_mixed_clusters(10-90%cold)": 2,
+  "pixels_in_mixed_clusters": 0.011
+ },
+ "fine": {
+  "n_clusters": 205,
+  "oracle_IoU_vs_cold": 0.553,
+  "edge_agreement_1px": 0.232,
+  "n_mixed_clusters(10-90%cold)": 15,
+  "pixels_in_mixed_clusters": 0.116
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "rounds": [
+  {
+   "round": 0,
+   "n_train": 747936,
+   "mix": [
+    211562,
+    86374,
+    225000,
+    225000,
+    0
+   ],
+   "t09_share_%": {
+    "column_smoke": 2.81,
+    "detached_cloud": 2.15,
+    "veil": 4.82,
+    "smoke": 44.61,
+    "land": 45.61
+   }
+  }
+ ],
+ "heldout": {
+  "05": {
+   "agree_with_autolabels_on_heldout": 0.9999,
+   "frac_pixels_autolabeled": 0.501,
+   "share_%": {
+    "column_smoke": 2.66,
+    "detached_cloud": 5.61,
+    "veil": 3.1,
+    "smoke": 43.89,
+    "land": 44.74,
+    "water": 0.0
+   },
+   "mean_conf_unlabeled": 0.985
+  },
+  "09": {
+   "agree_with_autolabels_on_heldout": 0.9999,
+   "frac_pixels_autolabeled": 0.416,
+   "share_%": {
+    "column_smoke": 2.81,
+    "detached_cloud": 2.15,
+    "veil": 4.82,
+    "smoke": 44.61,
+    "land": 45.61,
+    "water": 0.0
+   },
+   "mean_conf_unlabeled": 0.969
+  },
+  "13": {
+   "agree_with_autolabels_on_heldout": 0.9999,
+   "frac_pixels_autolabeled": 0.446,
+   "share_%": {
+    "column_smoke": 1.26,
+    "detached_cloud": 2.77,
+    "veil": 5.03,
+    "smoke": 56.75,
+    "land": 34.2,
+    "water": 0.0
+   },
+   "mean_conf_unlabeled": 0.97
+  },
+  "18": {
+   "agree_with_autolabels_on_heldout": 1.0,
+   "frac_pixels_autolabeled": 0.675,
+   "share_%": {
+    "column_smoke": 0.0,
+    "detached_cloud": 0.4,
+    "veil": 0.19,
+    "smoke": 76.34,
+    "land": 23.08,
+    "water": 0.0
+   },
+   "mean_conf_unlabeled": 0.987
+  }
+ },
+ "seconds": 237
+}
