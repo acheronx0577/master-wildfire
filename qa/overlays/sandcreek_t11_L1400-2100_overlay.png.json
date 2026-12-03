@@ -1,0 +1,15 @@
+{
+ "mapping_overlap": {
+  "background&burnscar": 29,
+  "background&fire": 7,
+  "background&smoke": 743,
+  "burnscar&fire": 3,
+  "burnscar&smoke": 28,
+  "fire&smoke": 8
+ },
+ "pred_fire_px": 27775,
+ "pred_fire_BT39_gt_400K_frac": 0.5910711071107111,
+ "BT39_gt_400K_px": 16518,
+ "BT39_gt_400K_in_pred_fire_frac": 0.9938854582879283,
+ "pred_smoke_frac_of_valid": 0.9872117893921151
+}

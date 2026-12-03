@@ -1,0 +1,132 @@
+# master-wildfire
+
+Private checkpoint repo for the MASTER wildfire project. We use NASA MASTER airborne imagery of the **Sand Creek (MT)** fire, flight **26-681-00** (11 August 2026), and the published SIT-FUSE fire/smoke model to map **land, fire, smoke, and cloud** as separate layers.
+
+The working tree lives at `/workspace/master-fire/` on the project machine. This repository is a lean checkpoint: code, pins, manifests, logs, and figures. It does **not** contain raw granules, model weights, or large rasters.
+
+Checkpoint 1 (`cp1-gpu-inference`) is **Phase 1 setup + frozen GPU inference on all 19 tracks of 26-681-00 + result figures**. Phase 3 (a new cluster-to-class mapping and toggleable layers) is in progress in the working tree and is **not** in this checkpoint.
+
+See `STATUS.md` for the current summary and `RESULTS.md` for the technical log.
+
+## What works, and what does not
+
+- **Fire looks good.** On the Aug 11 flight, the model's fire pixels line up with the glowing fire front in every track (about 12 pixels on track 16 up to about 38,000 on track 10). GPU and CPU outputs on the test crop differ on only 3 of 884,069 pixels. This is not yet checked against independent ground-truth fire maps.
+- **Smoke is broken.** The original 2019 FIREX cluster-to-label table calls 98–100% of every Sand Creek track smoke, including clear green land. Fixing that mapping is Phase 3.
+
+## Pinned versions
+
+| Piece | Pin | Notes |
+| --- | --- | --- |
+| SIT-FUSE | [`nlahaye/SIT_FUSE`](https://github.com/nlahaye/SIT_FUSE) `@ e961d28fb0cade78b5d577c2d7750a53d7a459d4` | Apply `patches/sitfuse_e961d28_multiprototypes_batchnorm_compat.diff` and set `SITFUSE_MP_NORM=batch`. The 2019 checkpoint uses BatchNorm1d; unpatched e961d28 uses LayerNorm and will not load. |
+| FIREX-AQ 2019 model | Hugging Face [`njlahaye/FIREX_AQ_2019_Fire_Smoke`](https://huggingface.co/njlahaye/FIREX_AQ_2019_Fire_Smoke) `@ da6b863aa994a3cf5b2c6692f3deb7698a5459c4` | `MASTER/` folder only. File hashes are in `logs/sha256_hf_master.txt` and `manifests/model_assets.json`. |
+| CPU env | `env/pixi.toml` + `env/pixi.lock` | sha256 `664f501d7c69ac91b9593b5b8fbcf4c36e8152018ff3e2d82cc82bf82aaae613` (lock), `4eab489dbb6d9f1812edf1e1ab375c4b4702a0f02bdeca198610d762218b70a7` (toml) |
+| GPU env | `env-gpu/pixi.toml` + `env-gpu/pixi.lock` | Used on the Vast.ai run (PyTorch 2.13, CUDA 12.9). Fresh solve; not frozen to the CPU lock. |
+
+## Never use the Sept 8 flight (26-691-00)
+
+Flight **26-691-00** (8 September 2026, archive `MASTERL1BV01_20260908.tgz`) is the locked test set. Do **not** download, open, or ingest it. Ingest scripts refuse granules whose flight number is `26-691-00` (or filename `*2669100*`) unless `--split locked` is passed after the method is frozen. All work so far uses only **26-681-00** (11 August 2026).
+
+## Rebuild the environment
+
+CPU (this machine):
+
+```bash
+cd env
+pixi install --frozen
+```
+
+GPU (a CUDA 12 machine, for example a future 5090 rental):
+
+```bash
+cd env-gpu
+pixi install --frozen
+```
+
+Do not run `pixi install` without `--frozen` unless you intend to retie the lockfile.
+
+## Re-download data and code
+
+Create the same directories the working tree uses (`data/`, `ingest/`, `models/`, `upstream/`). None of these are in git.
+
+**1. SIT-FUSE + compat patch**
+
+```bash
+git clone https://github.com/nlahaye/SIT_FUSE.git upstream/SIT_FUSE
+git -C upstream/SIT_FUSE checkout e961d28fb0cade78b5d577c2d7750a53d7a459d4
+git -C upstream/SIT_FUSE worktree add ../SIT_FUSE_e961d28_bncompat e961d28fb0cade78b5d577c2d7750a53d7a459d4
+git -C upstream/SIT_FUSE_e961d28_bncompat apply ../../patches/sitfuse_e961d28_multiprototypes_batchnorm_compat.diff
+export SITFUSE_MP_NORM=batch
+export PYTHONPATH="$PWD/upstream/SIT_FUSE_e961d28_bncompat/src${PYTHONPATH:+:$PYTHONPATH}"
+```
+
+**2. Model weights (Hugging Face)**
+
+```bash
+pixi run --frozen --manifest-path env/pixi.toml \
+  huggingface-cli download njlahaye/FIREX_AQ_2019_Fire_Smoke \
+  --revision da6b863aa994a3cf5b2c6692f3deb7698a5459c4 \
+  --include "MASTER/**" \
+  --local-dir models/hf_da6b863
+(cd models/hf_da6b863 && sha256sum -c ../../logs/sha256_hf_master.txt)
+```
+
+**3. Sand Creek MASTER L1B, flight 26-681-00 only**
+
+```bash
+mkdir -p data/inspyre
+# 3,821,902,302 bytes
+# sha256 ceb0b990338cf2ea5037ff27ff914275b97047e2a85eba0069de92e053e815f0
+curl -L --fail -o data/inspyre/MASTERL1BV01_20260811.tgz \
+  https://asapdata.arc.nasa.gov/share/INSPYRE/MASTERL1BV01_20260811.tgz
+# Then tar -tf / extract the 19 track granules. Inventories: manifests/ and inventory/.
+# Do NOT download https://asapdata.arc.nasa.gov/share/INSPYRE/MASTERL1BV01_20260908.tgz
+```
+
+**4. Fire-D v5 reference scene (engineering only; labels are not independent ground truth)**
+
+From [Zenodo 10.5281/zenodo.15428368](https://doi.org/10.5281/zenodo.15428368), download only:
+
+- `MASTER_Radiances.tgz` (archive md5 `1b088c5ded2cb55cd70d9acdb7b9ab39`)
+- `MASTER_Labels.tgz` (archive md5 `e3a812c4ddfff0c8d4aee1111429aa35`)
+
+Keep the FIREX-AQ 2019 scene `MASTERL1B_1981725_02_20190817_0025_0026_V01`.
+
+**5. Ingest and run**
+
+Commands are in the original working-tree notes and in `scripts/` / `vast_run_26-681-00/scripts/`. A typical CPU ingest of one granule:
+
+```bash
+scripts/ingest.sh data/inspyre/MASTERL1B_2668100_11_20260811_2310_2320_V01.hdf \
+  --out-dir ingest/sandcreek_2668100_11 --split dev --incident "Sand Creek (MT)" --warp
+```
+
+The 19-track GPU pipeline is `vast_run_26-681-00/scripts/run_all.sh` (chunked frozen inference, refuses `2669100`).
+
+## Figures in this checkpoint
+
+All under `figures/`, built by `figures/src/make_figures.py` (numbers also in `figures/figure_stats.json`):
+
+- `overview.png` — all 19 tracks, fire in red
+- `closeup_track09.png`, `closeup_track10.png`, `closeup_track11.png`
+- `smoke_problem.png` — upstream mapping calling nearly everything smoke
+- `parity.png` — GPU vs CPU check
+
+## How to make the next checkpoint
+
+The working tree at `/workspace/master-fire` is not a git repo. Phase 3 work may appear under `phase3/` there; leave it out until that work is ready to freeze.
+
+1. Get an explicit OK from Hades (one change per commit; no commit/push without OK).
+2. On the project machine:
+
+```bash
+cd /workspace/master-wildfire-repo
+./sync.sh /workspace/master-fire
+git status
+# Confirm no phase3/, no files over 50 MB, no raw rasters, no secrets.
+git add -A
+git commit -m "checkpoint-N: <short description>"
+git tag cpN-<slug>
+git push origin main --tags
+```
+
+`./sync.sh` copies scripts, patches, env locks, manifests, inventories, logs, QA previews under 2 MB, official figures, and selected Vast-run logs/stats. It does **not** overwrite `README.md`, `.gitignore`, or `sync.sh`, and it never writes back to `/workspace/master-fire`.

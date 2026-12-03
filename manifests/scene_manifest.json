@@ -1,0 +1,111 @@
+{
+ "schema": "master-fire/scene-manifest/v1",
+ "split_policy": "Fixed before any tile extraction. Sept 8 2026 flight 26-691-00 LOCKED (not downloaded; ingest refuses it unless --split locked). Fire-D MASTER = engineering/reference only (labels credit SIT-FUSE, not independent). Repeated Sand Creek passes (26-679/680/681/682/686) stay grouped in one split.",
+ "scenes": [
+  {
+   "scene_id": "FIRED_MASTER_1981725_02",
+   "granule_id": "MASTERL1B_1981725_02_20190817_0025_0026_V01",
+   "sensor": "MASTER",
+   "campaign": "FIREX-AQ 2019",
+   "track": 2,
+   "scan_time_utc": "2019-08-17 00:25-00:26",
+   "split": "reference",
+   "source": "zenodo 10.5281/zenodo.15428368 MASTER_Radiances.tgz",
+   "archive_md5_zenodo": "md5:1b088c5ded2cb55cd70d9acdb7b9ab39",
+   "archive_md5_measured": "1b088c5ded2cb55cd70d9acdb7b9ab39",
+   "archive_sha256_measured": "c8d31bf66026dc334b3d172a82b5548f47184ea65f44a61b7ec3f8851c6de0c1",
+   "file_sha256": "9014f60ba6031dfa99b6292d317d2b563063280ac133597551ff556ef29f1f27",
+   "grid": {
+    "crs": "EPSG:4326",
+    "size": [
+     634,
+     538
+    ],
+    "geotransform": [
+     -112.98020935058594,
+     0.000269820637507,
+     0,
+     34.815792083740234,
+     0,
+     -0.000269943010408
+    ]
+   },
+   "bands": "50 float32, NoData -9999, 53.8% valid (logs/gdalinfo_fired_1981725_02.txt, logs/inspect_fired_1981725_02.log)",
+   "labels": {
+    "smoke": "data/fired/MASTER/Smoke/MASTERL1B_1981725_02_20190817_0025_0026_V01.smoke.tif",
+    "fire": "data/fired/MASTER/Fire/MASTERL1B_1981725_02_20190817_0025_0026_V01.fire.tif",
+    "encoding": "uint8 0/1, no NoData tag, same grid as radiance; outside-swath = 0 (negative vs NoData ambiguous)",
+    "labels_archive_md5_zenodo": "md5:e3a812c4ddfff0c8d4aee1111429aa35",
+    "labels_md5_check": "logs/md5_master_labels.txt OK"
+   },
+   "lineage": "Not in upstream model files_train/files_test nor firex mapping gtiff_data; IS in upstream rasterize_master_labels.yaml (shapefiles MASTER11). Fire-D credits SIT-FUSE in label production."
+  },
+  {
+   "scene_id": "INSPYRE_26-681-00_T11",
+   "granule_id": "MASTERL1B_2668100_11_20260811_2310_2320_V01.hdf",
+   "sensor": "MASTER",
+   "campaign": "INSPYRE26",
+   "flight": "26-681-00",
+   "track": 11,
+   "incident": "Sand Creek (MT)",
+   "incident_group": "SandCreek_2026",
+   "scan_time_utc": {
+    "begin": "20260811 231002",
+    "end": "20260811 232006",
+    "gmt_first": 23100155.0,
+    "gmt_last": 23200634.0
+   },
+   "split": "dev",
+   "source_sha256": "0689587129cd760530eeb224cc007b4e8b1e46c5db6a47102c1149844a8dad9f",
+   "product": {
+    "title": "MODIS/ASTER Airborne Simulator (MASTER) Level-1B Data",
+    "software": "Level-1b Version 11.4.5 UR",
+    "calibration": "INSPYRE_091526_091626",
+    "calibration_version": "Version 1.0 Calibration",
+    "granule_version": 1,
+    "data_quality": "Good",
+    "day_night": "D",
+    "comment": "Smoke; Scattered cumulus"
+   },
+   "grid": {
+    "native": "swath 3781 lines x 716 px, per-pixel WGS84 lat/lon",
+    "utm": {
+     "utm_epsg": 32612,
+     "utm_geotransform": [
+      274675.706714817,
+      33.76585531232283,
+      0.0,
+      5058186.714382534,
+      0.0,
+      -33.73771709956256
+     ],
+     "utm_size": [
+      3889,
+      1200
+     ]
+    }
+   },
+   "geolocation_quality": {
+    "invalid_frac": 0.0,
+    "process": "MasterGeo (3.0-D)",
+    "nav": "Applanix POSAV 510",
+    "residual_offset_px": "NOT MEASURED YET"
+   },
+   "radiance": {
+    "units": "watts/meter2/steradian/micron",
+    "nodata_frac": 0.0
+   },
+   "annotation_provenance": null,
+   "ingest_manifest": "ingest/sandcreek_2668100_11/MASTERL1B_2668100_11_20260811_2310_2320_V01.manifest.json"
+  },
+  {
+   "scene_id": "INSPYRE_26-691-00",
+   "flight": "26-691-00",
+   "date": "2026-09-08",
+   "split": "locked_test",
+   "downloaded": false,
+   "source_archive": "https://asapdata.arc.nasa.gov/share/INSPYRE/MASTERL1BV01_20260908.tgz (2872457560 bytes per listing)",
+   "note": "Transported-smoke challenge; case confirmation pending."
+  }
+ ]
+}

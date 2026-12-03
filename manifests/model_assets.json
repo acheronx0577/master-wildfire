@@ -1,0 +1,81 @@
+{
+ "sitfuse": {
+  "repo": "https://github.com/nlahaye/SIT_FUSE",
+  "commit": "e961d28fb0cade78b5d577c2d7750a53d7a459d4",
+  "configs_sha256": {
+   "model/master_dbn_multi_layer_pl.yaml": "934da89533e3ff0e53f84b35ac85c5c4352a35d317357209f39629fececc4a41",
+   "postprocess/geotiff_gen/fire/master_geotiff_gen_precise_annotation_firex.yaml": "58272b63a675f427361634c4cf49cda6ba47127fe44ece9f6fabee37a2691e69",
+   "postprocess/geotiff_gen/fire/master_geotiff_gen_precise_annotation_sheridan.yaml": "e54d08f894e3e464a06ab1a31273cfb0880f3758211c455b0f6e57ced34dd493",
+   "postprocess/generate_zonal_histogram_master_batch.yaml": "7e5ba8cdea62298b3f4085e9d9683a060cb13d87cfa2dc7ab96a14308f293150",
+   "postprocess/master_contour_smoke.yaml": "79162fd2f517141a78f748b565417960403d51477daa79bb99a3da6c733b19a4",
+   "postprocess/master_contour.yaml": "98a946c36496fd486e84a94df5b79f89b49bafbf39263748bf0240101ca5c02d",
+   "postprocess/class_compare_dbf_master_final.yaml": "ed9c610fd116a2941d2f47013c3587d8136d882efe290621d0081cd647e201a6"
+  },
+  "compat_patch": {
+   "path": "patches/sitfuse_e961d28_multiprototypes_batchnorm_compat.diff",
+   "sha256": "460cceb7449734bada39c6c1bb7096c72a6ac7e7b9b1a0f3f75d763bb4404537",
+   "worktree": "upstream/SIT_FUSE_e961d28_bncompat",
+   "enable": "SITFUSE_MP_NORM=batch",
+   "why": "e961d28 MultiPrototypes uses LayerNorm (changed in 04658c7, 2024-09-10); HF checkpoint has BatchNorm1d running stats -> strict load_state_dict fails unpatched"
+  }
+ },
+ "hf_model": {
+  "repo": "njlahaye/FIREX_AQ_2019_Fire_Smoke",
+  "revision": "da6b863aa994a3cf5b2c6692f3deb7698a5459c4",
+  "folder": "MASTER",
+  "files": [
+   {
+    "path": "MASTER/encoder_scaler.pkl",
+    "sha256": "34325d2970fac2dfc0e7884e6fdea2d6e9e5b5b7c82b4bc002fe6aed9f5f47bf",
+    "bytes": 1661
+   },
+   {
+    "path": "MASTER/master_dbn_multi_layer_pl.yaml",
+    "sha256": "934da89533e3ff0e53f84b35ac85c5c4352a35d317357209f39629fececc4a41",
+    "bytes": 2827
+   },
+   {
+    "path": "MASTER/model_weights/wandb_dbn/encoder/dbn.ckpt",
+    "sha256": "9b122fcbd93bbbe2dafbdba28999fdaa6f0e9ecd9d1bff9769d7b19cd30d53ba",
+    "bytes": 11623671
+   },
+   {
+    "path": "MASTER/model_weights/wandb_dbn/full_model/deep_cluster.ckpt",
+    "sha256": "7a128f333c007fb8f87a683fffefaaa0d641df284f2b4d640a049fc17c026e13",
+    "bytes": 21275991
+   },
+   {
+    "path": "MASTER/model_weights/wandb_dbn/full_model_heir/heir_fc.ckpt",
+    "sha256": "0f519f181db3796d899baa0a902e1c4bbaa2253716a196475aa2b92aa976f175",
+    "bytes": 31912161
+   }
+  ],
+  "integrity": "all 4 LFS files sha256 == HF lfs.oid (inventory/hf_master_tree.json); yaml git-blob sha1 3e53d688 matches; yaml byte-identical to SIT_FUSE@e961d28 config/model/master_dbn_multi_layer_pl.yaml",
+  "architecture": {
+   "encoder": "DBN gaussian_selu x2: 450->2000->1000",
+   "input": "50 bands x 3x3 neighbourhood (pixel_padding 1) = 450",
+   "scaler": "sklearn StandardScaler (pickled with sklearn 1.2.2; loaded with 1.9.1 with InconsistentVersionWarning), n_features_in_=50, n_samples_seen_=10290165",
+   "deep_cluster_head": "BatchNorm1d(1000)+Linear 1000->800+softmax; PL 2.2.1, epoch 29, step 54000",
+   "heir_heads": "38 child heads BatchNorm1d(1000)+Linear 1000->100; parents 4,55,58,64,121,137,145,160,213,232,273,278,317,326,341,357,396,417,424,432,438,493,507,509,536,566,580,594,605,606,625,663,709,713,725,782,790,791",
+   "details_log": "logs/inspect_hf_assets.log"
+  },
+  "band_list": "All 50 bands in file order (number_channels 50, delete_chans []). Release has no wavelength table -> band order assumed = Fire-D GeoTIFF order = L1B CalibratedData channel order (open item).",
+  "cluster_id_encoding": "heir id = parent*100+child stored as float id/1000 (60.573 = parent 605 child 73); consistent with 38 heads and upstream \"79199clusters\" names",
+  "class_mapping": {
+   "source": "postprocess/geotiff_gen/fire/master_geotiff_gen_precise_annotation_firex.yaml",
+   "classes": [
+    "background",
+    "burnscar",
+    "fire",
+    "smoke"
+   ],
+   "n_ids": [
+    825,
+    34,
+    11,
+    1045
+   ],
+   "overlap": "background&smoke 743 ids, background&burnscar 29, burnscar&smoke 28, fire&smoke 8, background&fire 7, burnscar&fire 3 (qa/overlays/*.json)"
+  }
+ }
+}

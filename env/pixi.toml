@@ -1,0 +1,75 @@
+# Minimal pinned CPU env for MASTER Phase 1/2 (SIT-FUSE e961d28 inference subset).
+# Lockfile pixi.lock pins every package; reproduce with: pixi install --frozen
+[workspace]
+name = "master-fire"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.11.*"
+pip = "*"
+numpy = ">=2"
+scipy = "*"
+pandas = "*"
+pyyaml = "*"
+tqdm = "*"
+joblib = "*"
+gdal = "*"
+libgdal-hdf4 = "*"
+pyhdf = "*"
+rasterio = "*"
+pyproj = "*"
+dask = "*"
+matplotlib = "*"
+scikit-learn = "*"
+scikit-image = "*"
+pytorch-cpu = "*"
+torchvision = "*"
+lightning = ">=2.5"
+pytorch-lightning = "*"
+torchmetrics = "*"
+torchinfo = "*"
+einops = "0.7.*"
+huggingface_hub = "*"
+opencv = "*"
+zarr = ">=2.18,<3"
+xarray = "*"
+pillow = "*"
+tensorboard = "*"
+regionmask = "*"
+rasterstats = "*"
+geojson = "*"
+geopy = "*"
+dbfread = "*"
+pytz = "*"
+pyresample = "*"
+pot = "*"
+umap-learn = "*"
+opentsne = "*"
+wandb = "*"
+seaborn = "*"
+imbalanced-learn = "*"
+boto3 = "*"
+numba = "*"
+pyarrow = "*"
+tabulate = "*"
+threadpoolctl = "*"
+requests = "*"
+geocube = "*"
+geopandas = "*"
+netcdf4 = "*"
+h5py = "*"
+rioxarray = "*"
+shapely = ">=2"
+
+[pypi-dependencies]
+learnergy = { git = "https://github.com/nlahaye/learnergy", rev = "96c3cdc0c3589bf950805dd6af57b027eb6df6bc" }
+segmentation = { git = "https://github.com/nlahaye/pytorch-segmentation", rev = "8cdbfc8e5d37dbe3ce67f4e1c74357a8f7ef54d5" }
+tqdm-joblib = "*"
+ijepa = { git = "https://github.com/nlahaye/I-JEPA", rev = "888b9d96f84e0738a055691ad1c79b23b147ac5f" }
+vit-pytorch = { git = "https://github.com/nlahaye/vit-pytorch", rev = "e3256d77cdc890cce68f717b3633e7e4180bd829" }
+pixel-level-contrastive-learning = { git = "https://github.com/nlahaye/pixel-level-contrastive-learning", rev = "319882d369fabf60406c853fd97ea6c98c025808" }
+x-transformers = { git = "https://github.com/nlahaye/x-transformers", rev = "417a93eda3b6a1569d301fc9e3149bb9c2e62cae" }
+byol-pytorch = { git = "https://github.com/nlahaye/byol-pytorch", rev = "44f1da2068573ba49e20d03d5b86ab2584d4b322" }
+claymodel = { git = "https://github.com/Clay-foundation/model", rev = "f14e698f3c237cabf8d28dec669a362d66625381" }
+torchsummary = "*"
