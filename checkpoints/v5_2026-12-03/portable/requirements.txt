@@ -1,0 +1,9 @@
+# tested on Linux x86_64, Python 3.11 (CPU). Pins = versions used for the parity test.
+numpy==2.4.6
+torch==2.13.0
+onnx==1.23.2
+onnxruntime==1.32.0
+scipy==1.17.1
+rasterio==1.4.4
+# GPU notes: NVIDIA (Windows/Linux): install the CUDA build of torch from https://pytorch.org/get-started/locally/ (same version), or `pip install onnxruntime-gpu==1.32.0` instead of onnxruntime for --backend onnx.
+# Apple Silicon: the default torch wheel includes MPS; no extra install.

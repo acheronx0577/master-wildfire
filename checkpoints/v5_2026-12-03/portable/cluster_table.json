@@ -1,0 +1,7228 @@
+{
+ "tau_purity": 0.6,
+ "min_px": 500,
+ "built_from_tracks": [
+  "01",
+  "02",
+  "03",
+  "04",
+  "06",
+  "07",
+  "08",
+  "10",
+  "11",
+  "12",
+  "14",
+  "15",
+  "16",
+  "17",
+  "19"
+ ],
+ "note": "fire clusters = frozen v0 upstream list; majority of v4 head output per heir_id over TRAIN tracks only",
+ "table": {
+  "405": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "410": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 0.5,
+    "WATER": 0.0,
+    "SMOKE": 0.5,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "412": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 8,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "421": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.971,
+   "n_train_px": 17976,
+   "fractions": {
+    "LAND": 0.971,
+    "WATER": 0.0,
+    "SMOKE": 0.029,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "451": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7934,
+   "n_train_px": 4244,
+   "fractions": {
+    "LAND": 0.7934,
+    "WATER": 0.0,
+    "SMOKE": 0.2066,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "457": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8052,
+   "n_train_px": 15207,
+   "fractions": {
+    "LAND": 0.8052,
+    "WATER": 0.0,
+    "SMOKE": 0.1948,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "460": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8744,
+   "n_train_px": 21263,
+   "fractions": {
+    "LAND": 0.8744,
+    "WATER": 0.0,
+    "SMOKE": 0.1256,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "477": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9845,
+   "n_train_px": 5300,
+   "fractions": {
+    "LAND": 0.9845,
+    "WATER": 0.0,
+    "SMOKE": 0.0155,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "481": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "490": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9518,
+   "n_train_px": 166,
+   "fractions": {
+    "LAND": 0.0482,
+    "WATER": 0.0,
+    "SMOKE": 0.9518,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5504": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9992,
+   "n_train_px": 1194,
+   "fractions": {
+    "LAND": 0.9992,
+    "WATER": 0.0,
+    "SMOKE": 0.0008,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "5516": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.8589,
+   "n_train_px": 489,
+   "fractions": {
+    "LAND": 0.1411,
+    "WATER": 0.0,
+    "SMOKE": 0.8589,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5517": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 154,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5521": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9444,
+   "n_train_px": 18,
+   "fractions": {
+    "LAND": 0.9444,
+    "WATER": 0.0,
+    "SMOKE": 0.0556,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5522": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5934,
+   "n_train_px": 573,
+   "fractions": {
+    "LAND": 0.5934,
+    "WATER": 0.0,
+    "SMOKE": 0.4066,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5523": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 105,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5532": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5534": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5319,
+   "n_train_px": 502,
+   "fractions": {
+    "LAND": 0.5319,
+    "WATER": 0.0,
+    "SMOKE": 0.4602,
+    "CLOUD": 0.008,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5543": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7838,
+   "n_train_px": 148,
+   "fractions": {
+    "LAND": 0.7838,
+    "WATER": 0.0,
+    "SMOKE": 0.1351,
+    "CLOUD": 0.0811,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5546": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9625,
+   "n_train_px": 80,
+   "fractions": {
+    "LAND": 0.9625,
+    "WATER": 0.0,
+    "SMOKE": 0.0375,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5562": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 4,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5566": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7522,
+   "n_train_px": 113,
+   "fractions": {
+    "LAND": 0.7522,
+    "WATER": 0.0,
+    "SMOKE": 0.2478,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5568": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 105,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5570": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 3,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5584": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5674,
+   "n_train_px": 319,
+   "fractions": {
+    "LAND": 0.4326,
+    "WATER": 0.0,
+    "SMOKE": 0.5674,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5585": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 6,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5587": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9598,
+   "n_train_px": 199,
+   "fractions": {
+    "LAND": 0.0402,
+    "WATER": 0.0,
+    "SMOKE": 0.9598,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5592": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.999,
+   "n_train_px": 3116,
+   "fractions": {
+    "LAND": 0.999,
+    "WATER": 0.0,
+    "SMOKE": 0.001,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "5593": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5599": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.6932,
+   "n_train_px": 352,
+   "fractions": {
+    "LAND": 0.2756,
+    "WATER": 0.0,
+    "SMOKE": 0.6932,
+    "CLOUD": 0.0312,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5800": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9524,
+   "n_train_px": 9121,
+   "fractions": {
+    "LAND": 0.0459,
+    "WATER": 0.0,
+    "SMOKE": 0.9524,
+    "CLOUD": 0.001,
+    "BURN": 0.0007
+   },
+   "uncertain": false
+  },
+  "5802": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 6,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5813": {
+   "class": "CLOUD",
+   "code": 40,
+   "purity": 0.6458,
+   "n_train_px": 415,
+   "fractions": {
+    "LAND": 0.1663,
+    "WATER": 0.0,
+    "SMOKE": 0.188,
+    "CLOUD": 0.6458,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5816": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8448,
+   "n_train_px": 5794,
+   "fractions": {
+    "LAND": 0.8448,
+    "WATER": 0.0,
+    "SMOKE": 0.1065,
+    "CLOUD": 0.0487,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "5818": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9765,
+   "n_train_px": 213,
+   "fractions": {
+    "LAND": 0.9765,
+    "WATER": 0.0,
+    "SMOKE": 0.0235,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5819": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5717,
+   "n_train_px": 2879,
+   "fractions": {
+    "LAND": 0.5717,
+    "WATER": 0.0,
+    "SMOKE": 0.4283,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5823": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 713,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "5828": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7112,
+   "n_train_px": 329,
+   "fractions": {
+    "LAND": 0.7112,
+    "WATER": 0.0,
+    "SMOKE": 0.2888,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5830": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 15,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5838": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8478,
+   "n_train_px": 92,
+   "fractions": {
+    "LAND": 0.8478,
+    "WATER": 0.0,
+    "SMOKE": 0.1196,
+    "CLOUD": 0.0109,
+    "BURN": 0.0217
+   },
+   "uncertain": true
+  },
+  "5843": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7174,
+   "n_train_px": 1628,
+   "fractions": {
+    "LAND": 0.7174,
+    "WATER": 0.0,
+    "SMOKE": 0.2813,
+    "CLOUD": 0.0006,
+    "BURN": 0.0006
+   },
+   "uncertain": false
+  },
+  "5846": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1287,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "5851": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9394,
+   "n_train_px": 33,
+   "fractions": {
+    "LAND": 0.9394,
+    "WATER": 0.0,
+    "SMOKE": 0.0606,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5855": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 101,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5856": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9723,
+   "n_train_px": 904,
+   "fractions": {
+    "LAND": 0.9723,
+    "WATER": 0.0,
+    "SMOKE": 0.0254,
+    "CLOUD": 0.0022,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "5860": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5862": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9824,
+   "n_train_px": 4156,
+   "fractions": {
+    "LAND": 0.006,
+    "WATER": 0.0,
+    "SMOKE": 0.9824,
+    "CLOUD": 0.0115,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "5865": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9821,
+   "n_train_px": 7258,
+   "fractions": {
+    "LAND": 0.0102,
+    "WATER": 0.0,
+    "SMOKE": 0.9821,
+    "CLOUD": 0.0077,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "5867": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.8069,
+   "n_train_px": 1771,
+   "fractions": {
+    "LAND": 0.1931,
+    "WATER": 0.0,
+    "SMOKE": 0.8069,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "5872": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.7587,
+   "n_train_px": 22739,
+   "fractions": {
+    "LAND": 0.0481,
+    "WATER": 0.0,
+    "SMOKE": 0.7587,
+    "CLOUD": 0.193,
+    "BURN": 0.0002
+   },
+   "uncertain": false
+  },
+  "5873": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 679,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "5874": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5641,
+   "n_train_px": 195,
+   "fractions": {
+    "LAND": 0.2256,
+    "WATER": 0.0,
+    "SMOKE": 0.5641,
+    "CLOUD": 0.2103,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5876": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9462,
+   "n_train_px": 186,
+   "fractions": {
+    "LAND": 0.9462,
+    "WATER": 0.0,
+    "SMOKE": 0.0538,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5877": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 10102,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "5879": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1226,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "5884": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9375,
+   "n_train_px": 3329,
+   "fractions": {
+    "LAND": 0.0487,
+    "WATER": 0.0,
+    "SMOKE": 0.9375,
+    "CLOUD": 0.0138,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "5885": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5294,
+   "n_train_px": 85,
+   "fractions": {
+    "LAND": 0.5294,
+    "WATER": 0.0,
+    "SMOKE": 0.4706,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5886": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6667,
+   "n_train_px": 15,
+   "fractions": {
+    "LAND": 0.6667,
+    "WATER": 0.0,
+    "SMOKE": 0.3333,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5893": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.8113,
+   "n_train_px": 159,
+   "fractions": {
+    "LAND": 0.1635,
+    "WATER": 0.0,
+    "SMOKE": 0.8113,
+    "CLOUD": 0.0252,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "5894": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.8095,
+   "n_train_px": 210,
+   "fractions": {
+    "LAND": 0.1095,
+    "WATER": 0.0,
+    "SMOKE": 0.8095,
+    "CLOUD": 0.0571,
+    "BURN": 0.0238
+   },
+   "uncertain": true
+  },
+  "5898": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.6722,
+   "n_train_px": 26725,
+   "fractions": {
+    "LAND": 0.045,
+    "WATER": 0.0,
+    "SMOKE": 0.6722,
+    "CLOUD": 0.2828,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "6423": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.4118,
+   "n_train_px": 17,
+   "fractions": {
+    "LAND": 0.4118,
+    "WATER": 0.0,
+    "SMOKE": 0.2353,
+    "CLOUD": 0.2941,
+    "BURN": 0.0588
+   },
+   "uncertain": true
+  },
+  "6444": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7429,
+   "n_train_px": 35,
+   "fractions": {
+    "LAND": 0.7429,
+    "WATER": 0.0,
+    "SMOKE": 0.2,
+    "CLOUD": 0.0571,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "6456": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "6497": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8235,
+   "n_train_px": 51,
+   "fractions": {
+    "LAND": 0.8235,
+    "WATER": 0.0,
+    "SMOKE": 0.1569,
+    "CLOUD": 0.0196,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "12102": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 3,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "12103": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9992,
+   "n_train_px": 1305,
+   "fractions": {
+    "LAND": 0.9992,
+    "WATER": 0.0,
+    "SMOKE": 0.0008,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "12109": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 110,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "12110": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 395,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "12111": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 392,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "12112": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 18,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "12114": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9997,
+   "n_train_px": 6801,
+   "fractions": {
+    "LAND": 0.9997,
+    "WATER": 0.0,
+    "SMOKE": 0.0003,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "12133": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 186,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "12134": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6,
+   "n_train_px": 5,
+   "fractions": {
+    "LAND": 0.6,
+    "WATER": 0.0,
+    "SMOKE": 0.4,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "12141": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 167,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "12144": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 6,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "12147": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 666,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "12152": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 328,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "12162": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "12164": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 3,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "12172": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 434,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "12175": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 611,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "12184": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9868,
+   "n_train_px": 76,
+   "fractions": {
+    "LAND": 0.9868,
+    "WATER": 0.0,
+    "SMOKE": 0.0132,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "12190": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 917,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "12191": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 49,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "14509": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9808,
+   "n_train_px": 8970,
+   "fractions": {
+    "LAND": 0.9808,
+    "WATER": 0.0,
+    "SMOKE": 0.0192,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "14511": {
+   "class": "CLOUD",
+   "code": 40,
+   "purity": 0.9957,
+   "n_train_px": 117740,
+   "fractions": {
+    "LAND": 0.0001,
+    "WATER": 0.0,
+    "SMOKE": 0.0043,
+    "CLOUD": 0.9957,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "14512": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.6667,
+   "n_train_px": 6,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 0.6667,
+    "CLOUD": 0.3333,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "14516": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 77,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "14517": {
+   "class": "CLOUD",
+   "code": 40,
+   "purity": 0.9998,
+   "n_train_px": 405843,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0001,
+    "CLOUD": 0.9998,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "14518": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9311,
+   "n_train_px": 8461,
+   "fractions": {
+    "LAND": 0.9311,
+    "WATER": 0.0,
+    "SMOKE": 0.0603,
+    "CLOUD": 0.0086,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "14521": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8286,
+   "n_train_px": 37944,
+   "fractions": {
+    "LAND": 0.8286,
+    "WATER": 0.0,
+    "SMOKE": 0.1709,
+    "CLOUD": 0.0005,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "14533": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5526,
+   "n_train_px": 38,
+   "fractions": {
+    "LAND": 0.5526,
+    "WATER": 0.0,
+    "SMOKE": 0.4474,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "14543": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "14562": {
+   "class": "CLOUD",
+   "code": 40,
+   "purity": 0.6,
+   "n_train_px": 35,
+   "fractions": {
+    "LAND": 0.1714,
+    "WATER": 0.0,
+    "SMOKE": 0.2286,
+    "CLOUD": 0.6,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "14570": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "14572": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.88,
+   "n_train_px": 50,
+   "fractions": {
+    "LAND": 0.88,
+    "WATER": 0.0,
+    "SMOKE": 0.06,
+    "CLOUD": 0.06,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "14573": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5898,
+   "n_train_px": 412,
+   "fractions": {
+    "LAND": 0.5898,
+    "WATER": 0.0,
+    "SMOKE": 0.4078,
+    "CLOUD": 0.0024,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "14578": {
+   "class": "CLOUD",
+   "code": 40,
+   "purity": 0.8825,
+   "n_train_px": 570,
+   "fractions": {
+    "LAND": 0.0632,
+    "WATER": 0.0,
+    "SMOKE": 0.0544,
+    "CLOUD": 0.8825,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "14592": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9763,
+   "n_train_px": 55365,
+   "fractions": {
+    "LAND": 0.9763,
+    "WATER": 0.0,
+    "SMOKE": 0.0234,
+    "CLOUD": 0.0003,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "14597": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9074,
+   "n_train_px": 1857,
+   "fractions": {
+    "LAND": 0.9074,
+    "WATER": 0.0,
+    "SMOKE": 0.0048,
+    "CLOUD": 0.0878,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "16000": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7286,
+   "n_train_px": 8267,
+   "fractions": {
+    "LAND": 0.7286,
+    "WATER": 0.0,
+    "SMOKE": 0.2714,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "16006": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9178,
+   "n_train_px": 219,
+   "fractions": {
+    "LAND": 0.0822,
+    "WATER": 0.0,
+    "SMOKE": 0.9178,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "16007": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.75,
+   "n_train_px": 96,
+   "fractions": {
+    "LAND": 0.75,
+    "WATER": 0.0,
+    "SMOKE": 0.2396,
+    "CLOUD": 0.0104,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "16014": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9816,
+   "n_train_px": 14654,
+   "fractions": {
+    "LAND": 0.9816,
+    "WATER": 0.0,
+    "SMOKE": 0.0183,
+    "CLOUD": 0.0001,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "16023": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9141,
+   "n_train_px": 1001,
+   "fractions": {
+    "LAND": 0.9141,
+    "WATER": 0.0,
+    "SMOKE": 0.0849,
+    "CLOUD": 0.001,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "16024": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.6167,
+   "n_train_px": 1936,
+   "fractions": {
+    "LAND": 0.3833,
+    "WATER": 0.0,
+    "SMOKE": 0.6167,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "16030": {
+   "class": "CLOUD",
+   "code": 40,
+   "purity": 0.905,
+   "n_train_px": 421,
+   "fractions": {
+    "LAND": 0.0523,
+    "WATER": 0.0,
+    "SMOKE": 0.0428,
+    "CLOUD": 0.905,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "16035": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 659,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "16036": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 213,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "16045": {
+   "class": "CLOUD",
+   "code": 40,
+   "purity": 0.9824,
+   "n_train_px": 15745,
+   "fractions": {
+    "LAND": 0.006,
+    "WATER": 0.0,
+    "SMOKE": 0.0116,
+    "CLOUD": 0.9824,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "16049": {
+   "class": "CLOUD",
+   "code": 40,
+   "purity": 0.5305,
+   "n_train_px": 6910,
+   "fractions": {
+    "LAND": 0.0428,
+    "WATER": 0.0,
+    "SMOKE": 0.4266,
+    "CLOUD": 0.5305,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "16051": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9444,
+   "n_train_px": 144,
+   "fractions": {
+    "LAND": 0.0556,
+    "WATER": 0.0,
+    "SMOKE": 0.9444,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "16057": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5265,
+   "n_train_px": 73074,
+   "fractions": {
+    "LAND": 0.3617,
+    "WATER": 0.0,
+    "SMOKE": 0.5265,
+    "CLOUD": 0.1119,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "16068": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9512,
+   "n_train_px": 3157,
+   "fractions": {
+    "LAND": 0.9512,
+    "WATER": 0.0,
+    "SMOKE": 0.0488,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "16076": {
+   "class": "CLOUD",
+   "code": 40,
+   "purity": 0.8819,
+   "n_train_px": 5506,
+   "fractions": {
+    "LAND": 0.0044,
+    "WATER": 0.0,
+    "SMOKE": 0.1137,
+    "CLOUD": 0.8819,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "16085": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5312,
+   "n_train_px": 3891,
+   "fractions": {
+    "LAND": 0.1205,
+    "WATER": 0.0,
+    "SMOKE": 0.5312,
+    "CLOUD": 0.3482,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "16087": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6037,
+   "n_train_px": 97496,
+   "fractions": {
+    "LAND": 0.6037,
+    "WATER": 0.0,
+    "SMOKE": 0.3796,
+    "CLOUD": 0.0167,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "16093": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 4,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "16094": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8698,
+   "n_train_px": 13159,
+   "fractions": {
+    "LAND": 0.8698,
+    "WATER": 0.0,
+    "SMOKE": 0.1302,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "21300": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9802,
+   "n_train_px": 14339,
+   "fractions": {
+    "LAND": 0.0197,
+    "WATER": 0.0,
+    "SMOKE": 0.9802,
+    "CLOUD": 0.0,
+    "BURN": 0.0001
+   },
+   "uncertain": false
+  },
+  "21308": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 0.5214,
+   "n_train_px": 40296,
+   "fractions": {
+    "LAND": 0.2776,
+    "WATER": 0.0,
+    "SMOKE": 0.201,
+    "CLOUD": 0.0,
+    "BURN": 0.5214
+   },
+   "uncertain": true
+  },
+  "21310": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 0.6549,
+   "n_train_px": 1246,
+   "fractions": {
+    "LAND": 0.3451,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.6549
+   },
+   "uncertain": false
+  },
+  "21314": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6667,
+   "n_train_px": 3,
+   "fractions": {
+    "LAND": 0.6667,
+    "WATER": 0.0,
+    "SMOKE": 0.3333,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "21322": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.8372,
+   "n_train_px": 15064,
+   "fractions": {
+    "LAND": 0.0131,
+    "WATER": 0.0007,
+    "SMOKE": 0.8372,
+    "CLOUD": 0.0,
+    "BURN": 0.149
+   },
+   "uncertain": false
+  },
+  "21323": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 0.809,
+   "n_train_px": 89,
+   "fractions": {
+    "LAND": 0.191,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.809
+   },
+   "uncertain": true
+  },
+  "21324": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 0.6137,
+   "n_train_px": 10729,
+   "fractions": {
+    "LAND": 0.0544,
+    "WATER": 0.001,
+    "SMOKE": 0.3309,
+    "CLOUD": 0.0,
+    "BURN": 0.6137
+   },
+   "uncertain": false
+  },
+  "21327": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.4489,
+   "n_train_px": 6133,
+   "fractions": {
+    "LAND": 0.4489,
+    "WATER": 0.0,
+    "SMOKE": 0.2231,
+    "CLOUD": 0.0002,
+    "BURN": 0.3279
+   },
+   "uncertain": true
+  },
+  "21331": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7143,
+   "n_train_px": 7,
+   "fractions": {
+    "LAND": 0.7143,
+    "WATER": 0.0,
+    "SMOKE": 0.2857,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "21333": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 9,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "21339": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 0.9743,
+   "n_train_px": 21930,
+   "fractions": {
+    "LAND": 0.0052,
+    "WATER": 0.0,
+    "SMOKE": 0.0204,
+    "CLOUD": 0.0,
+    "BURN": 0.9743
+   },
+   "uncertain": false
+  },
+  "21342": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7684,
+   "n_train_px": 652,
+   "fractions": {
+    "LAND": 0.7684,
+    "WATER": 0.0,
+    "SMOKE": 0.2301,
+    "CLOUD": 0.0,
+    "BURN": 0.0015
+   },
+   "uncertain": false
+  },
+  "21347": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 0.6619,
+   "n_train_px": 40589,
+   "fractions": {
+    "LAND": 0.3378,
+    "WATER": 0.0,
+    "SMOKE": 0.0004,
+    "CLOUD": 0.0,
+    "BURN": 0.6619
+   },
+   "uncertain": false
+  },
+  "21349": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 0.803,
+   "n_train_px": 3040,
+   "fractions": {
+    "LAND": 0.0898,
+    "WATER": 0.0,
+    "SMOKE": 0.1072,
+    "CLOUD": 0.0,
+    "BURN": 0.803
+   },
+   "uncertain": false
+  },
+  "21355": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9899,
+   "n_train_px": 993,
+   "fractions": {
+    "LAND": 0.9899,
+    "WATER": 0.0,
+    "SMOKE": 0.001,
+    "CLOUD": 0.0,
+    "BURN": 0.0091
+   },
+   "uncertain": false
+  },
+  "21365": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 1.0,
+   "n_train_px": 8,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 1.0
+   },
+   "uncertain": true
+  },
+  "21368": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.7106,
+   "n_train_px": 11871,
+   "fractions": {
+    "LAND": 0.2402,
+    "WATER": 0.0,
+    "SMOKE": 0.7106,
+    "CLOUD": 0.0,
+    "BURN": 0.0492
+   },
+   "uncertain": false
+  },
+  "21371": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8786,
+   "n_train_px": 346,
+   "fractions": {
+    "LAND": 0.8786,
+    "WATER": 0.0,
+    "SMOKE": 0.0491,
+    "CLOUD": 0.0,
+    "BURN": 0.0723
+   },
+   "uncertain": true
+  },
+  "21377": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 1.0
+   },
+   "uncertain": true
+  },
+  "21378": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5227,
+   "n_train_px": 11862,
+   "fractions": {
+    "LAND": 0.5227,
+    "WATER": 0.0,
+    "SMOKE": 0.0062,
+    "CLOUD": 0.0,
+    "BURN": 0.4711
+   },
+   "uncertain": true
+  },
+  "21383": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 0.9496,
+   "n_train_px": 893,
+   "fractions": {
+    "LAND": 0.0504,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.9496
+   },
+   "uncertain": false
+  },
+  "21386": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 52,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "23210": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2584,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "23215": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 8,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "23227": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "23228": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9293,
+   "n_train_px": 86436,
+   "fractions": {
+    "LAND": 0.9293,
+    "WATER": 0.0,
+    "SMOKE": 0.0707,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "23243": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 579,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "23248": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6964,
+   "n_train_px": 224,
+   "fractions": {
+    "LAND": 0.6964,
+    "WATER": 0.0,
+    "SMOKE": 0.3036,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "23249": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 844,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "23256": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9997,
+   "n_train_px": 52560,
+   "fractions": {
+    "LAND": 0.9997,
+    "WATER": 0.0,
+    "SMOKE": 0.0003,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "23258": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 71,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "23259": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "23260": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 243,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "23264": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 42,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "23265": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6734,
+   "n_train_px": 463302,
+   "fractions": {
+    "LAND": 0.6734,
+    "WATER": 0.0,
+    "SMOKE": 0.3266,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "23266": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5271,
+   "n_train_px": 554,
+   "fractions": {
+    "LAND": 0.4729,
+    "WATER": 0.0,
+    "SMOKE": 0.5271,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "23276": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 784,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "23281": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 447,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "23287": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9999,
+   "n_train_px": 7751,
+   "fractions": {
+    "LAND": 0.9999,
+    "WATER": 0.0,
+    "SMOKE": 0.0001,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "23293": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9469,
+   "n_train_px": 1433407,
+   "fractions": {
+    "LAND": 0.9469,
+    "WATER": 0.0,
+    "SMOKE": 0.0528,
+    "CLOUD": 0.0003,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "23297": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9497,
+   "n_train_px": 1512,
+   "fractions": {
+    "LAND": 0.0503,
+    "WATER": 0.0,
+    "SMOKE": 0.9497,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "27314": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7251,
+   "n_train_px": 371,
+   "fractions": {
+    "LAND": 0.7251,
+    "WATER": 0.0027,
+    "SMOKE": 0.1024,
+    "CLOUD": 0.0,
+    "BURN": 0.1698
+   },
+   "uncertain": true
+  },
+  "27333": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7482,
+   "n_train_px": 818,
+   "fractions": {
+    "LAND": 0.7482,
+    "WATER": 0.0012,
+    "SMOKE": 0.0024,
+    "CLOUD": 0.0,
+    "BURN": 0.2482
+   },
+   "uncertain": false
+  },
+  "27360": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5337,
+   "n_train_px": 594,
+   "fractions": {
+    "LAND": 0.4663,
+    "WATER": 0.0,
+    "SMOKE": 0.5337,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "27362": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8954,
+   "n_train_px": 2439,
+   "fractions": {
+    "LAND": 0.8954,
+    "WATER": 0.0,
+    "SMOKE": 0.009,
+    "CLOUD": 0.0,
+    "BURN": 0.0955
+   },
+   "uncertain": false
+  },
+  "27370": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8708,
+   "n_train_px": 6206,
+   "fractions": {
+    "LAND": 0.8708,
+    "WATER": 0.0018,
+    "SMOKE": 0.0008,
+    "CLOUD": 0.0,
+    "BURN": 0.1267
+   },
+   "uncertain": false
+  },
+  "27371": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.835,
+   "n_train_px": 7195,
+   "fractions": {
+    "LAND": 0.835,
+    "WATER": 0.0177,
+    "SMOKE": 0.0029,
+    "CLOUD": 0.0,
+    "BURN": 0.1444
+   },
+   "uncertain": false
+  },
+  "27807": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9785,
+   "n_train_px": 1444,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0007,
+    "SMOKE": 0.9785,
+    "CLOUD": 0.0,
+    "BURN": 0.0208
+   },
+   "uncertain": false
+  },
+  "27835": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 37,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "27843": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9933,
+   "n_train_px": 4185,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0036,
+    "SMOKE": 0.9933,
+    "CLOUD": 0.0,
+    "BURN": 0.0031
+   },
+   "uncertain": false
+  },
+  "27855": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.791,
+   "n_train_px": 445,
+   "fractions": {
+    "LAND": 0.0022,
+    "WATER": 0.2067,
+    "SMOKE": 0.791,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "27866": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9911,
+   "n_train_px": 60609,
+   "fractions": {
+    "LAND": 0.0011,
+    "WATER": 0.0012,
+    "SMOKE": 0.9911,
+    "CLOUD": 0.0,
+    "BURN": 0.0066
+   },
+   "uncertain": false
+  },
+  "27868": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 510,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "27870": {
+   "class": "WATER",
+   "code": 15,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 1.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "27899": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 488,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31709": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 103,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31710": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 161,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31717": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 13,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31721": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 32,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31724": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 88,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31726": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 36,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31730": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 3,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31733": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 41,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31734": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31743": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 30,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31744": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31746": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 637,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "31747": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 3106,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "31753": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 148,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31760": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 87,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31763": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1804,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "31766": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 33,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31767": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 232,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31778": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 139,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31783": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 7,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31792": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31793": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 3,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31795": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 138,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "31799": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9919,
+   "n_train_px": 2956,
+   "fractions": {
+    "LAND": 0.9919,
+    "WATER": 0.0,
+    "SMOKE": 0.0081,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34100": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 29034,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34103": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 242,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "34106": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 662,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34107": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1204,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34108": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1872,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34119": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9852,
+   "n_train_px": 175529,
+   "fractions": {
+    "LAND": 0.9852,
+    "WATER": 0.0,
+    "SMOKE": 0.0147,
+    "CLOUD": 0.0001,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34122": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 41700,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34129": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9671,
+   "n_train_px": 7484,
+   "fractions": {
+    "LAND": 0.9671,
+    "WATER": 0.0,
+    "SMOKE": 0.0329,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34131": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 24031,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34134": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 528,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34140": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 891,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34141": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9998,
+   "n_train_px": 5410,
+   "fractions": {
+    "LAND": 0.9998,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0002
+   },
+   "uncertain": false
+  },
+  "34142": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "34147": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9636,
+   "n_train_px": 12569,
+   "fractions": {
+    "LAND": 0.9636,
+    "WATER": 0.0,
+    "SMOKE": 0.036,
+    "CLOUD": 0.0003,
+    "BURN": 0.0001
+   },
+   "uncertain": false
+  },
+  "34150": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 14,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "34151": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 341,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "34152": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 19495,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34153": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 98144,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34168": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9876,
+   "n_train_px": 140575,
+   "fractions": {
+    "LAND": 0.9876,
+    "WATER": 0.0,
+    "SMOKE": 0.0124,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34176": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 4578,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34178": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 331,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "34181": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 681,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34189": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 848,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34192": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "34193": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 86,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "34194": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 998,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34195": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 27,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "34196": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9848,
+   "n_train_px": 26268,
+   "fractions": {
+    "LAND": 0.9848,
+    "WATER": 0.0,
+    "SMOKE": 0.0152,
+    "CLOUD": 0.0001,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "34197": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 46,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35703": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 116,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35709": {
+   "class": "CLOUD",
+   "code": 40,
+   "purity": 0.5338,
+   "n_train_px": 3649,
+   "fractions": {
+    "LAND": 0.1255,
+    "WATER": 0.0,
+    "SMOKE": 0.3406,
+    "CLOUD": 0.5338,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35712": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1384,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "35717": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35718": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 43,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35720": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 9,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35726": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 336,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35728": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7934,
+   "n_train_px": 57439,
+   "fractions": {
+    "LAND": 0.7934,
+    "WATER": 0.0,
+    "SMOKE": 0.1278,
+    "CLOUD": 0.0787,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "35731": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 251,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35733": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9953,
+   "n_train_px": 36775,
+   "fractions": {
+    "LAND": 0.9953,
+    "WATER": 0.0,
+    "SMOKE": 0.004,
+    "CLOUD": 0.0007,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "35748": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9995,
+   "n_train_px": 37275,
+   "fractions": {
+    "LAND": 0.9995,
+    "WATER": 0.0,
+    "SMOKE": 0.0005,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "35750": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5535,
+   "n_train_px": 8811,
+   "fractions": {
+    "LAND": 0.5535,
+    "WATER": 0.0,
+    "SMOKE": 0.391,
+    "CLOUD": 0.0555,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35755": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 49,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35759": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 8231,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "35762": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9998,
+   "n_train_px": 9006,
+   "fractions": {
+    "LAND": 0.9998,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0002,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "35763": {
+   "class": "CLOUD",
+   "code": 40,
+   "purity": 0.5784,
+   "n_train_px": 3501,
+   "fractions": {
+    "LAND": 0.4002,
+    "WATER": 0.0,
+    "SMOKE": 0.0214,
+    "CLOUD": 0.5784,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35765": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9714,
+   "n_train_px": 1257,
+   "fractions": {
+    "LAND": 0.9714,
+    "WATER": 0.0,
+    "SMOKE": 0.0286,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "35768": {
+   "class": "CLOUD",
+   "code": 40,
+   "purity": 0.5038,
+   "n_train_px": 23667,
+   "fractions": {
+    "LAND": 0.0308,
+    "WATER": 0.0,
+    "SMOKE": 0.4654,
+    "CLOUD": 0.5038,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35771": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 890,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "35776": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 353,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35778": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 80,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35788": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 595,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "35789": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5767,
+   "n_train_px": 3605,
+   "fractions": {
+    "LAND": 0.5767,
+    "WATER": 0.0,
+    "SMOKE": 0.0436,
+    "CLOUD": 0.3798,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35790": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9929,
+   "n_train_px": 702,
+   "fractions": {
+    "LAND": 0.9929,
+    "WATER": 0.0,
+    "SMOKE": 0.0071,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "35791": {
+   "class": "CLOUD",
+   "code": 40,
+   "purity": 0.8247,
+   "n_train_px": 97,
+   "fractions": {
+    "LAND": 0.0619,
+    "WATER": 0.0,
+    "SMOKE": 0.1134,
+    "CLOUD": 0.8247,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "35793": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 5259,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "35796": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9993,
+   "n_train_px": 1416,
+   "fractions": {
+    "LAND": 0.9993,
+    "WATER": 0.0,
+    "SMOKE": 0.0007,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "35797": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9988,
+   "n_train_px": 1662,
+   "fractions": {
+    "LAND": 0.9988,
+    "WATER": 0.0,
+    "SMOKE": 0.0012,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "39604": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.835,
+   "n_train_px": 4115634,
+   "fractions": {
+    "LAND": 0.835,
+    "WATER": 0.0147,
+    "SMOKE": 0.1431,
+    "CLOUD": 0.0,
+    "BURN": 0.0072
+   },
+   "uncertain": false
+  },
+  "39608": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5275,
+   "n_train_px": 95439,
+   "fractions": {
+    "LAND": 0.4219,
+    "WATER": 0.0082,
+    "SMOKE": 0.5275,
+    "CLOUD": 0.0078,
+    "BURN": 0.0346
+   },
+   "uncertain": true
+  },
+  "39609": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5655,
+   "n_train_px": 30054,
+   "fractions": {
+    "LAND": 0.5655,
+    "WATER": 0.0017,
+    "SMOKE": 0.3281,
+    "CLOUD": 0.0,
+    "BURN": 0.1046
+   },
+   "uncertain": true
+  },
+  "39618": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "39629": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7231,
+   "n_train_px": 65,
+   "fractions": {
+    "LAND": 0.7231,
+    "WATER": 0.0,
+    "SMOKE": 0.2769,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "39642": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.6681,
+   "n_train_px": 10802,
+   "fractions": {
+    "LAND": 0.1798,
+    "WATER": 0.0039,
+    "SMOKE": 0.6681,
+    "CLOUD": 0.0001,
+    "BURN": 0.1481
+   },
+   "uncertain": false
+  },
+  "39645": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9615,
+   "n_train_px": 1114312,
+   "fractions": {
+    "LAND": 0.0309,
+    "WATER": 0.0052,
+    "SMOKE": 0.9615,
+    "CLOUD": 0.0012,
+    "BURN": 0.0012
+   },
+   "uncertain": false
+  },
+  "39646": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8861,
+   "n_train_px": 561445,
+   "fractions": {
+    "LAND": 0.8861,
+    "WATER": 0.0004,
+    "SMOKE": 0.1121,
+    "CLOUD": 0.0,
+    "BURN": 0.0015
+   },
+   "uncertain": false
+  },
+  "39660": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9851,
+   "n_train_px": 31180,
+   "fractions": {
+    "LAND": 0.0068,
+    "WATER": 0.0,
+    "SMOKE": 0.9851,
+    "CLOUD": 0.008,
+    "BURN": 0.0001
+   },
+   "uncertain": false
+  },
+  "39662": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.795,
+   "n_train_px": 161,
+   "fractions": {
+    "LAND": 0.795,
+    "WATER": 0.0,
+    "SMOKE": 0.205,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "39664": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9754,
+   "n_train_px": 68742,
+   "fractions": {
+    "LAND": 0.9754,
+    "WATER": 0.0002,
+    "SMOKE": 0.0244,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "39677": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.6473,
+   "n_train_px": 8092,
+   "fractions": {
+    "LAND": 0.3397,
+    "WATER": 0.001,
+    "SMOKE": 0.6473,
+    "CLOUD": 0.0,
+    "BURN": 0.012
+   },
+   "uncertain": false
+  },
+  "39678": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.958,
+   "n_train_px": 833,
+   "fractions": {
+    "LAND": 0.958,
+    "WATER": 0.0,
+    "SMOKE": 0.042,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "39691": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9531,
+   "n_train_px": 128,
+   "fractions": {
+    "LAND": 0.9531,
+    "WATER": 0.0,
+    "SMOKE": 0.0391,
+    "CLOUD": 0.0,
+    "BURN": 0.0078
+   },
+   "uncertain": true
+  },
+  "39692": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9038,
+   "n_train_px": 644601,
+   "fractions": {
+    "LAND": 0.0927,
+    "WATER": 0.0001,
+    "SMOKE": 0.9038,
+    "CLOUD": 0.0033,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "39699": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5787,
+   "n_train_px": 254,
+   "fractions": {
+    "LAND": 0.3386,
+    "WATER": 0.0827,
+    "SMOKE": 0.5787,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "41703": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8374,
+   "n_train_px": 12984,
+   "fractions": {
+    "LAND": 0.8374,
+    "WATER": 0.0001,
+    "SMOKE": 0.0041,
+    "CLOUD": 0.0,
+    "BURN": 0.1584
+   },
+   "uncertain": false
+  },
+  "41709": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 0.5967,
+   "n_train_px": 10520,
+   "fractions": {
+    "LAND": 0.4004,
+    "WATER": 0.0,
+    "SMOKE": 0.0029,
+    "CLOUD": 0.0,
+    "BURN": 0.5967
+   },
+   "uncertain": true
+  },
+  "41711": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8559,
+   "n_train_px": 1734370,
+   "fractions": {
+    "LAND": 0.8559,
+    "WATER": 0.0003,
+    "SMOKE": 0.1142,
+    "CLOUD": 0.0,
+    "BURN": 0.0296
+   },
+   "uncertain": false
+  },
+  "41718": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 0.6667,
+   "n_train_px": 6,
+   "fractions": {
+    "LAND": 0.3333,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.6667
+   },
+   "uncertain": true
+  },
+  "41719": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8616,
+   "n_train_px": 927849,
+   "fractions": {
+    "LAND": 0.8616,
+    "WATER": 0.0001,
+    "SMOKE": 0.0645,
+    "CLOUD": 0.0,
+    "BURN": 0.0738
+   },
+   "uncertain": false
+  },
+  "41722": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.8537,
+   "n_train_px": 277630,
+   "fractions": {
+    "LAND": 0.112,
+    "WATER": 0.0,
+    "SMOKE": 0.8537,
+    "CLOUD": 0.0,
+    "BURN": 0.0343
+   },
+   "uncertain": false
+  },
+  "41726": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "41730": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9414,
+   "n_train_px": 1093,
+   "fractions": {
+    "LAND": 0.9414,
+    "WATER": 0.0,
+    "SMOKE": 0.021,
+    "CLOUD": 0.0,
+    "BURN": 0.0375
+   },
+   "uncertain": false
+  },
+  "41734": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5154,
+   "n_train_px": 13135,
+   "fractions": {
+    "LAND": 0.5154,
+    "WATER": 0.0146,
+    "SMOKE": 0.3975,
+    "CLOUD": 0.0,
+    "BURN": 0.0725
+   },
+   "uncertain": true
+  },
+  "41739": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7845,
+   "n_train_px": 80333,
+   "fractions": {
+    "LAND": 0.7845,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.2155
+   },
+   "uncertain": false
+  },
+  "41741": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6586,
+   "n_train_px": 913680,
+   "fractions": {
+    "LAND": 0.6586,
+    "WATER": 0.0004,
+    "SMOKE": 0.0665,
+    "CLOUD": 0.0,
+    "BURN": 0.2745
+   },
+   "uncertain": false
+  },
+  "41743": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 0.8199,
+   "n_train_px": 2487,
+   "fractions": {
+    "LAND": 0.1801,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.8199
+   },
+   "uncertain": false
+  },
+  "41745": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.7774,
+   "n_train_px": 24916,
+   "fractions": {
+    "LAND": 0.2225,
+    "WATER": 0.0001,
+    "SMOKE": 0.7774,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "41749": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9199,
+   "n_train_px": 562095,
+   "fractions": {
+    "LAND": 0.9199,
+    "WATER": 0.0,
+    "SMOKE": 0.0075,
+    "CLOUD": 0.0,
+    "BURN": 0.0726
+   },
+   "uncertain": false
+  },
+  "41765": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9923,
+   "n_train_px": 438108,
+   "fractions": {
+    "LAND": 0.9923,
+    "WATER": 0.0,
+    "SMOKE": 0.0052,
+    "CLOUD": 0.0,
+    "BURN": 0.0025
+   },
+   "uncertain": false
+  },
+  "41775": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7808,
+   "n_train_px": 148592,
+   "fractions": {
+    "LAND": 0.7808,
+    "WATER": 0.0001,
+    "SMOKE": 0.2173,
+    "CLOUD": 0.0,
+    "BURN": 0.0018
+   },
+   "uncertain": false
+  },
+  "41776": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 3,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "41780": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5788,
+   "n_train_px": 164145,
+   "fractions": {
+    "LAND": 0.5788,
+    "WATER": 0.0,
+    "SMOKE": 0.0067,
+    "CLOUD": 0.0,
+    "BURN": 0.4146
+   },
+   "uncertain": true
+  },
+  "41782": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7302,
+   "n_train_px": 908,
+   "fractions": {
+    "LAND": 0.7302,
+    "WATER": 0.0011,
+    "SMOKE": 0.0044,
+    "CLOUD": 0.0,
+    "BURN": 0.2643
+   },
+   "uncertain": false
+  },
+  "41791": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8618,
+   "n_train_px": 774,
+   "fractions": {
+    "LAND": 0.8618,
+    "WATER": 0.0,
+    "SMOKE": 0.0181,
+    "CLOUD": 0.0,
+    "BURN": 0.1202
+   },
+   "uncertain": false
+  },
+  "41792": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "42404": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.6175,
+   "n_train_px": 1973716,
+   "fractions": {
+    "LAND": 0.3809,
+    "WATER": 0.0,
+    "SMOKE": 0.6175,
+    "CLOUD": 0.0005,
+    "BURN": 0.0011
+   },
+   "uncertain": false
+  },
+  "42410": {
+   "class": "CLOUD",
+   "code": 40,
+   "purity": 0.9935,
+   "n_train_px": 459695,
+   "fractions": {
+    "LAND": 0.0064,
+    "WATER": 0.0,
+    "SMOKE": 0.0001,
+    "CLOUD": 0.9935,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "42412": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.7054,
+   "n_train_px": 256745,
+   "fractions": {
+    "LAND": 0.2929,
+    "WATER": 0.0,
+    "SMOKE": 0.7054,
+    "CLOUD": 0.0017,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "42416": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.455,
+   "n_train_px": 3470289,
+   "fractions": {
+    "LAND": 0.455,
+    "WATER": 0.0,
+    "SMOKE": 0.374,
+    "CLOUD": 0.171,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "42417": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.4224,
+   "n_train_px": 1795846,
+   "fractions": {
+    "LAND": 0.4224,
+    "WATER": 0.0002,
+    "SMOKE": 0.2709,
+    "CLOUD": 0.3065,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "42435": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "42453": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.8813,
+   "n_train_px": 973887,
+   "fractions": {
+    "LAND": 0.1178,
+    "WATER": 0.0001,
+    "SMOKE": 0.8813,
+    "CLOUD": 0.0008,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "42454": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7717,
+   "n_train_px": 1101755,
+   "fractions": {
+    "LAND": 0.7717,
+    "WATER": 0.0,
+    "SMOKE": 0.1279,
+    "CLOUD": 0.1004,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "42459": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5035,
+   "n_train_px": 48521,
+   "fractions": {
+    "LAND": 0.387,
+    "WATER": 0.0869,
+    "SMOKE": 0.5035,
+    "CLOUD": 0.0226,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "42460": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5731,
+   "n_train_px": 136874,
+   "fractions": {
+    "LAND": 0.4269,
+    "WATER": 0.0,
+    "SMOKE": 0.5731,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "42471": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9606,
+   "n_train_px": 431,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 0.9606,
+    "CLOUD": 0.0394,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "42474": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.8851,
+   "n_train_px": 477654,
+   "fractions": {
+    "LAND": 0.0871,
+    "WATER": 0.0147,
+    "SMOKE": 0.8851,
+    "CLOUD": 0.0132,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "42479": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6135,
+   "n_train_px": 2954141,
+   "fractions": {
+    "LAND": 0.6135,
+    "WATER": 0.0,
+    "SMOKE": 0.219,
+    "CLOUD": 0.1675,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "42480": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9756,
+   "n_train_px": 56564,
+   "fractions": {
+    "LAND": 0.0011,
+    "WATER": 0.0,
+    "SMOKE": 0.9756,
+    "CLOUD": 0.0233,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "42483": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5142,
+   "n_train_px": 932099,
+   "fractions": {
+    "LAND": 0.5142,
+    "WATER": 0.0,
+    "SMOKE": 0.1434,
+    "CLOUD": 0.3423,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "42487": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.539,
+   "n_train_px": 2520786,
+   "fractions": {
+    "LAND": 0.539,
+    "WATER": 0.0027,
+    "SMOKE": 0.4385,
+    "CLOUD": 0.0177,
+    "BURN": 0.0021
+   },
+   "uncertain": true
+  },
+  "42497": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5465,
+   "n_train_px": 13458,
+   "fractions": {
+    "LAND": 0.4535,
+    "WATER": 0.0,
+    "SMOKE": 0.5465,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "49304": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.84,
+   "n_train_px": 225,
+   "fractions": {
+    "LAND": 0.84,
+    "WATER": 0.0,
+    "SMOKE": 0.1467,
+    "CLOUD": 0.0,
+    "BURN": 0.0133
+   },
+   "uncertain": true
+  },
+  "49314": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.992,
+   "n_train_px": 26286,
+   "fractions": {
+    "LAND": 0.992,
+    "WATER": 0.0,
+    "SMOKE": 0.0037,
+    "CLOUD": 0.0,
+    "BURN": 0.0043
+   },
+   "uncertain": false
+  },
+  "49315": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 0.5643,
+   "n_train_px": 140,
+   "fractions": {
+    "LAND": 0.3286,
+    "WATER": 0.0,
+    "SMOKE": 0.1071,
+    "CLOUD": 0.0,
+    "BURN": 0.5643
+   },
+   "uncertain": true
+  },
+  "49324": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.893,
+   "n_train_px": 7252,
+   "fractions": {
+    "LAND": 0.893,
+    "WATER": 0.0001,
+    "SMOKE": 0.0888,
+    "CLOUD": 0.0006,
+    "BURN": 0.0175
+   },
+   "uncertain": false
+  },
+  "49327": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 265,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "49331": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9832,
+   "n_train_px": 2200,
+   "fractions": {
+    "LAND": 0.9832,
+    "WATER": 0.0,
+    "SMOKE": 0.0155,
+    "CLOUD": 0.0,
+    "BURN": 0.0014
+   },
+   "uncertain": false
+  },
+  "49333": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5464,
+   "n_train_px": 926,
+   "fractions": {
+    "LAND": 0.5464,
+    "WATER": 0.0,
+    "SMOKE": 0.0032,
+    "CLOUD": 0.0,
+    "BURN": 0.4503
+   },
+   "uncertain": true
+  },
+  "49334": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9997,
+   "n_train_px": 2969,
+   "fractions": {
+    "LAND": 0.9997,
+    "WATER": 0.0,
+    "SMOKE": 0.0003,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "49335": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6667,
+   "n_train_px": 6,
+   "fractions": {
+    "LAND": 0.6667,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.3333
+   },
+   "uncertain": true
+  },
+  "49337": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9933,
+   "n_train_px": 5202,
+   "fractions": {
+    "LAND": 0.9933,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0067
+   },
+   "uncertain": false
+  },
+  "49339": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6918,
+   "n_train_px": 3832,
+   "fractions": {
+    "LAND": 0.6918,
+    "WATER": 0.0,
+    "SMOKE": 0.03,
+    "CLOUD": 0.0,
+    "BURN": 0.2782
+   },
+   "uncertain": false
+  },
+  "49340": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 546,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "49342": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5738,
+   "n_train_px": 5661,
+   "fractions": {
+    "LAND": 0.348,
+    "WATER": 0.0,
+    "SMOKE": 0.5738,
+    "CLOUD": 0.0,
+    "BURN": 0.0783
+   },
+   "uncertain": true
+  },
+  "49345": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6889,
+   "n_train_px": 45,
+   "fractions": {
+    "LAND": 0.6889,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.3111
+   },
+   "uncertain": true
+  },
+  "49346": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8213,
+   "n_train_px": 58775,
+   "fractions": {
+    "LAND": 0.8213,
+    "WATER": 0.0,
+    "SMOKE": 0.0032,
+    "CLOUD": 0.0,
+    "BURN": 0.1754
+   },
+   "uncertain": false
+  },
+  "49348": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 6,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "49364": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9985,
+   "n_train_px": 4771,
+   "fractions": {
+    "LAND": 0.9985,
+    "WATER": 0.0,
+    "SMOKE": 0.0008,
+    "CLOUD": 0.0,
+    "BURN": 0.0006
+   },
+   "uncertain": false
+  },
+  "49367": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7196,
+   "n_train_px": 2065,
+   "fractions": {
+    "LAND": 0.7196,
+    "WATER": 0.0,
+    "SMOKE": 0.2223,
+    "CLOUD": 0.0005,
+    "BURN": 0.0576
+   },
+   "uncertain": false
+  },
+  "49369": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "49370": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 0.3906,
+   "n_train_px": 5778,
+   "fractions": {
+    "LAND": 0.3477,
+    "WATER": 0.0003,
+    "SMOKE": 0.2613,
+    "CLOUD": 0.0,
+    "BURN": 0.3906
+   },
+   "uncertain": true
+  },
+  "49376": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.974,
+   "n_train_px": 5580,
+   "fractions": {
+    "LAND": 0.974,
+    "WATER": 0.0,
+    "SMOKE": 0.0233,
+    "CLOUD": 0.0,
+    "BURN": 0.0027
+   },
+   "uncertain": false
+  },
+  "49381": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9747,
+   "n_train_px": 11192,
+   "fractions": {
+    "LAND": 0.9747,
+    "WATER": 0.0,
+    "SMOKE": 0.025,
+    "CLOUD": 0.0001,
+    "BURN": 0.0002
+   },
+   "uncertain": false
+  },
+  "49389": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6667,
+   "n_train_px": 12,
+   "fractions": {
+    "LAND": 0.6667,
+    "WATER": 0.0,
+    "SMOKE": 0.3333,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "49390": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.75,
+   "n_train_px": 4,
+   "fractions": {
+    "LAND": 0.75,
+    "WATER": 0.0,
+    "SMOKE": 0.25,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "49394": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.864,
+   "n_train_px": 33685,
+   "fractions": {
+    "LAND": 0.864,
+    "WATER": 0.0003,
+    "SMOKE": 0.0545,
+    "CLOUD": 0.0,
+    "BURN": 0.0812
+   },
+   "uncertain": false
+  },
+  "49399": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "50703": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9752,
+   "n_train_px": 28599,
+   "fractions": {
+    "LAND": 0.0002,
+    "WATER": 0.0,
+    "SMOKE": 0.9752,
+    "CLOUD": 0.0246,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "50705": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9714,
+   "n_train_px": 454,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 0.9714,
+    "CLOUD": 0.0286,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "50713": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.6817,
+   "n_train_px": 103136,
+   "fractions": {
+    "LAND": 0.1883,
+    "WATER": 0.1296,
+    "SMOKE": 0.6817,
+    "CLOUD": 0.0004,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "50727": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9966,
+   "n_train_px": 296,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 0.9966,
+    "CLOUD": 0.0034,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "50741": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 39,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "50776": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 159,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "50901": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 211,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "50903": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9999,
+   "n_train_px": 119015,
+   "fractions": {
+    "LAND": 0.9999,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0001
+   },
+   "uncertain": false
+  },
+  "50904": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "50908": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 173104,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "50914": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "50916": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9999,
+   "n_train_px": 47788,
+   "fractions": {
+    "LAND": 0.9999,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0001
+   },
+   "uncertain": false
+  },
+  "50917": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9993,
+   "n_train_px": 2980,
+   "fractions": {
+    "LAND": 0.9993,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0007
+   },
+   "uncertain": false
+  },
+  "50918": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9953,
+   "n_train_px": 10308,
+   "fractions": {
+    "LAND": 0.9953,
+    "WATER": 0.0,
+    "SMOKE": 0.0032,
+    "CLOUD": 0.0,
+    "BURN": 0.0015
+   },
+   "uncertain": false
+  },
+  "50922": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9415,
+   "n_train_px": 18737,
+   "fractions": {
+    "LAND": 0.9415,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0585
+   },
+   "uncertain": false
+  },
+  "50925": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9897,
+   "n_train_px": 1139178,
+   "fractions": {
+    "LAND": 0.9897,
+    "WATER": 0.0,
+    "SMOKE": 0.0103,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "50926": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 3032,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "50930": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 4056,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "50931": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "50933": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9993,
+   "n_train_px": 9882,
+   "fractions": {
+    "LAND": 0.9993,
+    "WATER": 0.0,
+    "SMOKE": 0.0007,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "50934": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9998,
+   "n_train_px": 58549,
+   "fractions": {
+    "LAND": 0.9998,
+    "WATER": 0.0,
+    "SMOKE": 0.0001,
+    "CLOUD": 0.0,
+    "BURN": 0.0001
+   },
+   "uncertain": false
+  },
+  "50935": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9998,
+   "n_train_px": 45429,
+   "fractions": {
+    "LAND": 0.9998,
+    "WATER": 0.0,
+    "SMOKE": 0.0001,
+    "CLOUD": 0.0,
+    "BURN": 0.0001
+   },
+   "uncertain": false
+  },
+  "50937": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 10,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "50940": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8493,
+   "n_train_px": 972576,
+   "fractions": {
+    "LAND": 0.8493,
+    "WATER": 0.0,
+    "SMOKE": 0.1425,
+    "CLOUD": 0.0,
+    "BURN": 0.0082
+   },
+   "uncertain": false
+  },
+  "50941": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9581,
+   "n_train_px": 167,
+   "fractions": {
+    "LAND": 0.9581,
+    "WATER": 0.0,
+    "SMOKE": 0.0419,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "50945": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 22572,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "50946": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9999,
+   "n_train_px": 150476,
+   "fractions": {
+    "LAND": 0.9999,
+    "WATER": 0.0,
+    "SMOKE": 0.0001,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "50957": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6772,
+   "n_train_px": 1772,
+   "fractions": {
+    "LAND": 0.6772,
+    "WATER": 0.0,
+    "SMOKE": 0.1202,
+    "CLOUD": 0.2026,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "50958": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.839,
+   "n_train_px": 1243100,
+   "fractions": {
+    "LAND": 0.839,
+    "WATER": 0.0,
+    "SMOKE": 0.1477,
+    "CLOUD": 0.0016,
+    "BURN": 0.0118
+   },
+   "uncertain": false
+  },
+  "50962": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.4545,
+   "n_train_px": 11,
+   "fractions": {
+    "LAND": 0.3636,
+    "WATER": 0.0,
+    "SMOKE": 0.4545,
+    "CLOUD": 0.1818,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "50967": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9476,
+   "n_train_px": 1508,
+   "fractions": {
+    "LAND": 0.9476,
+    "WATER": 0.0,
+    "SMOKE": 0.0524,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "50980": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 17,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "50988": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7038,
+   "n_train_px": 7333,
+   "fractions": {
+    "LAND": 0.7038,
+    "WATER": 0.0,
+    "SMOKE": 0.2227,
+    "CLOUD": 0.0735,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "50995": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 7817,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "50996": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 26,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "50999": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9996,
+   "n_train_px": 116532,
+   "fractions": {
+    "LAND": 0.9996,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0004
+   },
+   "uncertain": false
+  },
+  "53602": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8584,
+   "n_train_px": 1065186,
+   "fractions": {
+    "LAND": 0.8584,
+    "WATER": 0.0,
+    "SMOKE": 0.1416,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "53605": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 16,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "53606": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.4995,
+   "n_train_px": 22897,
+   "fractions": {
+    "LAND": 0.4953,
+    "WATER": 0.0,
+    "SMOKE": 0.4995,
+    "CLOUD": 0.0,
+    "BURN": 0.0052
+   },
+   "uncertain": true
+  },
+  "53607": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9999,
+   "n_train_px": 110531,
+   "fractions": {
+    "LAND": 0.9999,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0001
+   },
+   "uncertain": false
+  },
+  "53608": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9983,
+   "n_train_px": 273697,
+   "fractions": {
+    "LAND": 0.9983,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0017
+   },
+   "uncertain": false
+  },
+  "53612": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "53631": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8782,
+   "n_train_px": 812440,
+   "fractions": {
+    "LAND": 0.8782,
+    "WATER": 0.0,
+    "SMOKE": 0.1212,
+    "CLOUD": 0.0,
+    "BURN": 0.0006
+   },
+   "uncertain": false
+  },
+  "53633": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.914,
+   "n_train_px": 46349,
+   "fractions": {
+    "LAND": 0.914,
+    "WATER": 0.0,
+    "SMOKE": 0.086,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "53634": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7087,
+   "n_train_px": 745,
+   "fractions": {
+    "LAND": 0.7087,
+    "WATER": 0.0,
+    "SMOKE": 0.2913,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "53636": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.8348,
+   "n_train_px": 5495,
+   "fractions": {
+    "LAND": 0.1647,
+    "WATER": 0.0,
+    "SMOKE": 0.8348,
+    "CLOUD": 0.0,
+    "BURN": 0.0005
+   },
+   "uncertain": false
+  },
+  "53644": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5396,
+   "n_train_px": 158022,
+   "fractions": {
+    "LAND": 0.4603,
+    "WATER": 0.0,
+    "SMOKE": 0.5396,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "53646": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9999,
+   "n_train_px": 210618,
+   "fractions": {
+    "LAND": 0.9999,
+    "WATER": 0.0,
+    "SMOKE": 0.0001,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "53648": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 578720,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "53649": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5689,
+   "n_train_px": 4417,
+   "fractions": {
+    "LAND": 0.4286,
+    "WATER": 0.0,
+    "SMOKE": 0.5689,
+    "CLOUD": 0.0,
+    "BURN": 0.0025
+   },
+   "uncertain": true
+  },
+  "53651": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 711694,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "53654": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7961,
+   "n_train_px": 133790,
+   "fractions": {
+    "LAND": 0.7961,
+    "WATER": 0.0,
+    "SMOKE": 0.2039,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "53655": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9423,
+   "n_train_px": 172378,
+   "fractions": {
+    "LAND": 0.9423,
+    "WATER": 0.0,
+    "SMOKE": 0.0211,
+    "CLOUD": 0.0,
+    "BURN": 0.0365
+   },
+   "uncertain": false
+  },
+  "53658": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9347,
+   "n_train_px": 16287,
+   "fractions": {
+    "LAND": 0.9347,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0653
+   },
+   "uncertain": false
+  },
+  "53662": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5198,
+   "n_train_px": 49808,
+   "fractions": {
+    "LAND": 0.5198,
+    "WATER": 0.0,
+    "SMOKE": 0.4802,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "53666": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9722,
+   "n_train_px": 1234450,
+   "fractions": {
+    "LAND": 0.9722,
+    "WATER": 0.0,
+    "SMOKE": 0.024,
+    "CLOUD": 0.0,
+    "BURN": 0.0038
+   },
+   "uncertain": false
+  },
+  "53671": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9544,
+   "n_train_px": 379945,
+   "fractions": {
+    "LAND": 0.9544,
+    "WATER": 0.0,
+    "SMOKE": 0.0456,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "53673": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9986,
+   "n_train_px": 25330,
+   "fractions": {
+    "LAND": 0.9986,
+    "WATER": 0.0,
+    "SMOKE": 0.001,
+    "CLOUD": 0.0,
+    "BURN": 0.0004
+   },
+   "uncertain": false
+  },
+  "53676": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9373,
+   "n_train_px": 396329,
+   "fractions": {
+    "LAND": 0.9373,
+    "WATER": 0.0,
+    "SMOKE": 0.0627,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "53677": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "53681": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9968,
+   "n_train_px": 276030,
+   "fractions": {
+    "LAND": 0.9968,
+    "WATER": 0.0,
+    "SMOKE": 0.0032,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "53684": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8453,
+   "n_train_px": 1656930,
+   "fractions": {
+    "LAND": 0.8453,
+    "WATER": 0.0,
+    "SMOKE": 0.0345,
+    "CLOUD": 0.0,
+    "BURN": 0.1202
+   },
+   "uncertain": false
+  },
+  "53693": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8647,
+   "n_train_px": 235932,
+   "fractions": {
+    "LAND": 0.8647,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.1353
+   },
+   "uncertain": false
+  },
+  "53696": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5172,
+   "n_train_px": 1600456,
+   "fractions": {
+    "LAND": 0.5172,
+    "WATER": 0.0,
+    "SMOKE": 0.4787,
+    "CLOUD": 0.0,
+    "BURN": 0.004
+   },
+   "uncertain": true
+  },
+  "53697": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9778,
+   "n_train_px": 45,
+   "fractions": {
+    "LAND": 0.9778,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0222
+   },
+   "uncertain": true
+  },
+  "53699": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 229656,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "56602": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "56605": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 4,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "56613": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 4,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "56618": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 6,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "56683": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 33,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "56695": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 13,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "56697": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.75,
+   "n_train_px": 8,
+   "fractions": {
+    "LAND": 0.25,
+    "WATER": 0.0,
+    "SMOKE": 0.75,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "58001": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 20,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "58005": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5173,
+   "n_train_px": 62429,
+   "fractions": {
+    "LAND": 0.5173,
+    "WATER": 0.0,
+    "SMOKE": 0.4827,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "58008": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9165,
+   "n_train_px": 128124,
+   "fractions": {
+    "LAND": 0.9165,
+    "WATER": 0.0,
+    "SMOKE": 0.0835,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "58014": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5337,
+   "n_train_px": 321542,
+   "fractions": {
+    "LAND": 0.5337,
+    "WATER": 0.0,
+    "SMOKE": 0.4662,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "58015": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2741,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "58032": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7826,
+   "n_train_px": 92,
+   "fractions": {
+    "LAND": 0.7826,
+    "WATER": 0.0,
+    "SMOKE": 0.2174,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "58033": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 10,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "58035": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9535,
+   "n_train_px": 69692,
+   "fractions": {
+    "LAND": 0.9535,
+    "WATER": 0.0,
+    "SMOKE": 0.0465,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "58042": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 3,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "58043": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5238,
+   "n_train_px": 7512,
+   "fractions": {
+    "LAND": 0.4762,
+    "WATER": 0.0,
+    "SMOKE": 0.5238,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "58050": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "58052": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.8425,
+   "n_train_px": 760664,
+   "fractions": {
+    "LAND": 0.1575,
+    "WATER": 0.0,
+    "SMOKE": 0.8425,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "58059": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5139,
+   "n_train_px": 67726,
+   "fractions": {
+    "LAND": 0.5139,
+    "WATER": 0.0,
+    "SMOKE": 0.4861,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "58061": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 30,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "58067": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9876,
+   "n_train_px": 14766,
+   "fractions": {
+    "LAND": 0.9876,
+    "WATER": 0.0,
+    "SMOKE": 0.0124,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "58071": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.75,
+   "n_train_px": 4,
+   "fractions": {
+    "LAND": 0.75,
+    "WATER": 0.0,
+    "SMOKE": 0.25,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "58074": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7907,
+   "n_train_px": 43,
+   "fractions": {
+    "LAND": 0.7907,
+    "WATER": 0.0,
+    "SMOKE": 0.2093,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "58077": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 177,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "58089": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 25,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "58094": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "59420": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 5,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "59426": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.8571,
+   "n_train_px": 7,
+   "fractions": {
+    "LAND": 0.1429,
+    "WATER": 0.0,
+    "SMOKE": 0.8571,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "59430": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 3,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "59446": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 405,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "59447": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9708,
+   "n_train_px": 308,
+   "fractions": {
+    "LAND": 0.0292,
+    "WATER": 0.0,
+    "SMOKE": 0.9708,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "59454": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 29,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "59456": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 528,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "59471": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9735,
+   "n_train_px": 4712,
+   "fractions": {
+    "LAND": 0.0265,
+    "WATER": 0.0,
+    "SMOKE": 0.9735,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "59478": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 923,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "59486": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9952,
+   "n_train_px": 1258,
+   "fractions": {
+    "LAND": 0.0048,
+    "WATER": 0.0,
+    "SMOKE": 0.9952,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "62503": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "62505": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6622,
+   "n_train_px": 74,
+   "fractions": {
+    "LAND": 0.6622,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.3378
+   },
+   "uncertain": true
+  },
+  "62513": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5,
+   "n_train_px": 6,
+   "fractions": {
+    "LAND": 0.3333,
+    "WATER": 0.0,
+    "SMOKE": 0.5,
+    "CLOUD": 0.0,
+    "BURN": 0.1667
+   },
+   "uncertain": true
+  },
+  "62517": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6471,
+   "n_train_px": 51,
+   "fractions": {
+    "LAND": 0.6471,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.3529
+   },
+   "uncertain": true
+  },
+  "62519": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 1.0
+   },
+   "uncertain": true
+  },
+  "62520": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 3,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "62537": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "62540": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 1.0
+   },
+   "uncertain": true
+  },
+  "62551": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 6,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "62579": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 1.0
+   },
+   "uncertain": true
+  },
+  "62588": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "62589": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "71301": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7622,
+   "n_train_px": 185,
+   "fractions": {
+    "LAND": 0.7622,
+    "WATER": 0.0,
+    "SMOKE": 0.1946,
+    "CLOUD": 0.0432,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "71302": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "71309": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 134,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "71325": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9861,
+   "n_train_px": 72,
+   "fractions": {
+    "LAND": 0.9861,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0139
+   },
+   "uncertain": true
+  },
+  "71326": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5,
+   "n_train_px": 10,
+   "fractions": {
+    "LAND": 0.1,
+    "WATER": 0.0,
+    "SMOKE": 0.5,
+    "CLOUD": 0.4,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "71329": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 0.5,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.5,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "71338": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 3,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "71339": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 262,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "71348": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9259,
+   "n_train_px": 27,
+   "fractions": {
+    "LAND": 0.9259,
+    "WATER": 0.0,
+    "SMOKE": 0.037,
+    "CLOUD": 0.0,
+    "BURN": 0.037
+   },
+   "uncertain": true
+  },
+  "71352": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1503,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "71357": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8889,
+   "n_train_px": 9,
+   "fractions": {
+    "LAND": 0.8889,
+    "WATER": 0.0,
+    "SMOKE": 0.1111,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "71368": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "71374": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1043,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "71379": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.3784,
+   "n_train_px": 37,
+   "fractions": {
+    "LAND": 0.1622,
+    "WATER": 0.0,
+    "SMOKE": 0.3784,
+    "CLOUD": 0.3514,
+    "BURN": 0.1081
+   },
+   "uncertain": true
+  },
+  "71381": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5283,
+   "n_train_px": 159,
+   "fractions": {
+    "LAND": 0.5283,
+    "WATER": 0.0,
+    "SMOKE": 0.3962,
+    "CLOUD": 0.0755,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "71384": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "71386": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8684,
+   "n_train_px": 38,
+   "fractions": {
+    "LAND": 0.8684,
+    "WATER": 0.0,
+    "SMOKE": 0.1316,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "71391": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.5926,
+   "n_train_px": 54,
+   "fractions": {
+    "LAND": 0.3148,
+    "WATER": 0.0,
+    "SMOKE": 0.5926,
+    "CLOUD": 0.0,
+    "BURN": 0.0926
+   },
+   "uncertain": true
+  },
+  "71393": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 9,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "72503": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 857,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "72517": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.8242,
+   "n_train_px": 273,
+   "fractions": {
+    "LAND": 0.8242,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.1758
+   },
+   "uncertain": true
+  },
+  "72519": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 6,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "72523": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9583,
+   "n_train_px": 624,
+   "fractions": {
+    "LAND": 0.9583,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0417
+   },
+   "uncertain": false
+  },
+  "72539": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5862,
+   "n_train_px": 145,
+   "fractions": {
+    "LAND": 0.5862,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.4138
+   },
+   "uncertain": true
+  },
+  "72544": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 11,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "72558": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "72564": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 14,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "72567": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 3,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "72595": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 5,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "72596": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 12,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "78217": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 1107,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "78223": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9787,
+   "n_train_px": 47,
+   "fractions": {
+    "LAND": 0.9787,
+    "WATER": 0.0,
+    "SMOKE": 0.0213,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "78248": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.9013,
+   "n_train_px": 618,
+   "fractions": {
+    "LAND": 0.9013,
+    "WATER": 0.0,
+    "SMOKE": 0.0939,
+    "CLOUD": 0.0,
+    "BURN": 0.0049
+   },
+   "uncertain": false
+  },
+  "78249": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9589,
+   "n_train_px": 146,
+   "fractions": {
+    "LAND": 0.0274,
+    "WATER": 0.0,
+    "SMOKE": 0.9589,
+    "CLOUD": 0.0,
+    "BURN": 0.0137
+   },
+   "uncertain": true
+  },
+  "78260": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.8286,
+   "n_train_px": 89572,
+   "fractions": {
+    "LAND": 0.0691,
+    "WATER": 0.001,
+    "SMOKE": 0.8286,
+    "CLOUD": 0.0093,
+    "BURN": 0.092
+   },
+   "uncertain": false
+  },
+  "78272": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 0.5867,
+   "n_train_px": 75,
+   "fractions": {
+    "LAND": 0.24,
+    "WATER": 0.0,
+    "SMOKE": 0.1733,
+    "CLOUD": 0.0,
+    "BURN": 0.5867
+   },
+   "uncertain": true
+  },
+  "78277": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.7149,
+   "n_train_px": 19756,
+   "fractions": {
+    "LAND": 0.0239,
+    "WATER": 0.0,
+    "SMOKE": 0.7149,
+    "CLOUD": 0.2564,
+    "BURN": 0.0048
+   },
+   "uncertain": false
+  },
+  "78282": {
+   "class": "BURN",
+   "code": 11,
+   "purity": 0.625,
+   "n_train_px": 1720,
+   "fractions": {
+    "LAND": 0.1372,
+    "WATER": 0.0,
+    "SMOKE": 0.2378,
+    "CLOUD": 0.0,
+    "BURN": 0.625
+   },
+   "uncertain": false
+  },
+  "78287": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.6856,
+   "n_train_px": 439,
+   "fractions": {
+    "LAND": 0.6856,
+    "WATER": 0.0,
+    "SMOKE": 0.262,
+    "CLOUD": 0.0,
+    "BURN": 0.0524
+   },
+   "uncertain": true
+  },
+  "78288": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.649,
+   "n_train_px": 151,
+   "fractions": {
+    "LAND": 0.649,
+    "WATER": 0.0,
+    "SMOKE": 0.053,
+    "CLOUD": 0.0,
+    "BURN": 0.298
+   },
+   "uncertain": true
+  },
+  "78290": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.875,
+   "n_train_px": 24,
+   "fractions": {
+    "LAND": 0.125,
+    "WATER": 0.0,
+    "SMOKE": 0.875,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "78298": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.6118,
+   "n_train_px": 85,
+   "fractions": {
+    "LAND": 0.3294,
+    "WATER": 0.0,
+    "SMOKE": 0.6118,
+    "CLOUD": 0.0,
+    "BURN": 0.0588
+   },
+   "uncertain": true
+  },
+  "79001": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 2,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "79031": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.75,
+   "n_train_px": 4,
+   "fractions": {
+    "LAND": 0.25,
+    "WATER": 0.0,
+    "SMOKE": 0.75,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "79046": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "79050": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 3,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "79092": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 68,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "79099": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 1.0,
+   "n_train_px": 136,
+   "fractions": {
+    "LAND": 0.0,
+    "WATER": 0.0,
+    "SMOKE": 1.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "79104": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9476,
+   "n_train_px": 536935,
+   "fractions": {
+    "LAND": 0.0518,
+    "WATER": 0.0,
+    "SMOKE": 0.9476,
+    "CLOUD": 0.0005,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "79107": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.5534,
+   "n_train_px": 9499,
+   "fractions": {
+    "LAND": 0.5534,
+    "WATER": 0.0,
+    "SMOKE": 0.4466,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "79114": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 5,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "79116": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9424,
+   "n_train_px": 243,
+   "fractions": {
+    "LAND": 0.0576,
+    "WATER": 0.0,
+    "SMOKE": 0.9424,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "79121": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 1,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "79124": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.825,
+   "n_train_px": 1726,
+   "fractions": {
+    "LAND": 0.175,
+    "WATER": 0.0,
+    "SMOKE": 0.825,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "79134": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.7506,
+   "n_train_px": 7285,
+   "fractions": {
+    "LAND": 0.2493,
+    "WATER": 0.0,
+    "SMOKE": 0.7506,
+    "CLOUD": 0.0,
+    "BURN": 0.0001
+   },
+   "uncertain": false
+  },
+  "79135": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 3,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "79143": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 0.7143,
+   "n_train_px": 7,
+   "fractions": {
+    "LAND": 0.7143,
+    "WATER": 0.0,
+    "SMOKE": 0.2857,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "79157": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.9506,
+   "n_train_px": 2472,
+   "fractions": {
+    "LAND": 0.0494,
+    "WATER": 0.0,
+    "SMOKE": 0.9506,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "79175": {
+   "class": "SMOKE",
+   "code": 30,
+   "purity": 0.8225,
+   "n_train_px": 7086,
+   "fractions": {
+    "LAND": 0.1775,
+    "WATER": 0.0,
+    "SMOKE": 0.8225,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": false
+  },
+  "79192": {
+   "class": "LAND",
+   "code": 10,
+   "purity": 1.0,
+   "n_train_px": 29,
+   "fractions": {
+    "LAND": 1.0,
+    "WATER": 0.0,
+    "SMOKE": 0.0,
+    "CLOUD": 0.0,
+    "BURN": 0.0
+   },
+   "uncertain": true
+  },
+  "78241": {
+   "class": "FIRE",
+   "code": 20,
+   "purity": 1.0,
+   "n_train_px": null,
+   "fractions": {
+    "FIRE": 1.0
+   },
+   "uncertain": false
+  },
+  "5580": {
+   "class": "FIRE",
+   "code": 20,
+   "purity": 1.0,
+   "n_train_px": null,
+   "fractions": {
+    "FIRE": 1.0
+   },
+   "uncertain": false
+  },
+  "78253": {
+   "class": "FIRE",
+   "code": 20,
+   "purity": 1.0,
+   "n_train_px": null,
+   "fractions": {
+    "FIRE": 1.0
+   },
+   "uncertain": false
+  },
+  "78289": {
+   "class": "FIRE",
+   "code": 20,
+   "purity": 1.0,
+   "n_train_px": null,
+   "fractions": {
+    "FIRE": 1.0
+   },
+   "uncertain": false
+  },
+  "78200": {
+   "class": "FIRE",
+   "code": 20,
+   "purity": 1.0,
+   "n_train_px": null,
+   "fractions": {
+    "FIRE": 1.0
+   },
+   "uncertain": false
+  }
+ }
+}

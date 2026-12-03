@@ -1,0 +1,13 @@
+device=cpu backend=torch px=4813200
+device=cpu backend=torch px=4813200 | auto resolved to cpu
+PASS torch cpu vs torch auto: max|dprob|=0.00e+00  class mismatches=0/4813200
+PASS tile-rows 512 vs 77: max|dprob|=0.00e+00  class mismatches=0/4813200
+PASS hybrid w/ simulated OOM(tile1)+op-error(tile3) vs cpu: max|dprob|=0.00e+00  class mismatches=0/4813200
+  hybrid log: {'tiles': 17, 'oom_splits': 1, 'fallback_cpu_tiles': 1, 'errors': ['tile1: RuntimeError: CUDA out of memory (simulated)', 'tile3: NotImplementedError: missing op (simulated)']}
+device=cpu backend=onnx px=4813200
+PASS ONNX(cpu) vs torch(cpu): max|dprob|=1.79e-07  class mismatches=0/4813200
+--device cuda on a box without CUDA -> cpu (falls back, no crash)
+PASS --device cuda(fallback) vs cpu: max|dprob|=0.00e+00  class mismatches=0/4813200
+vs pipeline class5_v4.tif: compared 4747371 px, mismatches 0; pipeline-valid pixels package called nodata: 0
+fire pixels in package output: 36418 ref: 36418
+ALL PASS

@@ -1,0 +1,46 @@
+{
+ "classes": [
+  "LAND",
+  "WATER",
+  "SMOKE",
+  "CLOUD",
+  "BURN"
+ ],
+ "codes": [
+  10,
+  15,
+  30,
+  40,
+  11
+ ],
+ "features": [
+  "r46",
+  "r54",
+  "r65",
+  "r87",
+  "r160",
+  "r188",
+  "r221",
+  "bt",
+  "bt12",
+  "bt86",
+  "dT",
+  "btd12",
+  "ndwi",
+  "nbr",
+  "tex",
+  "pca8_0",
+  "pca8_1",
+  "pca8_2",
+  "pca8_3",
+  "pca8_4",
+  "pca8_5",
+  "pca8_6",
+  "pca8_7"
+ ],
+ "n_models": 3,
+ "tau_conf": 0.6,
+ "fire_code": 20,
+ "nodata": 255,
+ "note": "inputs = 23 features in this order; head output classes LAND,WATER,SMOKE,CLOUD,BURN -> codes 10,15,30,40,11. FIRE is never predicted: pass --fire-mask (v0 fire) to freeze it."
+}
