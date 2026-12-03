@@ -8,6 +8,13 @@ Checkpoint 1 (`cp1-gpu-inference`) is **Phase 1 setup + frozen GPU inference on 
 
 See `STATUS.md` for the current summary and `RESULTS.md` for the technical log.
 
+## 3 December 2026 handoff (v0–v9c review package)
+
+A self-contained package of later work — what we did, what failed, the challenges, and every source cited on disk — is in [`handoff/2026-12-03/`](handoff/2026-12-03/MASTER_PROJECT_SUMMARY.md). Start at [`handoff/README.md`](handoff/README.md).
+
+That package is the entry point for a new reader continuing the smoke/cloud work. It does not replace the earlier checkpoints in this repo, and it does not include L1B granules, class rasters, or model weights. Flight **26-691-00** is still off limits.
+
+
 ## What works, and what does not
 
 - **Fire looks good.** On the Aug 11 flight, the model's fire pixels line up with the glowing fire front in every track (about 12 pixels on track 16 up to about 38,000 on track 10). GPU and CPU outputs on the test crop differ on only 3 of 884,069 pixels. This is not yet checked against independent ground-truth fire maps.
