@@ -1,0 +1,53 @@
+cluster value range -0.0010000000474974513 79.0459976196289 n 85 examples [-1.00000005e-03  0.00000000e+00  5.51599979e+00  5.52099991e+00
+  5.52199984e+00] [78.28800201 78.28900146 78.29000092 78.2990036  79.04599762]
+{
+ "clust_tif": "runs/ref_1981725_02_det1/MASTERL1B_1981725_02_20190817_0025_0026_V01.tif.clust.data_79046clusters.zarr.full_geo.tif",
+ "value_scale_applied": 1000.0,
+ "n_clusters_in_scene": 85,
+ "classes": {
+  "background": {
+   "mapping_ids": 825,
+   "ids_present_in_scene": 72,
+   "pixels": 173214
+  },
+  "burnscar": {
+   "mapping_ids": 34,
+   "ids_present_in_scene": 17,
+   "pixels": 144487
+  },
+  "fire": {
+   "mapping_ids": 11,
+   "ids_present_in_scene": 8,
+   "pixels": 4210,
+   "vs_fired": {
+    "tp": 4194,
+    "fp": 16,
+    "fn": 291,
+    "precision": 0.9961995249406176,
+    "recall": 0.9351170568561873,
+    "iou": 0.9317929349033548,
+    "ref_pos_valid": 4485,
+    "ref_pos_outside_valid": 1,
+    "empty_mask_iou": 0.0
+   }
+  },
+  "smoke": {
+   "mapping_ids": 1045,
+   "ids_present_in_scene": 62,
+   "pixels": 41216,
+   "vs_fired": {
+    "tp": 22855,
+    "fp": 18361,
+    "fn": 2272,
+    "precision": 0.5545176630434783,
+    "recall": 0.9095793369682016,
+    "iou": 0.5255472774098602,
+    "ref_pos_valid": 25127,
+    "ref_pos_outside_valid": 1,
+    "empty_mask_iou": 0.0
+   }
+  }
+ },
+ "valid_px": 183496,
+ "unmapped_valid_px": 2355
+}

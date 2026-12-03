@@ -1,0 +1,93 @@
+global attrs:
+  CreationDate : 13-Nov-2026 16:28:30
+  AircraftPlatform : NASA ER2 (806)
+  NavFormatCode : POS 10Hz (C-3)
+  LocationCode : Global Pos (GPS)
+  AltitudeCode : Global Pos (GPS)
+  NavDataSource : Applanix POSAV 510
+  NavDataPath : /archive/nav/2026/er2/bet260811
+  GeoLocationProcess : MasterGeo (3.0-D)
+  CalibrationName : INSPYRE_091526_091626
+  Reference : NCSA HDF Reference Manual, Version 4.1r4, 2000
+  title : MODIS/ASTER Airborne Simulator (MASTER) Level-1B Data
+  ExperimentName : INSPYRE
+  CampaignName : INSPYRE26
+  FlightNumber : 26-681-00
+  FlightDate : 11 Aug 2026
+  SiteLineRun : SSCML03R11
+  GeographicArea : Sand Creek Fire Montana
+  FlightLineComment : Smoke; Scattered cumulus
+  SRF_FTP : https://asapdata.arc.nasa.gov/sensors/master/data/srf/Sep_26_srf.html
+  SRF_dataset : /calibration/calibrat/MASTER/srf/Sep_26/
+  MGeoControlFilePath : GeoINSPYRE681.txt
+  Datum : WGS84/NAD83
+  FlightComment : ER2 Mission SF05
+  FlightLineNumber : 11
+  TotalFlightLines : 19
+  DataUsersGuideSource : https://asapdata.arc.nasa.gov/sensors/master/reference.html
+  SoftwareVersion : Level-1b Version 11.4.5 UR
+  CalibrationVersion : Version 1.0 Calibration
+  data_set : MASTER INSPYRE
+  day_night_flag : D
+  granule_version : 1
+  metadata_version : 1.0
+  data_quality : Good
+  Other_Aircraft_Sensors : INSPYRE Payload
+  Principal_Investigator : NRL/UNR/JPL/NASA
+  Navigational_Precision : Double
+  lat_UL : 45.27794647216797
+  lon_UL : -113.80618286132812
+  lat_UR : 45.582862854003906
+  lon_UR : -113.8882064819336
+  lat_LL : 45.36220169067383
+  lon_LL : -112.20092010498047
+  lat_LR : 45.66976547241211
+  lon_LR : -112.24101257324219
+  begin_date : 20260811 231002
+  end_date : 20260811 232006
+  RunTime : 4,731 ms, or 1 ms/scanline
+  CompletionDate : 13-Nov-2026 16:28:35
+  producer_granule_id : MASTERL1B_2668100_11_20260811_2310_2320_V01.hdf
+  granule_size : 383092562
+datasets:
+  Left50%ResponseWavelength ('NumberOfChannels',) (50,)
+  Central100%ResponseWavelength ('NumberOfChannels',) (50,)
+  Right50%ResponseWavelength ('NumberOfChannels',) (50,)
+  EffectiveCentralWavelength_IR_bands ('NumberOfChannels',) (50,)
+  TemperatureCorrectionSlope ('NumberOfChannels',) (50,)
+  TemperatureCorrectionIntercept ('NumberOfChannels',) (50,)
+  SolarSpectralIrradiance ('NumberOfChannels',) (50,)
+  DataSetHeader ('NumberOfHeaderlines', 'MaxCharactersPerLine') (147, 97)
+  ScanLineCounter ('NumberOfScanlines',) (3781,)
+  GreenwichMeanTime ('NumberOfScanlines',) (3781,)
+  YearMonthDay ('NumberOfScanlines',) (3781,)
+  AircraftRollCount ('NumberOfScanlines',) (3781,)
+  BlackBody1Temperature ('NumberOfScanlines',) (3781,)
+  BlackBody2Temperature ('NumberOfScanlines',) (3781,)
+  ScanRate ('NumberOfScanlines',) (3781,)
+  ScanlineTime ('NumberOfScanlines',) (3781,)
+  AircraftLatitude ('NumberOfScanlines',) (3781,)
+  AircraftLongitude ('NumberOfScanlines',) (3781,)
+  AircraftHeading ('NumberOfScanlines',) (3781,)
+  AircraftAltitude ('NumberOfScanlines',) (3781,)
+  AircraftPitch ('NumberOfScanlines',) (3781,)
+  TBack ('NumberOfScanlines',) (3781,)
+  AnalogGain ('NumberOfScanlines', 'NumberOfChannels') (3781, 50)
+  AnalogOffset ('NumberOfScanlines', 'NumberOfChannels') (3781, 50)
+  BlackBody1Counts ('NumberOfScanlines', 'NumberOfChannels') (3781, 50)
+  BlackBody2Counts ('NumberOfScanlines', 'NumberOfChannels') (3781, 50)
+  Head1Counts ('NumberOfScanlines', 'NumberOfChannels') (3781, 50)
+  Head2Counts ('NumberOfScanlines', 'NumberOfChannels') (3781, 50)
+  CalibrationSlope ('NumberOfScanlines', 'NumberOfChannels') (3781, 50)
+  CalibrationIntercept ('NumberOfScanlines', 'NumberOfChannels') (3781, 50)
+  PixelLatitude ('NumberOfScanlines', 'NumberOfPixels') (3781, 716)
+  PixelLongitude ('NumberOfScanlines', 'NumberOfPixels') (3781, 716)
+  PixelElevation ('NumberOfScanlines', 'NumberOfPixels') (3781, 716)
+  SensorZenithAngle ('NumberOfScanlines', 'NumberOfPixels') (3781, 716)
+  SensorAzimuthAngle ('NumberOfScanlines', 'NumberOfPixels') (3781, 716)
+  SolarZenithAngle ('NumberOfScanlines', 'NumberOfPixels') (3781, 716)
+  SolarAzimuthAngle ('NumberOfScanlines', 'NumberOfPixels') (3781, 716)
+  CalibratedData ('NumberOfScanlines', 'NumberOfChannels', 'NumberOfPixels') (3781, 50, 716)
+ CalibratedData. _FillValue -999
+ CalibratedData. units watts/meter2/steradian/micron
+ CalibratedData. scale_factor [0.10000000149011612, 0.10000000149011612, 0.10000000149011612, 0.10000000149011612, 0.10000000149011612, 0.11999999731779099, 0.10000000149011612, 0.10000000149011612, 0.10000000149011612, 0.10000000149011612, 0.10000000149011612, 0.017999999225139618, 0.014999999664723873, 0.014999999664723873, 0.014999999664723873, 0.008999999612569809, 0.008999999612569809, 0.008999999612569809, 0.009999999776

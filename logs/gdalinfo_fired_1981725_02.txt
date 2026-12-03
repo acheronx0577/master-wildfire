@@ -1,0 +1,60 @@
+Driver: GTiff/GeoTIFF
+Files: MASTERL1B_1981725_02_20190817_0025_0026_V01.tif
+Size is 634, 538
+Coordinate System is:
+GEOGCRS["WGS 84",
+    ENSEMBLE["World Geodetic System 1984 ensemble",
+        MEMBER["World Geodetic System 1984 (Transit)"],
+        MEMBER["World Geodetic System 1984 (G730)"],
+        MEMBER["World Geodetic System 1984 (G873)"],
+        MEMBER["World Geodetic System 1984 (G1150)"],
+        MEMBER["World Geodetic System 1984 (G1674)"],
+        MEMBER["World Geodetic System 1984 (G1762)"],
+        MEMBER["World Geodetic System 1984 (G2139)"],
+        MEMBER["World Geodetic System 1984 (G2296)"],
+        ELLIPSOID["WGS 84",6378137,298.257223563,
+            LENGTHUNIT["metre",1]],
+        ENSEMBLEACCURACY[2.0]],
+    PRIMEM["Greenwich",0,
+        ANGLEUNIT["degree",0.0174532925199433]],
+    CS[ellipsoidal,2],
+        AXIS["geodetic latitude (Lat)",north,
+            ORDER[1],
+            ANGLEUNIT["degree",0.0174532925199433]],
+        AXIS["geodetic longitude (Lon)",east,
+            ORDER[2],
+            ANGLEUNIT["degree",0.0174532925199433]],
+    USAGE[
+        SCOPE["Horizontal component of 3D system."],
+        AREA["World."],
+        BBOX[-90,-180,90,180]],
+    ID["EPSG",4326]]
+Data axis to CRS axis mapping: 2,1
+Origin = (-112.980209350585938,34.815792083740234)
+Pixel Size = (0.000269820637507,-0.000269943010408)
+Metadata:
+  AREA_OR_POINT=Area
+Image Structure Metadata:
+  INTERLEAVE=PIXEL
+Corner Coordinates:
+Upper Left  (-112.9802094,  34.8157921) (112d58'48.75"W, 34d48'56.85"N)
+Lower Left  (-112.9802094,  34.6705627) (112d58'48.75"W, 34d40'14.03"N)
+Upper Right (-112.8091431,  34.8157921) (112d48'32.92"W, 34d48'56.85"N)
+Lower Right (-112.8091431,  34.6705627) (112d48'32.92"W, 34d40'14.03"N)
+Center      (-112.8946762,  34.7431774) (112d53'40.83"W, 34d44'35.44"N)
+Band 1 Block=634x1 Type=Float32, ColorInterp=Gray
+  Minimum=12.683, Maximum=153.836, Mean=22.889, StdDev=10.136
+  NoData Value=-9999
+  Metadata:
+    STATISTICS_MINIMUM=12.682528495789
+    STATISTICS_MAXIMUM=153.83604431152
+    STATISTICS_MEAN=22.888569228449
+    STATISTICS_STDDEV=10.135669658609
+    STATISTICS_VALID_PERCENT=53.8
+Band 2 Block=634x1 Type=Float32, ColorInterp=Undefined
+  Minimum=10.178, Maximum=122.644, Mean=21.077, StdDev=10.430
+  NoData Value=-9999
+  Metadata:
+    STATISTICS_MINIMUM=10.178062438965
+    STATISTICS_MAXIMUM=122.64370727539
+    STATISTICS_MEAN=21.076672985227
