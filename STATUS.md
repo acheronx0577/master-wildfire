@@ -36,3 +36,5 @@ Use NASA's MASTER airborne imagery of the Sand Creek fire (flight 26-681-00, Aug
 - `/workspace/master-fire/RESULTS.md`: full technical log
 - `/workspace/master-fire/vast_run_26-681-00/`: GPU outputs and figures
 - `/workspace/master-fire/phase3/`: smoke fix and layered maps (in progress)
+
+- 2026-12-03: checkpoint 3 at `checkpoints/v5_2026-12-03/` (v4 head + v5 blend + portable runner). Details in that folder’s README and RESULTS_v5.md.

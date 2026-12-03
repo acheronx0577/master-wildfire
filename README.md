@@ -2,9 +2,9 @@
 
 Private checkpoint repo for the MASTER wildfire project. We use NASA MASTER airborne imagery of the **Sand Creek (MT)** fire, flight **26-681-00** (11 August 2026), and the published SIT-FUSE fire/smoke model to map **land, fire, smoke, and cloud** as separate layers.
 
-The working tree lives at `/workspace/master-fire/` on the project machine. This repository is a lean checkpoint: code, pins, manifests, logs, and figures. It does **not** contain raw granules, model weights, or large rasters.
+The working tree lives at `/workspace/master-fire/` on the project machine. This repository is a lean checkpoint: code, pins, manifests, logs, and figures. It does **not** contain raw granules, the SIT-FUSE encoder weights, or large rasters. The v5 portable folder includes only the small MLP head (`head_state.pt`, `head.onnx`, about 80 KB each).
 
-Checkpoint 1 (`cp1-gpu-inference`) is **Phase 1 setup + frozen GPU inference on all 19 tracks of 26-681-00 + result figures**. Checkpoint 2 (`cp2-layers4-v0`) adds the **provisional v0 four-layer map** (LAND, FIRE, SMOKE, CLOUD), the cluster-to-class table, overview figures, and a simple HTML viewer with on/off toggles. Later v1 work and anything under `phase3/` stay out of this repo until they are frozen. The public website (`wildfire-showcase`) is a separate project and is never copied here.
+Checkpoint 1 (`cp1-gpu-inference`) is **Phase 1 setup + frozen GPU inference on all 19 tracks of 26-681-00 + result figures**. Checkpoint 2 (`cp2-layers4-v0`) adds the **provisional v0 four-layer map** (LAND, FIRE, SMOKE, CLOUD), the cluster-to-class table, overview figures, and a simple HTML viewer with on/off toggles. Checkpoint 3 (`checkpoints/v5_2026-12-03/`) adds the **v4 SIT-FUSE head + v5 v0-plume blend**, a portable CPU/GPU/auto runner (small MLP weights and ONNX, not the frozen SIT-FUSE encoder), build/eval scripts, metrics, and comparison figures. Later work and anything under `phase3/` stay out of this repo until they are frozen. The public website (`wildfire-showcase`) is a separate project and is never copied here.
 
 See `STATUS.md` for the current summary and `RESULTS.md` for the technical log.
 

@@ -18,6 +18,7 @@ __pycache__/
 phase3/
 
 # Large rasters, arrays, and model weights
+
 *.tif
 *.tiff
 *.nc
@@ -28,6 +29,11 @@ phase3/
 *.pt
 *.pth
 *.pkl
+
+# Exception: the v5 portable head is a small MLP (~80 KB / ~3 MB sample), not the SIT-FUSE encoder.
+!checkpoints/**/*.pt
+!checkpoints/**/*.onnx
+!checkpoints/**/*.npy
 # npz over a few MB are outputs; ignore all npz in git (regenerate from the run)
 *.npz
 
