@@ -1,0 +1,203 @@
+"""Self-learning smoke / cloud / veil / land model for MASTER Sand Creek (flight 26-681-00 only).
+
+Teacher = physics, not people. No clicks are used anywhere.
+  1. auto-label: label only pixels where independent physics tests agree (TOP, VEIL, SMOKE, LAND, WATER);
+     everything ambiguous, every class edge (eroded 2 px) and fire-adjacent pixels stay UNLABELED.
+  2. learn: per-pixel gradient boosting on all 50 bands (reflectance / BT) + ratios + 5x5 texture.
+  3. self-train: model labels the unlabeled pixels of training tracks; keep only p >= P_KEEP; retrain. Repeat.
+  4. rule on top (Hades): TOP connected to fire -> column SMOKE; detached TOP -> CLOUD. FIRE stays frozen to v0
+     (the 'hot' mask here is only used to exclude/anchor, it is not a fire product).
+Held-out tracks (never trained on): 05, 09, 13, 18.
+Usage: python code/selflearn.py
+"""
+import glob, json, os, sys, time
+import numpy as np
+from pyhdf import SD
+from scipy import ndimage as ndi
+from sklearn.ensemble import HistGradientBoostingClassifier
+
+CLASSES = ["UNLAB", "TOP", "VEIL", "SMOKE", "LAND", "WATER"]   # 0..5
+HELD = ["05", "09", "13", "18"]
+P_KEEP, ROUNDS, PER_CLASS = 0.97, 0, 15000   # ROUNDS=0: self-training drifted thin smoke to land (run2.log)
+RNG = np.random.default_rng(0)
+OUT = "out/selflearn"; os.makedirs(OUT, exist_ok=True)
+
+def planck_bt(L, lam):
+    c1, c2 = 1.191042e8, 1.4387752e4
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return c2 / (lam * np.log1p(c1 / (lam ** 5 * np.clip(L, 1e-6, None))))
+
+def load(granule):
+    if "_2669100_" in granule: sys.exit("REFUSED 26-691-00")
+    sd = SD.SD(granule); r = sd.select("CalibratedData"); at = r.attributes(full=1)
+    rad = r.get().astype(np.float32) * np.asarray(at["scale_factor"][0], np.float32)[None, :, None]
+    rad = np.transpose(rad, (1, 0, 2))                                       # (50, L, P)
+    sza = sd.select("SolarZenithAngle").get().astype(np.float32)
+    if sza.max() > 1000: sza /= 100
+    mu = np.cos(np.deg2rad(sza)).clip(0.05)
+    esun = np.asarray(sd.select("SolarSpectralIrradiance").get(), np.float32)
+    lam = np.asarray(sd.select("EffectiveCentralWavelength_IR_bands").get(), np.float32)
+    b = np.empty_like(rad)
+    b[:25] = np.pi * rad[:25] / (esun[:25, None, None] * mu)
+    b[25:] = planck_bt(rad[25:], lam[25:, None, None])
+    lat = sd.select("PixelLatitude").get().astype(np.float32); lon = sd.select("PixelLongitude").get().astype(np.float32)
+    return b, mu, lat, lon
+
+def features(b, mu):
+    r046, r065, r087, r193, r216 = b[0], b[4], b[8], b[17], b[20]
+    bt11, bt12 = b[47], b[48]
+    eps = 1e-4
+    extra = [r065 / (r216 + eps), r046 / (r065 + eps), (r087 - r065) / (r087 + r065 + eps), bt11 - bt12, mu]
+    tex = []
+    for a in [r065, bt11, r193]:
+        m = ndi.uniform_filter(a, 5); s = np.sqrt(np.clip(ndi.uniform_filter(a * a, 5) - m * m, 0, None))
+        tex += [m, s]
+    # 15x15 context: helps tell isolated cumulus from plume interiors
+    tex += [ndi.uniform_filter(bt11, 15), ndi.uniform_filter(r065, 15)]
+    ex = blue_excess(b)                                                         # appended last: gate indices unchanged
+    tex += [ex, ndi.uniform_filter(ex, 15)]
+    F = np.concatenate([b, np.stack(extra + tex)], 0).astype(np.float32)
+    F[~np.isfinite(F)] = 0
+    return F                                                                    # (n_feat, L, P)
+
+def blue_excess(b):
+    """Dark-target idea: smoke is ~transparent at 2.16um, so 2.16um shows the ground. For clear land blue follows
+    2.16um; thin smoke ADDS blue. Excess = r046 - (A*r216 + B), line fit per track on the lower quartile of blue
+    for land-like pixels (so hazy land does not lift the baseline). Hades 2026-12-03: thin haze over land = SMOKE."""
+    r046, r065, r087, r216 = b[0], b[4], b[8], b[20]
+    rat = r065 / (r216 + 1e-4); br = r046 / (r065 + 1e-4)
+    cand = (rat < 1.35) & (br > 1.3) & (r065 < 0.2) & (r087 > 0.08) & (b[47] > 285)
+    x, y = r216[cand], r046[cand]
+    if x.size < 5000: return np.zeros_like(r046)
+    q = np.quantile(x, np.linspace(0.02, 0.98, 25)); xc, yc = [], []
+    for a, c in zip(q[:-1], q[1:]):
+        m = (x >= a) & (x < c)
+        if m.sum() > 200: xc.append(np.median(x[m])); yc.append(np.percentile(y[m], 25))
+    A, B = np.polyfit(xc, yc, 1)
+    ex = r046 - (A * r216 + B)
+    # view-angle correction: path radiance grows toward the swath edges ('smile' of ~0.03-0.05 on clear ground,
+    # found 2026-12-03). Remove the per-column lower-quartile baseline of clear-ground candidates.
+    P = ex.shape[1]; edges = np.arange(0, P + 40, 40); cen, base = [], []
+    for a in edges[:-1]:
+        e = ex[:, a:a + 40][cand[:, a:a + 40]]
+        if e.size > 500: cen.append(a + 20); base.append(np.percentile(e, 25))
+    if len(cen) >= 4:
+        prof = np.interp(np.arange(P), cen, base) - np.median(base)
+        ex = ex - prof[None, :]
+    return ex
+
+def autolabel(b):
+    r046, r065, r087, r193, r216, bt11, bt12 = b[0], b[4], b[8], b[17], b[20], b[47], b[48]
+    bt = ndi.median_filter(bt11, 3); r19 = ndi.median_filter(r193, 3); btd = ndi.median_filter(bt11 - bt12, 5)
+    hot = ndi.binary_dilation(bt11 > 320, iterations=5)
+    rat = r065 / (r216 + 1e-4); br = r046 / (r065 + 1e-4)
+    ex = ndi.median_filter(blue_excess(b), 3)
+    top = (bt < 278) & (r19 > 0.02)                                   # cold + condensate signal
+    veil = (btd > 1.8) & (r19 > 0.018) & (bt < 290) & (bt > 280)
+    thick = (rat > 1.6) & (br < 1.25) & (r065 > 0.18) & (bt > 286) & (r19 < 0.015)
+    thin = (ex > 0.045) & (bt > 285) & (r19 < 0.015) & ~top & ~veil   # thin smoke over land (Hades: counts as smoke)
+    smoke = thick | thin
+    land = (rat < 1.35) & (br > 1.3) & (r065 < 0.2) & (bt > 285) & (r19 < 0.013) & (r087 > 0.08) & (ex < 0.02)
+    water = (r087 < 0.04) & (r065 < 0.06) & (r216 < 0.02) & (bt > 280)
+    lab = np.zeros(bt11.shape, np.uint8)
+    # WATER dropped 2026-12-03: rule found 1 pixel across 15 training tracks (gap, see FINDINGS)
+    for k, m in [(4, land), (3, smoke), (2, veil), (1, top)]:
+        m = ndi.binary_erosion(m, iterations=2) & ~hot                 # edges are left for the model to learn
+        lab[m & (lab == 0)] = k
+    conflict = (top.astype(int) + veil + smoke + land + water) > 1
+    lab[conflict] = 0
+    return lab, hot
+
+def sample(lab, n, extra_mask=None):
+    idx = []
+    for k in range(1, len(CLASSES)):
+        w = np.flatnonzero(lab.ravel() == k)
+        if len(w): idx.append(RNG.choice(w, min(n, len(w)), replace=False))
+    return np.concatenate(idx) if idx else np.array([], int)
+
+def gate(prob, classes, F2):
+    """Physics plausibility: TOP/VEIL only where the pixel is cold or carries a water signal. F2 = (n_feat, N)."""
+    bt11, r193, btd = F2[47], F2[17], F2[53]
+    p = prob.copy()
+    ci = {c: i for i, c in enumerate(classes)}
+    if 1 in ci: p[(bt11 >= 285) | (r193 <= 0.012), ci[1]] = 0
+    if 2 in ci: p[(bt11 >= 292) | (btd <= 1.0) | (r193 <= 0.012), ci[2]] = 0
+    return p / p.sum(1, keepdims=True).clip(1e-9)
+
+def apply_rule(pred, hot):
+    top = pred == 1
+    lab, n = ndi.label(top, structure=np.ones((3, 3)))
+    touch = np.unique(lab[ndi.binary_dilation(hot, iterations=15) & top]); touch = touch[touch > 0]
+    final = pred.copy()                       # 1 TOP -> split below
+    col = np.isin(lab, touch)
+    final[col] = 6                            # 6 = COLUMN SMOKE (Hades rule)
+    final[top & ~col] = 7                     # 7 = DETACHED CLOUD
+    return final
+
+def predict(model, F, chunk=200):
+    nf, L, P = F.shape; prob = np.zeros((L, P, len(model.classes_)), np.float32)
+    for r0 in range(0, L, chunk):
+        x = F[:, r0:r0 + chunk].reshape(nf, -1).T
+        prob[r0:r0 + chunk] = gate(model.predict_proba(x), model.classes_, x.T).reshape(-1, P, len(model.classes_))
+    return prob
+
+def main():
+    t0 = time.time()
+    files = sorted(glob.glob("l1b/MASTERL1B_2668100_*.hdf"))
+    tracks = {os.path.basename(f).split("_")[2]: f for f in files}
+    train = [t for t in tracks if t not in HELD]
+    print("train", train, "held", [t for t in HELD if t in tracks])
+    X, y, cache = [], [], {}
+    for t in train:
+        b, mu, *_ = load(tracks[t]); F = features(b, mu); lab, hot = autolabel(b)
+        i = sample(lab, PER_CLASS); X.append(F.reshape(F.shape[0], -1)[:, i].T); y.append(lab.ravel()[i])
+        w = np.flatnonzero(lab.ravel() == 0); w = RNG.choice(w, min(len(w), 200000), replace=False)
+        cache[t] = F.reshape(F.shape[0], -1)[:, w].T.copy()   # unlabeled sample only (memory)
+        del F
+        cnt = {CLASSES[k]: int((lab == k).sum()) for k in range(len(CLASSES))}
+        print(t, "auto-label counts", cnt, f"{time.time()-t0:.0f}s", flush=True)
+    X = np.concatenate(X); y = np.concatenate(y)
+    log = {"rounds": []}
+    for rnd in range(ROUNDS + 1):
+        model = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.1, max_leaf_nodes=63,
+                                               l2_regularization=1.0, random_state=0)
+        model.fit(X, y)
+        print(f"round {rnd}: trained on {len(y)} px  class mix {np.bincount(y, minlength=6)[1:].tolist()}  {time.time()-t0:.0f}s", flush=True)
+        rec = {"round": rnd, "n_train": int(len(y)), "mix": np.bincount(y, minlength=6)[1:].tolist()}
+        if "09" in tracks:
+            if "F09" not in globals():
+                b9, mu9, *_ = load(tracks["09"]); globals()["F09"] = features(b9, mu9); globals()["H09"] = autolabel(b9)[1]
+            pr = predict(model, F09); pd = model.classes_[pr.argmax(-1)].astype(np.uint8); fn = apply_rule(pd, H09)
+            rec["t09_share_%"] = {n: round(100 * float((fn == k).mean()), 2) for k, n in
+                                 [(6, "column_smoke"), (7, "detached_cloud"), (2, "veil"), (3, "smoke"), (4, "land")]}
+            np.save(f"{OUT}/t09_final_round{rnd}.npy", fn)
+        print(rec, flush=True); log["rounds"].append(rec)
+        if rnd == ROUNDS: break
+        # self-training: confident predictions on pixels physics left unlabeled
+        Xn, yn = [], []
+        for t, xs in cache.items():
+            p = gate(model.predict_proba(xs), model.classes_, xs.T)
+            keep = np.flatnonzero(p.max(1) >= P_KEEP)
+            keep = RNG.choice(keep, min(len(keep), 30000), replace=False)    # proportional, no per-class forcing
+            Xn.append(xs[keep]); yn.append(model.classes_[p[keep].argmax(1)].astype(np.uint8))
+        X = np.concatenate([X] + Xn); y = np.concatenate([y] + yn)
+    del cache
+    import pickle; pickle.dump(model, open(f"{OUT}/model.pkl", "wb"))   # our own model file, not downloaded
+    res = {}
+    for t in [t for t in HELD if t in tracks]:
+        b, mu, lat, lon = load(tracks[t]); F = features(b, mu); lab, hot = autolabel(b)
+        prob = predict(model, F); pred = model.classes_[prob.argmax(-1)].astype(np.uint8); conf = prob.max(-1)
+        final = apply_rule(pred, hot)
+        np.savez_compressed(f"{OUT}/t{t}_pred.npz", pred=pred, final=final, conf=conf.astype(np.float16), autolab=lab, hot=hot)
+        m = lab > 0
+        res[t] = {"agree_with_autolabels_on_heldout": round(float((pred[m] == lab[m]).mean()), 4),
+                  "frac_pixels_autolabeled": round(float(m.mean()), 3),
+                  "share_%": {n: round(100 * float((final == k).mean()), 2) for k, n in
+                              [(6, "column_smoke"), (7, "detached_cloud"), (2, "veil"), (3, "smoke"), (4, "land"), (5, "water")]},
+                  "mean_conf_unlabeled": round(float(conf[~m].mean()), 3)}
+        print(t, res[t], flush=True)
+    log["heldout"] = res; log["seconds"] = round(time.time() - t0)
+    json.dump(log, open(f"{OUT}/results.json", "w"), indent=1)
+
+if __name__ == "__main__":
+    main()
