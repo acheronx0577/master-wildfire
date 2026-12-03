@@ -1,0 +1,20 @@
+synthetic fire mask: 50 fire px, shape (120, 300)
+device=cpu backend=torch px=36000 requested=cpu
+device=cpu backend=torch px=36000 requested=auto | auto resolved to cpu final cpu
+PASS torch cpu vs torch auto: max|dprob|=0.00e+00 (tol=0)  class mismatches=0/36000  fire 50 vs 50
+PASS tile-rows 512 vs 77 (CPU, exact): max|dprob|=0.00e+00 (tol=0)  class mismatches=0/36000  fire 50 vs 50
+  mid-run OOM log: {'device_used': 'cuda', 'device_final': 'cuda', 'oom_splits': 1, 'abandoned_gpu': False, 'load_fallback_cpu': False, 'isolated_cpu': False, 'verify_cpu_class_mismatches': 0, 'errors': ['tile1: RuntimeError: CUDA out of memory (simulated)']}
+  stderr: 
+PASS simulated mid-run OOM vs CPU: max|dprob|=0.00e+00 (tol=0)  class mismatches=0/36000  fire 50 vs 50
+  load-OOM log: {'device_used': 'cuda', 'device_final': 'cpu', 'load_fallback_cpu': True, 'abandoned_gpu': False, 'verify_cpu_class_mismatches': 0}
+  stderr: [warn] model load on cuda failed (simulated OOM during model load / .to(cuda)); falling back to CPU
+PASS simulated OOM at model load vs CPU: max|dprob|=0.00e+00 (tol=0)  class mismatches=0/36000  fire 50 vs 50
+  poison log: {'device_used': 'cuda', 'device_final': 'cpu', 'oom_splits': 1, 'abandoned_gpu': True, 'abandon_reason': 'poisoned CUDA/MPS context', 'isolated_cpu': True, 'verify_cpu_class_mismatches': 0, 'fallback_cpu_tiles': 1}
+  stderr: [warn] abandoning cuda; rest of run uses a clean CPU model (poisoned CUDA/MPS context)
+PASS simulated poisoned CUDA context vs CPU: max|dprob|=0.00e+00 (tol=0)  class mismatches=0/36000  fire 50 vs 50
+PASS simulated missing-op tile vs CPU: max|dprob|=0.00e+00 (tol=0)  class mismatches=0/36000  fire 50 vs 50
+device=cpu backend=onnx px=36000 requested=cpu
+PASS ONNX(cpu) vs torch(cpu): max|dprob|=1.79e-07 (tol=1e-05)  class mismatches=0/36000  fire 50 vs 50
+--device cuda (no fake): device_used= cpu
+PASS --device cuda (unavailable or real) vs cpu: max|dprob|=0.00e+00 (tol=0)  class mismatches=0/36000  fire 50 vs 50
+ALL PASS
