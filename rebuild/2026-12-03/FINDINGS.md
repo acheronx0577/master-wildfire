@@ -479,3 +479,27 @@ Hades: "train by itself and improve, and you watch it".
   - Confirms the thin-cloud rule independently. Fusion: one pixel, a tie. It stays off.
 - **Fire vs GOES-18 FDC:** 87.7 % of GOES fire pixels have MASTER fire within one ABI pixel. The misses are GOES time-filtered detections with no MASTER heat.
 - **AGU deck:** 12 slides from this record (Claude artifact, private until shared).
+
+## One-time test on flight 26-691-00 (8 Sep 2026; Hades's go 2026-12-04: "Yes, run it")
+- **What ran:** the shipped model, frozen (`code/run_f691.py`). No training, no tuning, nothing learned from this flight. L1B from the public ASAP share (`MASTERL1BV01_20260908.tgz`, 9 tracks, hashes in `l1b_691/SHA256SUMS`). The lock in `selflearn.load` opens only with `HADES_GO_691=2026-12-04`.
+- **Scene:** very different from Sand Creek. The CPL lidar sees an aged smoke layer at 11-12 km over 81 % of columns. There is no active fire under the flight: GOES-18 has 0 fire pixels, and so does MASTER.
+- **Referees** (`code/cpl_referee_691.py`, `code/goes_691.py`; same decoders and scores as for 26-681-00):
+
+| referee | 26-681-00 (hidden passes) | 26-691-00 (all unseen) |
+|---|---|---|
+| CPL agreement, overall / balanced | 67.1 / 69.9 | **20.6 / 49.9** |
+| CPL smoke on top called smoke | 68.7 | **13.5** (75 % called clear) |
+| CPL cloud on top called cloud | 44.6 | 38.0 |
+| CPL clear called clear | 88.1 | 98.2 |
+| faint-layer filter (>= 0.003): overall / smoke / cloud | 73.6 / 85.2 / 52.4 | 60.2 / 5.4 / 52.9 (only 467 of 3390 columns left) |
+| GOES smoke found | 96.7 | **11.6** |
+| model clear where GOES sees smoke | 0.2 | **10.3** |
+| model cloud confirmed by GOES cloud mask | | 87.5 |
+| ACHA no-cloud pixels called cloud | 0 % | **27.8 %** (74 of 266) |
+| teacher agreement (G5 bar 0.99) | >= 0.99 | 0.78-0.998 |
+
+- **Reading:**
+  - The model does not carry over. It learned plume smoke over an active fire. It does not see a thin, aged, high smoke layer: most of that layer is fainter than 0.003 at 1064 nm, which on 26-681-00 marked layers too faint for MASTER.
+  - **New false cloud:** a bright strip along tracks 06/07 (the solar hot spot, sun behind the aircraft) is called thin cloud. ACHA false alarms went from 0 to 28 %. On 26-681-00 the thin-cloud rule never fired falsely.
+  - **What carries:** clear ground (98 %), cumulus on track 01 (detached cloud), and cloud confirmed by GOES (87.5 %). No false fire.
+- **Rule kept:** this was the one-time test, so nothing is tuned on it. Fixing the hot-spot false cloud, or detecting high aged smoke, would need new physics and a fresh test flight.
