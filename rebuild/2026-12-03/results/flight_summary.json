@@ -3,228 +3,247 @@
   "held_out": false,
   "share_%": {
    "fire_interim": 1.99,
-   "column_smoke": 0.02,
-   "detached_cloud": 0.96,
-   "veil": 0.13,
-   "smoke": 41.18,
-   "land": 55.72
+   "column_smoke": 0.03,
+   "detached_cloud": 0.97,
+   "veil": 0.09,
+   "smoke": 41.67,
+   "land": 55.26,
+   "water": 0.0
   },
-  "low_conf_%": 0.44
+  "low_conf_%": 0.52
  },
  "02": {
   "held_out": false,
   "share_%": {
    "fire_interim": 1.22,
    "column_smoke": 0.0,
-   "detached_cloud": 0.72,
-   "veil": 0.37,
-   "smoke": 44.87,
-   "land": 52.81
+   "detached_cloud": 0.75,
+   "veil": 0.31,
+   "smoke": 45.27,
+   "land": 52.45,
+   "water": 0.0
   },
-  "low_conf_%": 0.57
+  "low_conf_%": 0.55
  },
  "03": {
   "held_out": false,
   "share_%": {
    "fire_interim": 1.05,
    "column_smoke": 0.0,
-   "detached_cloud": 2.43,
-   "veil": 2.27,
-   "smoke": 44.18,
-   "land": 50.08
+   "detached_cloud": 2.46,
+   "veil": 2.12,
+   "smoke": 44.68,
+   "land": 49.69,
+   "water": 0.0
   },
-  "low_conf_%": 0.53
+  "low_conf_%": 0.68
  },
  "04": {
   "held_out": false,
   "share_%": {
    "fire_interim": 0.65,
-   "column_smoke": 2.29,
-   "detached_cloud": 3.91,
-   "veil": 3.03,
-   "smoke": 44.23,
-   "land": 45.89
+   "column_smoke": 2.23,
+   "detached_cloud": 4.08,
+   "veil": 2.5,
+   "smoke": 45.06,
+   "land": 45.49,
+   "water": 0.0
   },
-  "low_conf_%": 0.83
+  "low_conf_%": 1.14
  },
  "05": {
   "held_out": true,
   "share_%": {
    "fire_interim": 0.64,
    "column_smoke": 2.66,
-   "detached_cloud": 5.61,
-   "veil": 3.09,
-   "smoke": 43.74,
-   "land": 44.26
+   "detached_cloud": 5.73,
+   "veil": 2.77,
+   "smoke": 44.22,
+   "land": 43.99,
+   "water": 0.0
   },
-  "low_conf_%": 0.59
+  "low_conf_%": 0.88
  },
  "06": {
   "held_out": false,
   "share_%": {
    "fire_interim": 0.6,
-   "column_smoke": 5.51,
-   "detached_cloud": 3.55,
-   "veil": 5.0,
-   "smoke": 48.21,
-   "land": 37.12
+   "column_smoke": 5.54,
+   "detached_cloud": 3.67,
+   "veil": 4.44,
+   "smoke": 48.91,
+   "land": 36.85,
+   "water": 0.0
   },
-  "low_conf_%": 0.73
+  "low_conf_%": 1.09
  },
  "07": {
   "held_out": false,
   "share_%": {
    "fire_interim": 0.73,
-   "column_smoke": 2.15,
-   "detached_cloud": 8.37,
-   "veil": 4.11,
-   "smoke": 39.43,
-   "land": 45.21
+   "column_smoke": 2.16,
+   "detached_cloud": 8.7,
+   "veil": 3.58,
+   "smoke": 39.82,
+   "land": 44.99,
+   "water": 0.0
   },
-  "low_conf_%": 1.03
+  "low_conf_%": 1.61
  },
  "08": {
   "held_out": false,
   "share_%": {
    "fire_interim": 0.7,
-   "column_smoke": 3.9,
-   "detached_cloud": 6.15,
-   "veil": 5.78,
-   "smoke": 46.93,
-   "land": 36.55
+   "column_smoke": 4.1,
+   "detached_cloud": 6.43,
+   "veil": 4.93,
+   "smoke": 47.56,
+   "land": 36.28,
+   "water": 0.0
   },
-  "low_conf_%": 1.43
+  "low_conf_%": 2.25
  },
  "09": {
   "held_out": true,
   "share_%": {
    "fire_interim": 0.79,
-   "column_smoke": 2.78,
-   "detached_cloud": 2.15,
-   "veil": 4.79,
-   "smoke": 44.4,
-   "land": 45.08
+   "column_smoke": 2.79,
+   "detached_cloud": 2.64,
+   "veil": 3.98,
+   "smoke": 44.83,
+   "land": 44.97,
+   "water": 0.0
   },
-  "low_conf_%": 1.38
+  "low_conf_%": 2.93
  },
  "10": {
   "held_out": false,
   "share_%": {
    "fire_interim": 0.77,
-   "column_smoke": 0.06,
-   "detached_cloud": 3.48,
-   "veil": 3.05,
-   "smoke": 54.99,
-   "land": 37.66
+   "column_smoke": 2.71,
+   "detached_cloud": 1.15,
+   "veil": 2.05,
+   "smoke": 56.23,
+   "land": 37.08,
+   "water": 0.0
   },
-  "low_conf_%": 1.18
+  "low_conf_%": 2.83
  },
  "11": {
   "held_out": false,
   "share_%": {
    "fire_interim": 0.74,
-   "column_smoke": 2.77,
-   "detached_cloud": 1.31,
-   "veil": 2.75,
-   "smoke": 45.68,
-   "land": 46.76
+   "column_smoke": 3.02,
+   "detached_cloud": 1.49,
+   "veil": 1.98,
+   "smoke": 46.46,
+   "land": 46.31,
+   "water": 0.0
   },
-  "low_conf_%": 0.95
+  "low_conf_%": 1.82
  },
  "12": {
   "held_out": false,
   "share_%": {
    "fire_interim": 0.8,
-   "column_smoke": 2.49,
-   "detached_cloud": 2.71,
-   "veil": 4.52,
-   "smoke": 64.81,
-   "land": 24.67
+   "column_smoke": 2.55,
+   "detached_cloud": 3.23,
+   "veil": 2.78,
+   "smoke": 66.6,
+   "land": 24.04,
+   "water": 0.0
   },
-  "low_conf_%": 1.38
+  "low_conf_%": 3.07
  },
  "13": {
   "held_out": true,
   "share_%": {
    "fire_interim": 0.68,
-   "column_smoke": 1.26,
-   "detached_cloud": 2.77,
-   "veil": 5.02,
-   "smoke": 56.44,
-   "land": 33.83
+   "column_smoke": 1.27,
+   "detached_cloud": 3.09,
+   "veil": 3.87,
+   "smoke": 57.99,
+   "land": 33.09,
+   "water": 0.0
   },
-  "low_conf_%": 0.73
+  "low_conf_%": 2.29
  },
  "14": {
   "held_out": false,
   "share_%": {
    "fire_interim": 0.72,
-   "column_smoke": 0.25,
-   "detached_cloud": 5.37,
-   "veil": 6.12,
-   "smoke": 63.44,
-   "land": 24.09
+   "column_smoke": 0.28,
+   "detached_cloud": 5.66,
+   "veil": 4.66,
+   "smoke": 65.28,
+   "land": 23.41,
+   "water": 0.0
   },
-  "low_conf_%": 0.91
+  "low_conf_%": 2.31
  },
  "15": {
   "held_out": false,
   "share_%": {
    "fire_interim": 0.62,
-   "column_smoke": 0.0,
-   "detached_cloud": 1.49,
-   "veil": 1.57,
-   "smoke": 64.98,
-   "land": 31.33
+   "column_smoke": 0.01,
+   "detached_cloud": 1.54,
+   "veil": 1.28,
+   "smoke": 66.52,
+   "land": 30.03,
+   "water": 0.0
   },
-  "low_conf_%": 0.4
+  "low_conf_%": 1.13
  },
  "16": {
   "held_out": false,
   "share_%": {
    "fire_interim": 0.65,
    "column_smoke": 0.0,
-   "detached_cloud": 1.78,
-   "veil": 2.97,
-   "smoke": 75.36,
-   "land": 19.24
+   "detached_cloud": 1.85,
+   "veil": 2.62,
+   "smoke": 76.1,
+   "land": 18.78,
+   "water": 0.0
   },
-  "low_conf_%": 0.38
+  "low_conf_%": 0.79
  },
  "17": {
   "held_out": false,
   "share_%": {
    "fire_interim": 0.58,
    "column_smoke": 0.0,
-   "detached_cloud": 0.97,
-   "veil": 0.62,
-   "smoke": 65.48,
-   "land": 32.35
+   "detached_cloud": 0.98,
+   "veil": 0.59,
+   "smoke": 68.21,
+   "land": 29.64,
+   "water": 0.0
   },
-  "low_conf_%": 0.25
+  "low_conf_%": 1.06
  },
  "18": {
   "held_out": true,
   "share_%": {
    "fire_interim": 0.63,
    "column_smoke": 0.0,
-   "detached_cloud": 0.4,
-   "veil": 0.19,
-   "smoke": 76.05,
-   "land": 22.74
+   "detached_cloud": 0.43,
+   "veil": 0.13,
+   "smoke": 77.21,
+   "land": 21.61,
+   "water": 0.0
   },
-  "low_conf_%": 0.33
+  "low_conf_%": 0.51
  },
  "19": {
   "held_out": false,
   "share_%": {
    "fire_interim": 0.51,
    "column_smoke": 0.0,
-   "detached_cloud": 0.19,
-   "veil": 0.49,
-   "smoke": 71.91,
-   "land": 26.89
+   "detached_cloud": 0.21,
+   "veil": 0.43,
+   "smoke": 73.56,
+   "land": 25.29,
+   "water": 0.0
   },
-  "low_conf_%": 0.33
+  "low_conf_%": 0.58
  }
 }

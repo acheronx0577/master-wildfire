@@ -2,76 +2,77 @@
  "rounds": [
   {
    "round": 0,
-   "n_train": 747936,
+   "n_train": 790957,
    "mix": [
     211562,
-    86374,
+    129014,
     225000,
     225000,
-    0
+    381
    ],
    "t09_share_%": {
-    "column_smoke": 2.81,
-    "detached_cloud": 2.15,
-    "veil": 4.82,
-    "smoke": 44.61,
-    "land": 45.61
+    "column_smoke": 2.82,
+    "detached_cloud": 2.64,
+    "veil": 4.0,
+    "smoke": 45.25,
+    "land": 45.29,
+    "water": 0.0
    }
   }
  ],
  "heldout": {
   "05": {
    "agree_with_autolabels_on_heldout": 0.9999,
-   "frac_pixels_autolabeled": 0.501,
+   "frac_pixels_autolabeled": 0.503,
    "share_%": {
     "column_smoke": 2.66,
-    "detached_cloud": 5.61,
-    "veil": 3.1,
-    "smoke": 43.89,
-    "land": 44.74,
+    "detached_cloud": 5.73,
+    "veil": 2.77,
+    "smoke": 44.5,
+    "land": 44.34,
     "water": 0.0
    },
-   "mean_conf_unlabeled": 0.985
+   "mean_conf_unlabeled": 0.983
   },
   "09": {
-   "agree_with_autolabels_on_heldout": 0.9999,
-   "frac_pixels_autolabeled": 0.416,
+   "agree_with_autolabels_on_heldout": 0.9998,
+   "frac_pixels_autolabeled": 0.419,
    "share_%": {
-    "column_smoke": 2.81,
-    "detached_cloud": 2.15,
-    "veil": 4.82,
-    "smoke": 44.61,
-    "land": 45.61,
+    "column_smoke": 2.82,
+    "detached_cloud": 2.64,
+    "veil": 4.0,
+    "smoke": 45.25,
+    "land": 45.29,
     "water": 0.0
    },
-   "mean_conf_unlabeled": 0.969
+   "mean_conf_unlabeled": 0.958
   },
   "13": {
    "agree_with_autolabels_on_heldout": 0.9999,
-   "frac_pixels_autolabeled": 0.446,
+   "frac_pixels_autolabeled": 0.45,
    "share_%": {
-    "column_smoke": 1.26,
-    "detached_cloud": 2.77,
-    "veil": 5.03,
-    "smoke": 56.75,
-    "land": 34.2,
+    "column_smoke": 1.27,
+    "detached_cloud": 3.09,
+    "veil": 3.87,
+    "smoke": 58.51,
+    "land": 33.25,
     "water": 0.0
    },
-   "mean_conf_unlabeled": 0.97
+   "mean_conf_unlabeled": 0.946
   },
   "18": {
    "agree_with_autolabels_on_heldout": 1.0,
-   "frac_pixels_autolabeled": 0.675,
+   "frac_pixels_autolabeled": 0.676,
    "share_%": {
     "column_smoke": 0.0,
-    "detached_cloud": 0.4,
-    "veil": 0.19,
-    "smoke": 76.34,
-    "land": 23.08,
+    "detached_cloud": 0.43,
+    "veil": 0.13,
+    "smoke": 77.55,
+    "land": 21.9,
     "water": 0.0
    },
-   "mean_conf_unlabeled": 0.987
+   "mean_conf_unlabeled": 0.976
   }
  },
- "seconds": 237
+ "seconds": 216
 }
