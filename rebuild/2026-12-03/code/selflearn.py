@@ -96,6 +96,16 @@ def blue_excess(b):
         ex = ex - prof[None, :]
     return ex
 
+def water_mask(b):
+    """Port of the handoff v3 water rule: dark NIR/SWIR, NDWI >= 0, cooler than local land by >= 14 K, area >= 30 px."""
+    r054, r065, r087, r160, r221, bt = b[2], b[4], b[8], b[11], b[21], b[47]
+    loc = ndi.median_filter(bt[::4, ::4], 31); loc = np.kron(loc, np.ones((4, 4)))[:bt.shape[0], :bt.shape[1]]
+    ndwi = (r054 - r087) / (r054 + r087 + 1e-4)
+    w = ((r087 <= 0.09) & (r221 <= 0.035) & (r160 <= 0.07) & (ndwi >= 0) & (r087 / (r065 + 1e-4) <= 1.3)
+         & (loc - bt >= 14) & (bt >= 275) & (b[17] < 0.015))
+    lab, _ = ndi.label(w); a = np.bincount(lab.ravel()); a[0] = 0
+    return w & (a[lab] >= 30)
+
 def autolabel(b):
     r046, r065, r087, r193, r216, bt11, bt12 = b[0], b[4], b[8], b[17], b[20], b[47], b[48]
     bt = ndi.median_filter(bt11, 3); r19 = ndi.median_filter(r193, 3); btd = ndi.median_filter(bt11 - bt12, 5)
@@ -103,16 +113,16 @@ def autolabel(b):
     rat = r065 / (r216 + 1e-4); br = r046 / (r065 + 1e-4)
     ex = ndi.median_filter(blue_excess(b), 3)
     top = (bt < 278) & (r19 > 0.02)                                   # cold + condensate signal
-    veil = (btd > 1.8) & (r19 > 0.018) & (bt < 290) & (bt > 280)
+    veil = (btd > 1.8) & (r19 > 0.018) & (bt < 290) & (bt > 280)       # widening to 1.5/0.016/279-291 tried 2026-12-03: speckle, reverted
     thick = (rat > 1.6) & (br < 1.25) & (r065 > 0.18) & (bt > 286) & (r19 < 0.015)
     thin = (ex > 0.045) & (bt > 285) & (r19 < 0.015) & ~top & ~veil   # thin smoke over land (Hades: counts as smoke)
     smoke = thick | thin
     land = (rat < 1.35) & (br > 1.3) & (r065 < 0.2) & (bt > 285) & (r19 < 0.013) & (r087 > 0.08) & (ex < 0.02)
-    water = (r087 < 0.04) & (r065 < 0.06) & (r216 < 0.02) & (bt > 280)
+    water = water_mask(b)                                              # v3-style lake test (ported 2026-12-03)
     lab = np.zeros(bt11.shape, np.uint8)
-    # WATER dropped 2026-12-03: rule found 1 pixel across 15 training tracks (gap, see FINDINGS)
-    for k, m in [(4, land), (3, smoke), (2, veil), (1, top)]:
-        m = ndi.binary_erosion(m, iterations=2) & ~hot                 # edges are left for the model to learn
+    # WATER restored 2026-12-03 with the v3 rule (one lake, 45.54N 113.62W, seen on tracks 02-09)
+    for k, m in [(5, water), (4, land), (3, smoke), (2, veil), (1, top)]:
+        m = ndi.binary_erosion(m, iterations=1 if k in (2, 5) else 2) & ~hot   # small classes eroded less; edges left to the model
         lab[m & (lab == 0)] = k
     conflict = (top.astype(int) + veil + smoke + land + water) > 1
     lab[conflict] = 0
@@ -132,7 +142,17 @@ def gate(prob, classes, F2):
     ci = {c: i for i, c in enumerate(classes)}
     if 1 in ci: p[(bt11 >= 285) | (r193 <= 0.012), ci[1]] = 0
     if 2 in ci: p[(bt11 >= 292) | (btd <= 1.0) | (r193 <= 0.012), ci[2]] = 0
+    if 5 in ci: p[(F2[8] > 0.09) | (bt11 < 275) | (F2[20] > 0.05), ci[5]] = 0   # water must be dark in NIR/SWIR
     return p / p.sum(1, keepdims=True).clip(1e-9)
+
+def despeckle(pred, prob, classes, k=2, min_px=25):
+    """Veil specks smaller than min_px take their second-best class (VEIL strengthening, 2026-12-03)."""
+    lab, n = ndi.label(pred == k); a = np.bincount(lab.ravel()); a[0] = 10**9
+    small = a[lab] < min_px
+    if small.any():
+        p = prob[small].copy(); p[:, list(classes).index(k)] = -1
+        pred = pred.copy(); pred[small] = np.asarray(classes)[p.argmax(-1)]
+    return pred
 
 def apply_rule(pred, hot):
     top = pred == 1
@@ -144,11 +164,16 @@ def apply_rule(pred, hot):
     final[top & ~col] = 7                     # 7 = DETACHED CLOUD
     return final
 
-def predict(model, F, chunk=200):
+def predict(model, F, b=None, chunk=200):
+    """b given: WATER is allowed only within 3 px of a physics-confirmed water body (stops shadow/burn-scar false lakes)."""
     nf, L, P = F.shape; prob = np.zeros((L, P, len(model.classes_)), np.float32)
     for r0 in range(0, L, chunk):
         x = F[:, r0:r0 + chunk].reshape(nf, -1).T
         prob[r0:r0 + chunk] = gate(model.predict_proba(x), model.classes_, x.T).reshape(-1, P, len(model.classes_))
+    ci = list(model.classes_)
+    if b is not None and 5 in ci:
+        ok = ndi.binary_dilation(water_mask(b), iterations=3)
+        prob[~ok, ci.index(5)] = 0; prob /= prob.sum(-1, keepdims=True).clip(1e-9)
     return prob
 
 def main():
@@ -176,10 +201,10 @@ def main():
         rec = {"round": rnd, "n_train": int(len(y)), "mix": np.bincount(y, minlength=6)[1:].tolist()}
         if "09" in tracks:
             if "F09" not in globals():
-                b9, mu9, *_ = load(tracks["09"]); globals()["F09"] = features(b9, mu9); globals()["H09"] = autolabel(b9)[1]
-            pr = predict(model, F09); pd = model.classes_[pr.argmax(-1)].astype(np.uint8); fn = apply_rule(pd, H09)
+                b9, mu9, *_ = load(tracks["09"]); globals()["F09"] = features(b9, mu9); globals()["B09"] = b9; globals()["H09"] = autolabel(b9)[1]
+            pr = predict(model, F09, B09); pd = despeckle(model.classes_[pr.argmax(-1)].astype(np.uint8), pr, model.classes_); fn = apply_rule(pd, H09)
             rec["t09_share_%"] = {n: round(100 * float((fn == k).mean()), 2) for k, n in
-                                 [(6, "column_smoke"), (7, "detached_cloud"), (2, "veil"), (3, "smoke"), (4, "land")]}
+                                 [(6, "column_smoke"), (7, "detached_cloud"), (2, "veil"), (3, "smoke"), (4, "land"), (5, "water")]}
             np.save(f"{OUT}/t09_final_round{rnd}.npy", fn)
         print(rec, flush=True); log["rounds"].append(rec)
         if rnd == ROUNDS: break
@@ -196,7 +221,7 @@ def main():
     res = {}
     for t in [t for t in HELD if t in tracks]:
         b, mu, lat, lon = load(tracks[t]); F = features(b, mu); lab, hot = autolabel(b)
-        prob = predict(model, F); pred = model.classes_[prob.argmax(-1)].astype(np.uint8); conf = prob.max(-1)
+        prob = predict(model, F, b); pred = despeckle(model.classes_[prob.argmax(-1)].astype(np.uint8), prob, model.classes_); conf = prob.max(-1)
         final = apply_rule(pred, hot)
         np.savez_compressed(f"{OUT}/t{t}_pred.npz", pred=pred, final=final, conf=conf.astype(np.float16), autolab=lab, hot=hot)
         m = lab > 0
