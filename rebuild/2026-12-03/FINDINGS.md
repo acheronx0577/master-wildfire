@@ -228,10 +228,14 @@ The official v0 fire rasters cannot be used because their grid's georeference is
 - Every drawing script now imports `code/keep_pictures.py`, which archives existing pictures before anything is overwritten.
 - `code/build_record.py` writes `RECORD.md` and `pictures/RECORD.html`: a dated timeline of every step, number and decision, with 27 pictures.
 
-## Interim fire mask: false fire on hot ground (found 2026-12-04, NOT applied, needs Hades)
+## Interim fire mask: false fire on hot ground (found 2026-12-04; Hades approved the fix the same day; applied)
 - Track 01's fire share (1.99 %) is mostly the `BT11 > 320 K` test alone: 1.39 % of the track. Track 02: 0.74 %.
 - Those pixels have BT3.9 - BT11 of only about 4.6 K; real fire on track 09 runs about 32 K. They are sun-heated ground or burn scar, not fire.
 - Proposed fix: the BT11 > 320 K test also needs BT3.9 - BT11 > 10 K.
   - Fire share: track 01 1.99 -> 0.61 %, track 02 1.22 -> 0.48 %, track 09 unchanged (0.79 %).
   - Figure: `out/final/fire_mask_fix_test.png`.
 - The column rule's `hot` mask (BT11 > 320 K) is separate and would not change.
+- **Applied (Hades, 2026-12-04).** `fire_mask`: BT11 > 320 K now also needs BT3.9 - BT11 > 10 K. All 19 tracks were remapped.
+  - Fire is now 0.48-0.80 % on every track (before: 0.5-2.0 %).
+  - Track 01: 1.99 -> 0.61 %. Track 02: 1.22 -> 0.48 %. Track 03: 1.05 -> 0.58 %.
+  - Held-out tracks 09, 13 and 18 are unchanged; track 05 went 0.64 -> 0.62 %.

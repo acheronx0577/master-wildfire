@@ -18,7 +18,7 @@ A per-pixel model that learns mainly from **physics**, plus Hades's clicks for f
 2. **Student.** Gradient boosting on 68 features per pixel: 50 bands as reflectance or brightness temperature, ratios, blue excess, and 5×5 / 15×15 texture.
 3. **Physics gate.** The model may only call TOP or VEIL where the pixel is cold or shows a water signal. WATER is allowed only within 3 px of a physics-confirmed water body. Veil specks under 25 px are removed. Smoke more than 100 px from any physics plume, and with no smoke signal of its own, falls back to its second-best class (the plume guard).
 4. **Hades's rule.** A cold top with any part within 200 px (about 6.6 km) of a hot pixel becomes COLUMN SMOKE. Other cold tops become DETACHED CLOUD. The radius was 15 px until 4 Dec 2026.
-5. **Interim FIRE** (`fire_mask`, modelled on MODIS): BT3.9 > 360 K, or BT11 > 320 K, or a contextual hot pixel (BT3.9 > 330 K, BT3.9 − BT11 > 25 K, BT11 > 285 K, more than 15 K above its 15×15 median). Fire overrides every other class.
+5. **Interim FIRE** (`fire_mask`, modelled on MODIS): BT3.9 > 360 K, or BT11 > 320 K with BT3.9 − BT11 > 10 K (added 4 Dec 2026: hot ground without a 3.9 µm excess is not fire), or a contextual hot pixel (BT3.9 > 330 K, BT3.9 − BT11 > 25 K, BT11 > 285 K, more than 15 K above its 15×15 median). Fire overrides every other class.
 
 Self-training (learning from its own guesses) was tested and rejected: it drifted thin smoke into land. This model is round 0.
 
