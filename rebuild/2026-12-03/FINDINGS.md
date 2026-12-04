@@ -457,3 +457,25 @@ Hades: "train by itself and improve, and you watch it".
   - Not adopted: the odd passes are the hidden test and must not decide. The loop's rule (even +0.5) holds.
 - **Champion unchanged:** no clicks + thin-cloud rule (r1.876 > 0.022).
 - **Fusion stays available but off** (`fuse_on = 0`). A third, independent referee (for example more lidar data, or CALIPSO-like products) could settle it.
+
+## Last checks (2026-12-04, Hades: "just do it all")
+- **Left-edge VEIL specks (tracks 05/09):** both the 1.88 µm reflectance and the 5.26 µm depression say thin high cloud. Real cloud, kept.
+- **Lidar faint-layer filter** (`code/cpl_strength.py`, `out/cpl/strength_score.json`): 1064 nm backscatter decoded from the public CPL quicklook (registration checked by time shift).
+
+| top layers kept | columns | overall | balanced | cloud | smoke | clear |
+|---|---|---|---|---|---|---|
+| all | 3067 | 64.9 | 69.9 | 50.9 | 67.9 | 91.0 |
+| >= 0.003 /sr/km | 2326 | **73.6** | **76.2** | 52.4 | **85.2** | 91.0 |
+
+  - Many smoke "misses" are layers too faint for MASTER. Thin-cloud misses are genuine: the remaining gap.
+- **Third referee, GOES-18 ACHA cloud-top height** (`code/acha_referee.py`, `out/goes/acha_compare.json`; parallax for 7.5 km tops; never used for tuning):
+
+| maps | ACHA high cloud (>= 5 km) called cloud | ACHA no-cloud called cloud |
+|---|---|---|
+| before the loop | 17/63 (27.0 %) | 0/142 |
+| shipped (thin-cloud rule) | 32/63 (50.8 %) | 0/142 |
+| fusion mode 2 | 33/63 (52.4 %) | 0/142 |
+
+  - Confirms the thin-cloud rule independently. Fusion: one pixel, a tie. It stays off.
+- **Fire vs GOES-18 FDC:** 87.7 % of GOES fire pixels have MASTER fire within one ABI pixel. The misses are GOES time-filtered detections with no MASTER heat.
+- **AGU deck:** 12 slides from this record (Claude artifact, private until shared).
