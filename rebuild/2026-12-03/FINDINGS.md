@@ -503,3 +503,28 @@ Hades: "train by itself and improve, and you watch it".
   - **New false cloud:** a bright strip along tracks 06/07 (the solar hot spot, sun behind the aircraft) is called thin cloud. ACHA false alarms went from 0 to 28 %. On 26-681-00 the thin-cloud rule never fired falsely.
   - **What carries:** clear ground (98 %), cumulus on track 01 (detached cloud), and cloud confirmed by GOES (87.5 %). No false fire.
 - **Rule kept:** this was the one-time test, so nothing is tuned on it. Fixing the hot-spot false cloud, or detecting high aged smoke, would need new physics and a fresh test flight.
+
+## Fixes after the 26-691-00 test, and two fresh flights (2026-12-04, Hades: "fix it so we can merge")
+- **Diagnosis corrected:** the bright false cloud on 8 Sep tracks 06-09 is **not** a solar hot spot (the phase angle never gets below 34 deg). Those tracks were flown with the sun 76-91 deg from zenith; Sand Creek's training data spans 32.4-75.0 deg. Brightness rises toward both swath edges: a long slant path through a smoke layer.
+- **Fix 1, sun-angle guard** (`selflearn.SZA_MAX = 75.1`, `out_of_domain`): pixels lit by a lower sun than in training get class **0 = not classified**. The limit is the training data's own maximum, not tuned. On Sand Creek it changes **0 pixels**, so all Sand Creek maps and scores are unchanged.
+- **Fix 2, scene flag** (`TEACHER_OK = 0.95`): a track where the model agrees with its own physics teacher on < 95 % of labelled pixels is reported as `scene_unlike_training` in `summary.json`.
+- **General tools:**
+  - `code/run_flight.py` applies the frozen model plus guards to any flight.
+  - `code/referee_flight.py` scores any flight with CPL (all / classified / faint-filtered columns), GOES ADP, ACM, FDC and ACHA.
+
+| flight | role | CPL all (balanced) | CPL smoke / cloud / clear | GOES smoke found | clear but GOES smoke | ACHA hit / false alarm |
+|---|---|---|---|---|---|---|
+| 26-681-00 Sand Creek | training (hidden passes) | 67.1 (69.9) | 68.7 / 44.6 / 88.1 | 96.7 | 0.2 | 51 / 0 |
+| 26-691-00 8 Sep, no guard | one-time test | 20.6 (49.9) | 13.5 / 38.0 / 98.2 | 11.6 | 10.3 | 100 (2 px) / 27.8 |
+| 26-691-00 8 Sep, with guard | re-run, **not blind** | 13.4 (37.7); classified 16.2 (48.1) | 8.3 / 38.6 / 97.5 (classified) | 0 | **0** | 100 / **11.3** |
+| 26-688-00 28 Aug | fresh, dev | 30.7 (63.2) | 25.0 / 74.6 / 90.0 | **80.3** | 0 | **93.5 / 0** |
+| 26-692-00 10 Sep | fresh, test | 36.7 (46.0) | 6.0 / 40.7 / 91.4 | (no GOES smoke) | 0 | 62 / 1.0 |
+
+- **Guard on 8 Sep:** tracks 06-09 are not classified. False cloud vs ACHA falls 27.8 -> 11.3 %, and clear-but-GOES-smoke 10.3 -> 0 %. What remains is track 03: aged smoke at 11-12 km reflects at 1.88 um like cirrus. Only 8 Sep has that kind of smoke (survey of 15 INSPYRE lidar curtains: at most 10 % elsewhere), so it cannot be fixed and tested honestly.
+- **28 Aug (fresh fire flight):** the fire plumes of tracks 12-20 are mapped as smoke. GOES smoke is found 80 %, high cloud 94 % with no false alarms, and the guard catches track 21. CPL smoke agreement is low (25 %): the lidar's aerosol is mostly diffuse low haze (1064 filter: 42 %).
+- **10 Sep (fresh test):** smoke-free. CPL "aerosol" here is non-smoke aerosol, and GOES flags no smoke, so the 6 % is not a smoke score. Clear 91 %, GOES cloud confirmed 88 %, ACHA false alarms 1 %.
+  - **New failure:** open ocean and bright marine haze/stratus off California (tracks 06-09) are called land. Tracks 07/08 are flagged; 06/09 have no teacher labels, so they are not flagged.
+- **Open, needs Hades** (not changed):
+  - **Column rule on 28 Aug tracks 05-10:** cumulus fields become column smoke, because the interim fire mask finds 10-23 hot pixels per track there. GOES sees no fire, but track 06 shows smoke in true colour, so they may be small real fires. Tying "fire-connected" to the fire mask changes 2.7 % of Sand Creek cloud tops; dropping only sun-heated ground changes 1.2 % and barely helps 28 Aug. Column vs detached is Hades's policy, and FIRE is frozen to v0.
+  - Ocean / marine stratus (needs water and cloud physics for open sea).
+  - Aged high smoke (no honest test flight).
