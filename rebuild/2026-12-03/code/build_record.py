@@ -232,6 +232,16 @@ E = [
  "The model is specific to plume smoke over an active fire. Nothing is tuned on this flight: it stays the honest test.",
  [("disk:out/f691/flight_contact_sheet.png", "26-691-00, shipped model applied frozen. Top: true colour; bottom: classes."),
   ("disk:out/f691/cpl/cpl_vs_master.png", "26-691-00 lidar top layer (gold = the high smoke layer) vs the model at nadir.")]),
+("2026-12-05 ~01:00", "Fixes, and two fresh flights (28 Aug, 10 Sep)",
+ "Hades: 'fix it so we can merge'. The 8 Sep false cloud was low sun (76-91 deg from zenith; training saw 32-75), not a hot "
+ "spot. New sun-angle guard: such pixels are 'not classified' (0 Sand Creek pixels change). New flag for tracks unlike the "
+ "training. On 8 Sep (re-run, not blind) false cloud vs GOES cloud height falls 28 -> 11 %. Fresh fire flight 28 Aug: GOES "
+ "smoke found 80 %, high cloud 94 % with no false alarms. Fresh smoke-free flight 10 Sep: clear 91 %, no false smoke; but open "
+ "ocean and marine haze off California are called land.",
+ "Guard and flag shipped. Left for Hades: the column rule turns cumulus near small hot spots into column smoke (28 Aug); "
+ "ocean; aged high smoke.",
+ [("disk:out/f0828/flight_contact_sheet.png", "28 Aug (fresh): plumes on tracks 12-20 mapped as smoke; orange cumulus on 05-10 is the open column-rule question."),
+  ("disk:out/f0910/flight_contact_sheet.png", "10 Sep (fresh test): ocean and marine haze on tracks 06-09 called land.")]),
 ]
 
 STATE = [
@@ -244,7 +254,7 @@ STATE = [
  "GOES-18: finds 96.7 % of GOES smoke; 0.2 % of clear calls are GOES smoke. Knob tuning has stalled at this level."),
 ("Checks done", "26-691-00 one-time test: lidar 20.6 % (balanced 49.9 %), GOES smoke found 11.6 %. Left-edge specks are real cloud. Faint-layer filter: 74 % overall, 85 % smoke. ACHA confirms the "
  "thin-cloud rule (27 -> 51 %, no false alarms). Fire: 87.7 % of GOES fire within one ABI pixel."),
-("Open", "Thin-cloud misses (52 %) need new information. 26-691-00 test: the model does not carry over to aged high smoke or the solar hot spot. Repo visibility. Merging PRs #1/#2 (Hades only)."),
+("Open", "Thin-cloud misses (52 %) need new information. Other flights: sun-angle guard added; still open (Hades): column rule near small hot spots, open ocean, aged high smoke. Repo visibility. Merging PRs #1/#2 (Hades only)."),
 ]
 
 def md():

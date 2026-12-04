@@ -113,6 +113,14 @@ def features(b, mu):
     F[~np.isfinite(F)] = 0
     return F                                                                    # (n_feat, L, P)
 
+SZA_MAX = 75.1   # highest solar zenith angle in the training flight 26-681-00 (32.4-75.0 deg) plus float margin. Not tuned: the data's limit.
+TEACHER_OK = 0.95  # a track whose model-vs-teacher agreement falls below this is flagged: scene unlike the training flight
+
+def out_of_domain(mu):
+    """Pixels lit by a sun lower than anything in training (2026-12-04, after the 26-691-00 test: false thin cloud at
+    solar zenith 76-91 deg). These get class 0 = NOT CLASSIFIED instead of a guess."""
+    return mu < np.cos(np.radians(SZA_MAX))
+
 def fire_mask(b):
     """INTERIM physics FIRE layer (Hades 2026-12-03), NOT the official v0 product.
     MODIS-style: absolute 3.9um / 11um tests, or a hot 3.9um pixel that stands out from its 11um BT and from

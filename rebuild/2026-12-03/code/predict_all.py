@@ -26,6 +26,7 @@ for f in files:
     pred = S.plume_guard(pred, prob, model.classes_, lab, b)
     fin = S.apply_rule(pred, hot); conf = prob.max(-1)
     fin[S.fire_mask(b)] = 1                                  # interim fire overrides all classes
+    fin[S.out_of_domain(mu)] = 0                             # sun lower than in training: not classified (2026-12-04)
     np.savez_compressed(f"out/final/t{t}_classes.npz", classes=fin, conf=conf.astype(np.float16), lat=lat, lon=lon)
     summ[t] = {"held_out": t in S.HELD,
                "share_%": {n: round(100 * float((fin == k).mean()), 2) for k, n in
