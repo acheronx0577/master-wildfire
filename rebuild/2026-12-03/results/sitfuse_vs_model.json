@@ -1,0 +1,46 @@
+{
+ "columns_even_for_naming": 1497,
+ "columns_odd_scored": 1571,
+ "sitfuse_fine_clusters_named": 67,
+ "odd_columns_with_unnamed_fine_cluster": 34,
+ "SITFUSE_lidar_named_odd": {
+  "n": 1571,
+  "agree_%": 62.6,
+  "balanced_%": 54.1,
+  "per_class_%": {
+   "aerosol": 73.0,
+   "cloud": 57.0,
+   "clear": 32.4
+  }
+ },
+ "SITFUSE_lidar_named_even_(in-sample, optimistic)": {
+  "n": 1497,
+  "agree_%": 67.4,
+  "balanced_%": 62.2,
+  "per_class_%": {
+   "aerosol": 70.7,
+   "cloud": 66.0,
+   "clear": 50.0
+  }
+ },
+ "MODEL_odd": {
+  "n": 1571,
+  "agree_%": 64.4,
+  "balanced_%": 67.1,
+  "per_class_%": {
+   "aerosol": 68.7,
+   "cloud": 44.6,
+   "clear": 88.1
+  }
+ },
+ "MODEL_even": {
+  "n": 1497,
+  "agree_%": 65.5,
+  "balanced_%": 73.3,
+  "per_class_%": {
+   "aerosol": 67.1,
+   "cloud": 56.2,
+   "clear": 96.6
+  }
+ }
+}
