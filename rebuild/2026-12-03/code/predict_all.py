@@ -6,6 +6,7 @@ Outputs per track: out/final/tNN_classes.npz  (classes uint8, conf float16, lat,
 Plus out/final/flight_contact_sheet.png and out/final/summary.json.
 Tracks 05/09/13/18 were held out from training; the rest are in-sample (marked in the summary).
 """
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import keep_pictures  # archive pictures before overwriting (Hades: lose none)
 import glob, json, os, pickle, sys
 import numpy as np, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt

@@ -5,6 +5,7 @@ pixel stays 0 (nodata). Writes out/geotiff/tNN_classes.tif (uint8, colour table)
 plus out/geotiff/index.json with per-track bounds, cell size and class pixel counts.
 Class codes: 1 FIRE (INTERIM hot-pixel mask), 2 VEIL, 3 SMOKE, 4 LAND, 5 WATER, 6 COLUMN SMOKE, 7 DETACHED CLOUD.
 """
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import keep_pictures  # archive pictures before overwriting (Hades: lose none)
 import glob, json, os
 import numpy as np, rasterio
 from rasterio.transform import from_origin

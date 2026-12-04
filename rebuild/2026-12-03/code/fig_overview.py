@@ -1,4 +1,5 @@
 """Overview panels for one encoded track: true colour, BT 3.9, BT 11.2, 1.93um refl, parent clusters, fine clusters."""
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import keep_pictures  # archive pictures before overwriting (Hades: lose none)
 import sys, numpy as np, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 

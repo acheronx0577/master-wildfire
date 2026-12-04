@@ -6,6 +6,7 @@ The page never shows the model output (blind). Views per track: true colour, SWI
 (2.16 / 0.87 / 0.65 um: smoke is see-through, cloud stays bright) and 11 um thermal (cold tops dark).
 Clicks live in the browser (localStorage) until "Export JSON" downloads them. Labels never go in git.
 """
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import keep_pictures  # archive pictures before overwriting (Hades: lose none)
 import glob, json, os, sys
 import numpy as np
 from PIL import Image

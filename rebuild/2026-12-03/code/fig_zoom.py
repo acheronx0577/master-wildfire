@@ -1,4 +1,5 @@
 """Zoom: true colour with outlines of (a) thermal cold mask, (b) best fine-cluster naming; plus BT11 and 1.93um."""
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import keep_pictures  # archive pictures before overwriting (Hades: lose none)
 import sys, numpy as np, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 

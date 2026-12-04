@@ -1,0 +1,187 @@
+"""Build the project record: one chronological story of everything done on the MASTER Sand Creek rebuild,
+with every decision, the numbers, and the pictures, so there is something to talk from (Hades, 2026-12-04).
+
+Writes RECORD.md (project root) and pictures/RECORD.html (a gallery that opens in any browser).
+Pictures come from the no-loss archive (pictures/), never from out/, so the record never breaks when a figure
+is redrawn. "rec:NNN" = image recovered from the working session (the exact version looked at that moment);
+"disk:path" = the archived copy of that file (newest version). Times are UTC.
+Run:  python -I code/build_record.py   (after archive_pictures.py)
+"""
+import csv, glob, html, os
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+REC = sorted(glob.glob(os.path.join(ROOT, "pictures", "recovered_from_session", "[0-9]*")))
+MAN = list(csv.DictReader(open(os.path.join(ROOT, "pictures", "MANIFEST.csv"), encoding="utf-8")))
+
+def pic(ref):
+    """Return path relative to pictures/ for a 'rec:NNN' or 'disk:path' reference."""
+    kind, key = ref.split(":", 1)
+    if kind == "rec":
+        f = next(p for p in REC if os.path.basename(p).startswith(key + "_"))
+        return "recovered_from_session/" + os.path.basename(f)
+    rows = [r for r in MAN if r["source"] == key]
+    if not rows: raise SystemExit(f"not archived: {key} (run archive_pictures.py)")
+    return max(rows, key=lambda r: r["archived_at"])["archived_as"]
+
+# (when UTC, title, what we did / found, decision (or ""), [(picture ref, caption)])
+E = [
+("2026-12-03 ~21:00", "Started over from the raw data",
+ "The handoff's numbers could not be checked, so everything was rebuilt from the 19 raw MASTER L1B granules of flight "
+ "26-681-00. All 19 SHA-256 hashes matched the repo inventory. The SIT-FUSE weights were loaded with a restricted "
+ "unpickler because they were downloaded files. Flight 26-691-00 was never downloaded or touched.",
+ "Hades: work on the D: disk.",
+ [("rec:001", "Track 09 overview: true colour and the first look at the plume.")]),
+("2026-12-03 ~21:20", "SIT-FUSE clusters cannot draw the cloud edges",
+ "We ran the original SIT-FUSE DBN and checked, for track 09, the best any naming of its clusters could do against "
+ "the 11 µm cold mask. The best-case IoU is 0.36 with parent clusters and 0.55 with fine clusters. Even perfect "
+ "naming cannot hold the edges, so cluster naming was dropped as the edge method.",
+ "",
+ [("rec:002", "Track 09 zoom (lines 1700–2950): cluster edges against the real cloud edges, first view."),
+  ("rec:003", "The same zoom, redrawn.")]),
+("2026-12-03 ~21:21", "The instrument separates the targets directly",
+ "Three channels split the scene. Each target was checked by BT 11.2 µm, 1.93 µm reflectance and BT11−BT12:\n\n"
+ "| target | BT 11.2 µm | 1.93 µm | BT11−BT12 |\n|---|---|---|---|\n"
+ "| column top | 252 K | 0.107 | 0.3 |\n| detached puff | 264 K | 0.06 | 2.0 |\n"
+ "| veil | 285 K | 0.021 | 1.8 |\n| smoke | 298 K | 0.011 | |\n\n"
+ "B31 (3.9 µm) is clipped at 299.92 K on 24 % of track 09, so it is used only for fire.",
+ "Hades: the fire-connected column, turret tops included, is SMOKE. The track 09 physics outlines are accepted. "
+ "The 8 CLOUD clicks on the column are relabelled SMOKE in labels v2. The thermal work continues.",
+ [("rec:004", "Physics-only mask on track 09, first version."), ("rec:005", "Physics-only mask on track 09, revised."),
+  ("rec:006", "Physics-only mask on track 13."), ("rec:007", "Track 18 overview."), ("rec:008", "Physics-only mask on track 18.")]),
+("2026-12-03 ~22:00", "The old clicks could not be used",
+ "Hades's 52 clicks were made on the old class4 grid, whose georeference is lost. Three different ways of mapping "
+ "them to the swath all failed, so they cannot score anything.",
+ "Hades: build a model that learns by itself, with no hand labels.", []),
+("2026-12-03 ~22:55", "A self-learning model, taught by physics",
+ "Physics tests label only the pixels where independent tests agree (cold top, veil, smoke, land). Edges and "
+ "ambiguous pixels are left for the model. A gradient-boosting model then learns from 68 features per pixel. "
+ "Tracks 05, 09, 13 and 18 are held out and never trained on. A physics gate stops the model calling cloud or veil "
+ "on warm, dry pixels.",
+ "",
+ [("rec:009", "Track 09 teacher: the physics auto-labels (dark = left for the model)."), ("rec:010", "Track 18 teacher."),
+  ("rec:011", "Track 09, held out: the first model map (zoom from line 1600).")]),
+("2026-12-03 ~23:10", "Self-training rejected",
+ "We let the model label pixels it was confident about and retrain on them. It drifted: veil grew to about 20 %, then "
+ "thin smoke turned into land. Only the round-0 model ships.",
+ "",
+ [("rec:012", "Track 09: round 0 against round 2. The drift is visible.")]),
+("2026-12-03 ~23:15", "Thin smoke over land",
+ "Thin haze was being called land. We added a dark-target 'blue excess' test: thin smoke adds blue light over ground "
+ "that 2.16 µm still sees clearly. A view-angle 'smile' of 0.03–0.05 across the swath was found and corrected.",
+ "Hades: thin haze over land counts as SMOKE.",
+ [("rec:013", "Track 05, held out: before the thin-smoke fix."), ("rec:014", "Track 18, held out: before the fix."),
+  ("rec:015", "Track 18, held out: after the fix."), ("rec:016", "Track 05, held out: after the fix.")]),
+("2026-12-03 ~23:30", "Track 18: is the dark bluish area smoke?",
+ "Repeat-pass test: the blue excess at the same ground rises and falls with fire activity across the passes. "
+ "Ground does not do that; smoke does.",
+ "Hades: it is thin smoke (accepted after the test).",
+ [("disk:out/final/repeat_pass_test.png", "Repeat-pass test: blue excess over the same ground, pass by pass.")]),
+("2026-12-03 ~23:46", "Interim fire layer",
+ "The official v0 fire rasters cannot be used because their grid's georeference is lost. A MODIS-style hot-pixel mask "
+ "stands in: BT3.9 > 360 K, or BT11 > 320 K, or a contextual hot pixel. Fire overrides every other class.",
+ "Hades: use the physics hot-pixel mask as the INTERIM fire layer, and swap in v0 when its GeoTIFFs turn up.",
+ [("rec:017", "Track 09 with the interim fire layer.")]),
+("2026-12-03 evening", "Checkpoint and pull request",
+ "We wrote a full local checkpoint with SHA256SUMS and pushed the code, figures and results to PR #2 "
+ "(acheronx0577/master-wildfire). L1B data, weights, labels and maps stay out of git.",
+ "Hades approved each push.", []),
+("2026-12-04 ~00:10", "Finishing pass: water, veil, GeoTIFFs, click tool",
+ "WATER: the v3 lake rule was ported. It finds one lake at 45.54 N 113.62 W on tracks 02–08 and is allowed only next "
+ "to a physics-confirmed body.\n\n"
+ "VEIL: widening its teacher sprayed speckle and was reverted. We kept a 25 px despeckle step.\n\n"
+ "GeoTIFFs: EPSG:4326, about 33 m, written for all 19 tracks.\n\n"
+ "Click tool: a blind labeller on the swath grid. It never shows the model, and clicks are saved in the model's own "
+ "pixel grid.",
+ "Hades: finish it all.",
+ [("rec:018", "Track 09, held out: widened veil (speckle; rejected)."), ("rec:019", "Track 09, held out: reverted plus despeckle (kept)."),
+  ("rec:020", "The blind click labeller (SWIR view) during testing.")]),
+("2026-12-04 ~03:35", "First check against Hades's clicks",
+ "55 clicks on track 01, then 67. Thick smoke: 88 %. Thin smoke: 59 %; 16 misses were called land at 100 % "
+ "confidence. The misses are faint smoke over bright ground, and no colour test separates them from land.",
+ "Hades: the missed pixels ARE smoke (thick and thin); the land is only what lies beneath.",
+ [("rec:021", "Track 01: Hades's clicks. Green = model agrees, red = model says land.")]),
+("2026-12-04 ~03:40", "Column rule: 15 px → 200 px",
+ "12 thermal-view clicks on the cold pyrocumulus tops were called detached cloud. They sat 82–188 px from the nearest "
+ "hot pixel. Linking tops to the fire through the plume was rejected: it swallowed track 09's accepted puffs. "
+ "A 200 px (about 6.6 km) radius fixes track 01 (11/12 column clicks) and leaves track 09 unchanged, because its "
+ "nearest puff is 236 px away. The margin is thin.",
+ "Hades: the 12 clicks are COLUMN_SMOKE (the wrong key was selected); apply 200 px.",
+ [("rec:022", "Radius test, first draw (diamond distance bug: 188 px counted as more than 200)."),
+  ("rec:023", "Radius test, true distance. Magenta = becomes column at 200 px.")]),
+("2026-12-04 ~04:20", "Option A: Hades's clicks train the model",
+ "Clicks alone did not generalise: 9–10/15 on unseen clicks. The physics teacher labelled look-alike pixels near "
+ "plumes as land.\n\n"
+ "Fix 1: no physics land within 30 px of a plume. That gave 12/15 thin smoke on unseen clicks.\n\n"
+ "Then the model overreached and turned the clear bright valley on track 01 into smoke.\n\n"
+ "Fix 2: a plume guard. Smoke more than 100 px from any plume, with no smoke signal of its own, falls back. "
+ "Its first version wrongly turned a patch inside track 13's plume into land, and was fixed.\n\n"
+ "Final result: on held-out tracks, land → smoke 1.4–2.3 % and smoke → land 0 %.",
+ "Hades: A, use my clicks.",
+ [("rec:024", "Change map, first try: 12 % of track 01 flipped, including the clear valley (rejected)."),
+  ("rec:025", "With the plume guard, first version: the track 13 in-plume patch (green) wrongly turned to land."),
+  ("rec:026", "Final: guard plus own-signal test. Changes only along plume edges.")]),
+("2026-12-04 ~05:00", "Fire mask flags hot ground (fix proposed)",
+ "Track 01's interim fire share (2 %) is mostly the BT11 > 320 K test alone. Those pixels show only about 4.6 K of "
+ "3.9 µm excess, against about 32 K for real fire. They are sun-heated ground or burn scar. Requiring BT3.9 − BT11 > 10 K "
+ "for that test takes track 01 from 1.99 % to 0.61 % and track 02 from 1.22 % to 0.48 %, and leaves track 09 unchanged.",
+ "Pending: Hades to approve the fix.",
+ [("disk:out/final/fire_mask_fix_test.png", "Red = still fire, cyan = removed (hot ground with no 3.9 µm excess).")]),
+("2026-12-04", "Every picture kept",
+ "A no-loss archive was built: append-only and content-addressed, holding every image on disk, every version in git "
+ "history, and every image viewed during the session (recovered from the transcript). It now runs automatically "
+ "before any script redraws a picture.",
+ "Hades: do not lose a single picture; track everything so we have something to talk about.", []),
+]
+
+STATE = [
+("Current model", "Physics teacher plus Hades's clicks, gradient boosting on 68 features. Column radius 200 px, "
+ "30 px no-land gap near plumes, 100 px plume guard, interim fire mask."),
+("Held-out shares (%)", "05: column 2.9 / cloud 5.7 / veil 2.4 / smoke 46.1 / land 42.4. "
+ "09: 2.8 / 3.0 / 3.5 / 46.3 / 43.6. 13: 1.5 / 3.0 / 3.9 / 60.0 / 30.9. 18: 0.1 / 0.3 / 0.1 / 79.5 / 19.3."),
+("Honest score so far", "Only a line split of track 01 clicks (in-sample track): thin smoke 12/15, smoke 12/13, "
+ "column 11/12. No held-out score yet."),
+("Open", "Clicks on tracks 05/09/13/18. Check the track 13 top-left speckle. Approve the fire-mask fix for hot "
+ "ground. The one-time 26-691-00 run (needs Hades's go). Repo visibility (public now). Merging PRs #1/#2 (Hades only)."),
+]
+
+def md():
+    out = ["# MASTER Sand Creek rebuild: the record", "",
+           "Flight 26-681-00 (19 tracks). Every step, every decision by Hades, every number, every picture. Times are UTC.",
+           "The full gallery is `pictures/RECORD.html`; the decision log with detail is `FINDINGS.md`.", "",
+           "## Where we are now", ""]
+    out += [f"- **{k}:** {v}" for k, v in STATE] + ["", "## Timeline", ""]
+    for when, title, what, dec, pics in E:
+        out += [f"### {when}: {title}", "", what, ""]
+        if dec: out += [f"**Decision:** {dec}", ""]
+        for ref, cap in pics: out += [f"![{cap}](pictures/{pic(ref)})", f"*{cap}*", ""]
+    return "\n".join(out)
+
+def page():
+    css = ("body{font:15px/1.55 system-ui,sans-serif;max-width:1100px;margin:auto;padding:24px;background:#fafaf8;color:#1b1b1b}"
+           "h1{margin-bottom:4px}.e{background:#fff;border:1px solid #e3e1da;border-radius:10px;padding:16px 20px;margin:18px 0}"
+           ".w{color:#777;font-size:13px}.d{background:#fff6dd;border-left:4px solid #e0a800;padding:8px 12px;margin:10px 0}"
+           "figure{margin:12px 0}img{max-width:100%;border:1px solid #ddd;border-radius:6px}figcaption{font-size:13px;color:#555}"
+           "table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:3px 8px}")
+    def para(t):
+        out = []
+        for block in t.split("\n\n"):
+            if block.startswith("|"):
+                rows = [r.strip("|").split("|") for r in block.splitlines() if not set(r) <= set("|-")]
+                out.append("<table>" + "".join("<tr>" + "".join(f"<td>{html.escape(c.strip())}</td>" for c in r) + "</tr>" for r in rows) + "</table>")
+            else: out.append(f"<p>{html.escape(block)}</p>")
+        return "".join(out)
+    h = [f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>MASTER Sand Creek rebuild: record</title><style>{css}</style></head><body>",
+         "<h1>MASTER Sand Creek rebuild: the record</h1><p class='w'>Flight 26-681-00, 19 tracks. Times UTC. Click a picture to open it full size.</p>",
+         "<div class='e'><h2>Where we are now</h2>" + "".join(f"<p><b>{html.escape(k)}:</b> {html.escape(v)}</p>" for k, v in STATE) + "</div>"]
+    for when, title, what, dec, pics in E:
+        h.append(f"<div class='e'><div class='w'>{html.escape(when)}</div><h2>{html.escape(title)}</h2>{para(what)}")
+        if dec: h.append(f"<div class='d'><b>Decision:</b> {html.escape(dec)}</div>")
+        for ref, cap in pics:
+            p = pic(ref); h.append(f"<figure><a href='{p}'><img src='{p}' loading='lazy'></a><figcaption>{html.escape(cap)}</figcaption></figure>")
+        h.append("</div>")
+    h.append("<p class='w'>Every picture ever made in this project, with all versions: pictures/MANIFEST.csv.</p></body></html>")
+    return "".join(h)
+
+open(os.path.join(ROOT, "RECORD.md"), "w", encoding="utf-8").write(md())
+open(os.path.join(ROOT, "pictures", "RECORD.html"), "w", encoding="utf-8").write(page())
+print("wrote RECORD.md and pictures/RECORD.html:", len(E), "entries,", sum(len(e[4]) for e in E), "pictures")
