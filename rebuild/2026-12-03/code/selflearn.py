@@ -154,12 +154,19 @@ def despeckle(pred, prob, classes, k=2, min_px=25):
         pred = pred.copy(); pred[small] = np.asarray(classes)[p.argmax(-1)]
     return pred
 
-def apply_rule(pred, hot):
+COLUMN_RADIUS_PX = 200   # Hades 2026-12-04 (was 15): cold tops up to ~6.6 km from fire are column smoke.
+                          # Bounded by track 01 column top at 188 px and track 09 accepted detached puff at 236 px.
+
+def apply_rule(pred, hot, radius=COLUMN_RADIUS_PX):
     top = pred == 1
     lab, n = ndi.label(top, structure=np.ones((3, 3)))
-    touch = np.unique(lab[ndi.binary_dilation(hot, iterations=15) & top]); touch = touch[touch > 0]
     final = pred.copy()                       # 1 TOP -> split below
-    col = np.isin(lab, touch)
+    if n == 0: return final
+    if not hot.any():
+        final[top] = 7; return final
+    dist = ndi.distance_transform_edt(~hot)   # Euclidean px distance to nearest hot pixel
+    mn = np.r_[np.inf, ndi.minimum(dist, lab, np.arange(1, n + 1))]
+    col = top & (mn[lab] <= radius)
     final[col] = 6                            # 6 = COLUMN SMOKE (Hades rule)
     final[top & ~col] = 7                     # 7 = DETACHED CLOUD
     return final
