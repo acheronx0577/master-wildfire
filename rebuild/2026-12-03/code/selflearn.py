@@ -1,6 +1,7 @@
 """Self-learning smoke / cloud / veil / land model for MASTER Sand Creek (flight 26-681-00 only).
 
-Teacher = physics, not people. No clicks are used anywhere.
+Teacher = physics, plus Hades's swath clicks (option A, Hades 2026-12-04) for what physics cannot label
+(faint haze over bright ground). Clicks enter as weighted extra samples (3x3 around each click, weight W_CLICK).
   1. auto-label: label only pixels where independent physics tests agree (TOP, VEIL, SMOKE, LAND, WATER);
      everything ambiguous, every class edge (eroded 2 px) and fire-adjacent pixels stay UNLABELED.
   2. learn: per-pixel gradient boosting on all 50 bands (reflectance / BT) + ratios + 5x5 texture.
@@ -20,6 +21,23 @@ CLASSES = ["UNLAB", "TOP", "VEIL", "SMOKE", "LAND", "WATER"]   # 0..5
 HELD = ["05", "09", "13", "18"]
 P_KEEP, ROUNDS, PER_CLASS = 0.97, 0, 15000   # ROUNDS=0: self-training drifted thin smoke to land (run2.log)
 RNG = np.random.default_rng(0)
+CLICK_FILE = "labels/hades_swath_clicks_2026-12-04_v2.json"   # local only, never in git
+W_CLICK = 100.0                                              # per-pixel sample weight of click samples (CV 2026-12-04)
+LAND_PLUME_GAP = 30                                          # px; see autolabel
+CLICK_MAP = {"SMOKE": 3, "THIN_SMOKE": 3, "COLUMN_SMOKE": 1, "CLOUD": 1, "VEIL": 2, "LAND": 4, "BURN_SCAR": 4, "WATER": 5}
+# FIRE clicks are not a model class (fire is the interim hot-pixel mask) and are skipped.
+
+def click_samples(t, shape, keep=None, path=CLICK_FILE):
+    """Flat pixel indices + labels for Hades's clicks on track t (3x3 neighbourhood each)."""
+    if not path or not os.path.exists(path): return np.array([], int), np.array([], np.uint8)
+    L, P = shape; idx, lab = [], []
+    for c in json.load(open(path, encoding="utf-8"))["clicks"]:
+        if c["track"] != t or c["cls"] not in CLICK_MAP or (keep and not keep(c)): continue
+        for di in (-1, 0, 1):
+            for dj in (-1, 0, 1):
+                i, j = c["line"] + di, c["px"] + dj
+                if 0 <= i < L and 0 <= j < P: idx.append(i * P + j); lab.append(CLICK_MAP[c["cls"]])
+    return np.array(idx, int), np.array(lab, np.uint8)
 OUT = "out/selflearn"; os.makedirs(OUT, exist_ok=True)
 
 def planck_bt(L, lam):
@@ -126,6 +144,9 @@ def autolabel(b):
         lab[m & (lab == 0)] = k
     conflict = (top.astype(int) + veil + smoke + land + water) > 1
     lab[conflict] = 0
+    # 2026-12-04: no physics LAND within LAND_PLUME_GAP px of physics smoke/top. Faint haze beside plumes looks like
+    # bright land spectrally; those land labels contradicted Hades's thin-smoke clicks. Model + clicks decide there.
+    lab[(lab == 4) & ndi.binary_dilation((lab == 3) | (lab == 1), iterations=LAND_PLUME_GAP)] = 0
     return lab, hot
 
 def sample(lab, n, extra_mask=None):
@@ -157,6 +178,21 @@ def despeckle(pred, prob, classes, k=2, min_px=25):
 COLUMN_RADIUS_PX = 200   # Hades 2026-12-04 (was 15): cold tops up to ~6.6 km from fire are column smoke.
                           # Bounded by track 01 column top at 188 px and track 09 accepted detached puff at 236 px.
 
+PLUME_REACH_PX = 100   # 2026-12-04: all of Hades's thin-smoke clicks are <= 97 px from physics plume
+
+def plume_guard(pred, prob, classes, lab, b, reach=PLUME_REACH_PX):
+    """SMOKE farther than `reach` px from physics smoke/top (teacher labels) AND without its own smoke signal
+    (blue excess < 0.045 and 0.65/2.16 um < 1.6, i.e. below both teacher smoke tests) takes its second-best class.
+    Added because click-weighted training turned bright clear valleys (track 01 north) into smoke."""
+    plume = ndi.binary_fill_holes((lab == 3) | (lab == 1))   # unlabelled holes inside a plume are plume
+    if not plume.any(): return pred
+    weak = (blue_excess(b) < 0.045) & (b[4] / (b[20] + 1e-4) < 1.6)
+    far = (pred == 3) & weak & (ndi.distance_transform_edt(~plume) > reach)
+    if far.any():
+        p = prob[far].copy(); p[:, list(classes).index(3)] = -1
+        pred = pred.copy(); pred[far] = np.asarray(classes)[p.argmax(-1)]
+    return pred
+
 def apply_rule(pred, hot, radius=COLUMN_RADIUS_PX):
     top = pred == 1
     lab, n = ndi.label(top, structure=np.ones((3, 3)))
@@ -183,27 +219,31 @@ def predict(model, F, b=None, chunk=200):
         prob[~ok, ci.index(5)] = 0; prob /= prob.sum(-1, keepdims=True).clip(1e-9)
     return prob
 
-def main():
-    t0 = time.time()
+def main(click_keep=None, out=OUT, heldout=True, click_path=CLICK_FILE):
+    t0 = time.time(); os.makedirs(out, exist_ok=True)
     files = sorted(glob.glob("l1b/MASTERL1B_2668100_*.hdf"))
     tracks = {os.path.basename(f).split("_")[2]: f for f in files}
     train = [t for t in tracks if t not in HELD]
     print("train", train, "held", [t for t in HELD if t in tracks])
-    X, y, cache = [], [], {}
+    X, y, wts, cache = [], [], [], {}
     for t in train:
         b, mu, *_ = load(tracks[t]); F = features(b, mu); lab, hot = autolabel(b)
-        i = sample(lab, PER_CLASS); X.append(F.reshape(F.shape[0], -1)[:, i].T); y.append(lab.ravel()[i])
+        i = sample(lab, PER_CLASS); X.append(F.reshape(F.shape[0], -1)[:, i].T); y.append(lab.ravel()[i]); wts.append(np.ones(len(i)))
+        ci, cy = click_samples(t, lab.shape, click_keep, click_path)
+        if len(ci):
+            X.append(F.reshape(F.shape[0], -1)[:, ci].T); y.append(cy); wts.append(np.full(len(ci), W_CLICK))
+            print(t, "click samples", len(ci), np.bincount(cy, minlength=6)[1:].tolist(), flush=True)
         w = np.flatnonzero(lab.ravel() == 0); w = RNG.choice(w, min(len(w), 200000), replace=False)
         cache[t] = F.reshape(F.shape[0], -1)[:, w].T.copy()   # unlabeled sample only (memory)
         del F
         cnt = {CLASSES[k]: int((lab == k).sum()) for k in range(len(CLASSES))}
         print(t, "auto-label counts", cnt, f"{time.time()-t0:.0f}s", flush=True)
-    X = np.concatenate(X); y = np.concatenate(y)
+    X = np.concatenate(X); y = np.concatenate(y); wts = np.concatenate(wts)
     log = {"rounds": []}
     for rnd in range(ROUNDS + 1):
         model = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.1, max_leaf_nodes=63,
                                                l2_regularization=1.0, random_state=0)
-        model.fit(X, y)
+        model.fit(X, y, sample_weight=wts)
         print(f"round {rnd}: trained on {len(y)} px  class mix {np.bincount(y, minlength=6)[1:].tolist()}  {time.time()-t0:.0f}s", flush=True)
         rec = {"round": rnd, "n_train": int(len(y)), "mix": np.bincount(y, minlength=6)[1:].tolist()}
         if "09" in tracks:
@@ -212,7 +252,7 @@ def main():
             pr = predict(model, F09, B09); pd = despeckle(model.classes_[pr.argmax(-1)].astype(np.uint8), pr, model.classes_); fn = apply_rule(pd, H09)
             rec["t09_share_%"] = {n: round(100 * float((fn == k).mean()), 2) for k, n in
                                  [(6, "column_smoke"), (7, "detached_cloud"), (2, "veil"), (3, "smoke"), (4, "land"), (5, "water")]}
-            np.save(f"{OUT}/t09_final_round{rnd}.npy", fn)
+            np.save(f"{out}/t09_final_round{rnd}.npy", fn)
         print(rec, flush=True); log["rounds"].append(rec)
         if rnd == ROUNDS: break
         # self-training: confident predictions on pixels physics left unlabeled
@@ -222,15 +262,17 @@ def main():
             keep = np.flatnonzero(p.max(1) >= P_KEEP)
             keep = RNG.choice(keep, min(len(keep), 30000), replace=False)    # proportional, no per-class forcing
             Xn.append(xs[keep]); yn.append(model.classes_[p[keep].argmax(1)].astype(np.uint8))
-        X = np.concatenate([X] + Xn); y = np.concatenate([y] + yn)
+        X = np.concatenate([X] + Xn); y = np.concatenate([y] + yn); wts = np.concatenate([wts, np.ones(sum(map(len, yn)))])
     del cache
-    import pickle; pickle.dump(model, open(f"{OUT}/model.pkl", "wb"))   # our own model file, not downloaded
+    import pickle; pickle.dump(model, open(f"{out}/model.pkl", "wb"))   # our own model file, not downloaded
+    if not heldout: return model
     res = {}
     for t in [t for t in HELD if t in tracks]:
         b, mu, lat, lon = load(tracks[t]); F = features(b, mu); lab, hot = autolabel(b)
         prob = predict(model, F, b); pred = despeckle(model.classes_[prob.argmax(-1)].astype(np.uint8), prob, model.classes_); conf = prob.max(-1)
+        pred = plume_guard(pred, prob, model.classes_, lab, b)
         final = apply_rule(pred, hot)
-        np.savez_compressed(f"{OUT}/t{t}_pred.npz", pred=pred, final=final, conf=conf.astype(np.float16), autolab=lab, hot=hot)
+        np.savez_compressed(f"{out}/t{t}_pred.npz", pred=pred, final=final, conf=conf.astype(np.float16), autolab=lab, hot=hot)
         m = lab > 0
         res[t] = {"agree_with_autolabels_on_heldout": round(float((pred[m] == lab[m]).mean()), 4),
                   "frac_pixels_autolabeled": round(float(m.mean()), 3),
@@ -239,7 +281,8 @@ def main():
                   "mean_conf_unlabeled": round(float(conf[~m].mean()), 3)}
         print(t, res[t], flush=True)
     log["heldout"] = res; log["seconds"] = round(time.time() - t0)
-    json.dump(log, open(f"{OUT}/results.json", "w"), indent=1)
+    log["click_file"] = click_path; log["w_click"] = W_CLICK
+    json.dump(log, open(f"{out}/results.json", "w"), indent=1)
 
 if __name__ == "__main__":
     main()

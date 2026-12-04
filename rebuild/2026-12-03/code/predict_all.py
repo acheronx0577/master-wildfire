@@ -20,8 +20,9 @@ cm = ListedColormap(["#000", "#ff2222", "#ffee55", "#d9b26f", "#2e9e3c", "#1e5af
 summ, thumbs = {}, []
 for f in files:
     t = os.path.basename(f).split("_")[2]
-    b, mu, lat, lon = S.load(f); F = S.features(b, mu); _, hot = S.autolabel(b)
+    b, mu, lat, lon = S.load(f); F = S.features(b, mu); lab, hot = S.autolabel(b)
     prob = S.predict(model, F, b); pred = S.despeckle(model.classes_[prob.argmax(-1)].astype(np.uint8), prob, model.classes_)
+    pred = S.plume_guard(pred, prob, model.classes_, lab, b)
     fin = S.apply_rule(pred, hot); conf = prob.max(-1)
     fin[S.fire_mask(b)] = 1                                  # interim fire overrides all classes
     np.savez_compressed(f"out/final/t{t}_classes.npz", classes=fin, conf=conf.astype(np.float16), lat=lat, lon=lon)
