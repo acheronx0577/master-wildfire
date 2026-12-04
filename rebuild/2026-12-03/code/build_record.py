@@ -120,11 +120,11 @@ E = [
  [("rec:024", "Change map, first try: 12 % of track 01 flipped, including the clear valley (rejected)."),
   ("rec:025", "With the plume guard, first version: the track 13 in-plume patch (green) wrongly turned to land."),
   ("rec:026", "Final: guard plus own-signal test. Changes only along plume edges.")]),
-("2026-12-04 ~05:00", "Fire mask flags hot ground (fix proposed)",
+("2026-12-04 ~05:00", "Fire mask flagged hot ground: fixed",
  "Track 01's interim fire share (2 %) is mostly the BT11 > 320 K test alone. Those pixels show only about 4.6 K of "
  "3.9 µm excess, against about 32 K for real fire. They are sun-heated ground or burn scar. Requiring BT3.9 − BT11 > 10 K "
  "for that test takes track 01 from 1.99 % to 0.61 % and track 02 from 1.22 % to 0.48 %, and leaves track 09 unchanged.",
- "Pending: Hades to approve the fix.",
+ "Hades: apply the fix. Applied: fire is now 0.48–0.80 % on every track.",
  [("disk:out/final/fire_mask_fix_test.png", "Red = still fire, cyan = removed (hot ground with no 3.9 µm excess).")]),
 ("2026-12-04", "Every picture kept",
  "A no-loss archive was built: append-only and content-addressed, holding every image on disk, every version in git "
@@ -135,13 +135,13 @@ E = [
 
 STATE = [
 ("Current model", "Physics teacher plus Hades's clicks, gradient boosting on 68 features. Column radius 200 px, "
- "30 px no-land gap near plumes, 100 px plume guard, interim fire mask."),
+ "30 px no-land gap near plumes, 100 px plume guard, interim fire mask (needs a 3.9 µm excess; 0.5–0.8 % fire per track)."),
 ("Held-out shares (%)", "05: column 2.9 / cloud 5.7 / veil 2.4 / smoke 46.1 / land 42.4. "
  "09: 2.8 / 3.0 / 3.5 / 46.3 / 43.6. 13: 1.5 / 3.0 / 3.9 / 60.0 / 30.9. 18: 0.1 / 0.3 / 0.1 / 79.5 / 19.3."),
 ("Honest score so far", "Only a line split of track 01 clicks (in-sample track): thin smoke 12/15, smoke 12/13, "
  "column 11/12. No held-out score yet."),
-("Open", "Clicks on tracks 05/09/13/18. Check the track 13 top-left speckle. Approve the fire-mask fix for hot "
- "ground. The one-time 26-691-00 run (needs Hades's go). Repo visibility (public now). Merging PRs #1/#2 (Hades only)."),
+("Open", "Clicks on tracks 05/09/13/18. Check the track 13 top-left speckle. "
+ "The one-time 26-691-00 run (needs Hades's go). Repo visibility (public now). Merging PRs #1/#2 (Hades only)."),
 ]
 
 def md():

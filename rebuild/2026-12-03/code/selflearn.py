@@ -84,7 +84,8 @@ def fire_mask(b):
     its 15x15 neighbourhood. BT11 > 285 K excludes sunlit cold cloud tops (they reach ~336 K at 3.9um)."""
     bt39, bt11 = b[30], b[47]
     ctx = ndi.median_filter(bt39, 15)
-    absolute = (bt39 > 360) | (bt11 > 320)
+    # Hades 2026-12-04: BT11 > 320 K counts only with a 3.9 um excess (> 10 K); without it, it is sun-heated ground
+    absolute = (bt39 > 360) | ((bt11 > 320) & (bt39 - bt11 > 10))
     context = (bt39 > 330) & (bt39 - bt11 > 25) & (bt11 > 285) & (bt39 - ctx > 15)
     return absolute | context
 
