@@ -1,0 +1,36 @@
+{
+ "H_KM": 7.5,
+ "shipped": {
+  "high": 63,
+  "high_hit": 32,
+  "none": 142,
+  "none_fa": 0,
+  "low": 180,
+  "low_cloud": 34,
+  "hit_%": 50.8,
+  "false_alarm_%": 0.0,
+  "low_called_cloud_%": 18.9
+ },
+ "fusion2": {
+  "high": 63,
+  "high_hit": 33,
+  "none": 142,
+  "none_fa": 0,
+  "low": 180,
+  "low_cloud": 37,
+  "hit_%": 52.4,
+  "false_alarm_%": 0.0,
+  "low_called_cloud_%": 20.6
+ },
+ "pre_instloop": {
+  "high": 63,
+  "high_hit": 17,
+  "none": 142,
+  "none_fa": 0,
+  "low": 180,
+  "low_cloud": 7,
+  "hit_%": 27.0,
+  "false_alarm_%": 0.0,
+  "low_called_cloud_%": 3.9
+ }
+}

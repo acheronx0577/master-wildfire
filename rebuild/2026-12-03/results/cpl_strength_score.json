@@ -1,0 +1,93 @@
+{
+ "registration_best_shift_s": -5,
+ "registration_corr": 0.676,
+ "cloud_strength_quartiles": [
+  0.0026,
+  0.008,
+  0.012,
+  0.012,
+  0.012
+ ],
+ "aerosol_strength_quartiles": [
+  0.0013,
+  0.0019,
+  0.0044,
+  0.012,
+  0.012
+ ],
+ "min_strength_0.0": {
+  "n": 3067,
+  "agree_%": 64.9,
+  "balanced_%": 69.9,
+  "per_class": {
+   "aerosol": 67.9,
+   "cloud": 50.9,
+   "clear": 91.0
+  },
+  "n_per_class": {
+   "aerosol": 1733,
+   "cloud": 999,
+   "clear": 335
+  }
+ },
+ "min_strength_0.002": {
+  "n": 2558,
+  "agree_%": 71.9,
+  "balanced_%": 74.8,
+  "per_class": {
+   "aerosol": 80.5,
+   "cloud": 52.8,
+   "clear": 91.0
+  },
+  "n_per_class": {
+   "aerosol": 1306,
+   "cloud": 917,
+   "clear": 335
+  }
+ },
+ "min_strength_0.003": {
+  "n": 2326,
+  "agree_%": 73.6,
+  "balanced_%": 76.2,
+  "per_class": {
+   "aerosol": 85.2,
+   "cloud": 52.4,
+   "clear": 91.0
+  },
+  "n_per_class": {
+   "aerosol": 1108,
+   "cloud": 883,
+   "clear": 335
+  }
+ },
+ "min_strength_0.004": {
+  "n": 2211,
+  "agree_%": 74.1,
+  "balanced_%": 76.8,
+  "per_class": {
+   "aerosol": 86.6,
+   "cloud": 52.8,
+   "clear": 91.0
+  },
+  "n_per_class": {
+   "aerosol": 1015,
+   "cloud": 861,
+   "clear": 335
+  }
+ },
+ "min_strength_0.006": {
+  "n": 2018,
+  "agree_%": 74.1,
+  "balanced_%": 76.9,
+  "per_class": {
+   "aerosol": 87.1,
+   "cloud": 52.7,
+   "clear": 91.0
+  },
+  "n_per_class": {
+   "aerosol": 881,
+   "cloud": 802,
+   "clear": 335
+  }
+ }
+}
