@@ -221,3 +221,17 @@ The official v0 fire rasters cannot be used because their grid's georeference is
 
 - **The 98.5 % click agreement now means nothing:** all 67 clicks are training data. A real score needs clicks on tracks 05/09/13/18. The honest number so far is the line-split check: 12/15 thin, 12/13 smoke, 11/12 column, on unseen clicks of an in-sample track.
 - Pre-click maps are kept in `out/final_pre_clicks/` and `out/selflearn_pre_clicks/`.
+
+## Picture archive and project record (Hades, 2026-12-04: "do not lose a single one"; "track everything so we have something to talk about")
+- `pictures/` is an append-only, content-addressed archive with 327 distinct pictures. `pictures/MANIFEST.csv` records every source (disk path or `git:<commit>:<path>`) and every version.
+- 26 images viewed during the working session, some of them versions later overwritten, were recovered from the session transcript into `pictures/recovered_from_session/`.
+- Every drawing script now imports `code/keep_pictures.py`, which archives existing pictures before anything is overwritten.
+- `code/build_record.py` writes `RECORD.md` and `pictures/RECORD.html`: a dated timeline of every step, number and decision, with 27 pictures.
+
+## Interim fire mask: false fire on hot ground (found 2026-12-04, NOT applied, needs Hades)
+- Track 01's fire share (1.99 %) is mostly the `BT11 > 320 K` test alone: 1.39 % of the track. Track 02: 0.74 %.
+- Those pixels have BT3.9 - BT11 of only about 4.6 K; real fire on track 09 runs about 32 K. They are sun-heated ground or burn scar, not fire.
+- Proposed fix: the BT11 > 320 K test also needs BT3.9 - BT11 > 10 K.
+  - Fire share: track 01 1.99 -> 0.61 %, track 02 1.22 -> 0.48 %, track 09 unchanged (0.79 %).
+  - Figure: `out/final/fire_mask_fix_test.png`.
+- The column rule's `hot` mask (BT11 > 320 K) is separate and would not change.
