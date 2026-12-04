@@ -2,20 +2,20 @@
  "rounds": [
   {
    "round": 0,
-   "n_train": 790957,
+   "n_train": 791560,
    "mix": [
-    211562,
+    211670,
     129014,
-    225000,
+    225495,
     225000,
     381
    ],
    "t09_share_%": {
-    "column_smoke": 2.82,
-    "detached_cloud": 2.64,
-    "veil": 4.0,
-    "smoke": 45.25,
-    "land": 45.29,
+    "column_smoke": 2.85,
+    "detached_cloud": 2.98,
+    "veil": 3.53,
+    "smoke": 47.1,
+    "land": 43.55,
     "water": 0.0
    }
   }
@@ -23,57 +23,60 @@
  "heldout": {
   "05": {
    "agree_with_autolabels_on_heldout": 0.9999,
-   "frac_pixels_autolabeled": 0.503,
+   "frac_pixels_autolabeled": 0.497,
    "share_%": {
-    "column_smoke": 2.8,
-    "detached_cloud": 5.59,
-    "veil": 2.77,
-    "smoke": 44.5,
-    "land": 44.34,
+    "column_smoke": 2.86,
+    "detached_cloud": 5.68,
+    "veil": 2.38,
+    "smoke": 46.58,
+    "land": 42.51,
     "water": 0.0
    },
-   "mean_conf_unlabeled": 0.983
+   "mean_conf_unlabeled": 0.955
   },
   "09": {
    "agree_with_autolabels_on_heldout": 0.9998,
-   "frac_pixels_autolabeled": 0.419,
+   "frac_pixels_autolabeled": 0.413,
    "share_%": {
-    "column_smoke": 2.82,
-    "detached_cloud": 2.64,
-    "veil": 4.0,
-    "smoke": 45.25,
-    "land": 45.29,
+    "column_smoke": 2.85,
+    "detached_cloud": 2.98,
+    "veil": 3.55,
+    "smoke": 46.91,
+    "land": 43.71,
     "water": 0.0
    },
-   "mean_conf_unlabeled": 0.958
+   "mean_conf_unlabeled": 0.955
   },
   "13": {
    "agree_with_autolabels_on_heldout": 0.9999,
-   "frac_pixels_autolabeled": 0.45,
+   "frac_pixels_autolabeled": 0.446,
    "share_%": {
-    "column_smoke": 1.53,
-    "detached_cloud": 2.83,
-    "veil": 3.87,
-    "smoke": 58.51,
-    "land": 33.25,
+    "column_smoke": 1.55,
+    "detached_cloud": 3.02,
+    "veil": 3.86,
+    "smoke": 60.67,
+    "land": 30.9,
     "water": 0.0
    },
-   "mean_conf_unlabeled": 0.946
+   "mean_conf_unlabeled": 0.956
   },
   "18": {
    "agree_with_autolabels_on_heldout": 1.0,
-   "frac_pixels_autolabeled": 0.676,
+   "frac_pixels_autolabeled": 0.664,
    "share_%": {
-    "column_smoke": 0.1,
+    "column_smoke": 0.11,
     "detached_cloud": 0.33,
-    "veil": 0.13,
-    "smoke": 77.55,
-    "land": 21.9,
+    "veil": 0.11,
+    "smoke": 80.12,
+    "land": 19.33,
     "water": 0.0
    },
-   "mean_conf_unlabeled": 0.976
+   "mean_conf_unlabeled": 0.988
   }
  },
- "seconds": 216,
- "column_radius_px": 200
+ "seconds": 183,
+ "click_file": "labels/hades_swath_clicks_2026-12-04_v2.json",
+ "w_click": 100.0,
+ "plume_reach_px": 100,
+ "land_plume_gap_px": 30
 }

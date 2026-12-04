@@ -14,12 +14,12 @@
   ],
   "swath_px": {
    "fire_interim": 43172,
-   "veil": 1928,
-   "smoke": 906050,
-   "land": 1201721,
+   "veil": 1687,
+   "smoke": 1031946,
+   "land": 1075331,
    "water": 0,
-   "column_smoke": 21576,
-   "detached_cloud": 45
+   "column_smoke": 22240,
+   "detached_cloud": 116
   }
  },
  "02": {
@@ -37,12 +37,12 @@
   ],
   "swath_px": {
    "fire_interim": 36797,
-   "veil": 9305,
-   "smoke": 1364811,
-   "land": 1581518,
-   "water": 108,
-   "column_smoke": 21225,
-   "detached_cloud": 1312
+   "veil": 8396,
+   "smoke": 1464967,
+   "land": 1481624,
+   "water": 110,
+   "column_smoke": 21629,
+   "detached_cloud": 1553
   }
  },
  "03": {
@@ -60,12 +60,12 @@
   ],
   "swath_px": {
    "fire_interim": 25188,
-   "veil": 50935,
-   "smoke": 1074473,
-   "land": 1195062,
-   "water": 104,
-   "column_smoke": 50915,
-   "detached_cloud": 8367
+   "veil": 41323,
+   "smoke": 1156985,
+   "land": 1121469,
+   "water": 102,
+   "column_smoke": 51433,
+   "detached_cloud": 8544
   }
  },
  "04": {
@@ -83,12 +83,12 @@
   ],
   "swath_px": {
    "fire_interim": 19700,
-   "veil": 76225,
-   "smoke": 1375006,
-   "land": 1388036,
+   "veil": 68253,
+   "smoke": 1456530,
+   "land": 1308015,
    "water": 101,
-   "column_smoke": 101826,
-   "detached_cloud": 90698
+   "column_smoke": 104414,
+   "detached_cloud": 94579
   }
  },
  "05": {
@@ -106,12 +106,12 @@
   ],
   "swath_px": {
    "fire_interim": 16433,
-   "veil": 71504,
-   "smoke": 1143179,
-   "land": 1137302,
-   "water": 110,
-   "column_smoke": 72302,
-   "detached_cloud": 144646
+   "veil": 61509,
+   "smoke": 1190884,
+   "land": 1095920,
+   "water": 107,
+   "column_smoke": 73872,
+   "detached_cloud": 146751
   }
  },
  "06": {
@@ -129,12 +129,12 @@
   ],
   "swath_px": {
    "fire_interim": 17868,
-   "veil": 131500,
-   "smoke": 1449740,
-   "land": 1092266,
-   "water": 110,
-   "column_smoke": 176216,
-   "detached_cloud": 96540
+   "veil": 117888,
+   "smoke": 1502244,
+   "land": 1046658,
+   "water": 112,
+   "column_smoke": 178200,
+   "detached_cloud": 101270
   }
  },
  "07": {
@@ -152,12 +152,12 @@
   ],
   "swath_px": {
    "fire_interim": 19434,
-   "veil": 94966,
-   "smoke": 1056426,
-   "land": 1193606,
-   "water": 104,
-   "column_smoke": 90150,
-   "detached_cloud": 198094
+   "veil": 82710,
+   "smoke": 1098231,
+   "land": 1155058,
+   "water": 103,
+   "column_smoke": 91105,
+   "detached_cloud": 206139
   }
  },
  "08": {
@@ -175,12 +175,12 @@
   ],
   "swath_px": {
    "fire_interim": 19809,
-   "veil": 139755,
-   "smoke": 1349054,
-   "land": 1029306,
-   "water": 103,
-   "column_smoke": 118272,
-   "detached_cloud": 180493
+   "veil": 123867,
+   "smoke": 1399895,
+   "land": 979540,
+   "water": 107,
+   "column_smoke": 120954,
+   "detached_cloud": 192620
   }
  },
  "09": {
@@ -198,12 +198,12 @@
   ],
   "swath_px": {
    "fire_interim": 20454,
-   "veil": 103576,
-   "smoke": 1166660,
-   "land": 1170505,
-   "water": 0,
-   "column_smoke": 72792,
-   "detached_cloud": 68673
+   "veil": 91760,
+   "smoke": 1204560,
+   "land": 1134780,
+   "water": 102,
+   "column_smoke": 73472,
+   "detached_cloud": 77532
   }
  },
  "10": {
@@ -221,12 +221,12 @@
   ],
   "swath_px": {
    "fire_interim": 21389,
-   "veil": 57321,
-   "smoke": 1571856,
-   "land": 1036614,
+   "veil": 53406,
+   "smoke": 1651142,
+   "land": 956988,
    "water": 0,
-   "column_smoke": 78073,
-   "detached_cloud": 30011
+   "column_smoke": 78254,
+   "detached_cloud": 34085
   }
  },
  "11": {
@@ -244,12 +244,12 @@
   ],
   "swath_px": {
    "fire_interim": 20012,
-   "veil": 53590,
-   "smoke": 1257798,
-   "land": 1253630,
+   "veil": 53796,
+   "smoke": 1304227,
+   "land": 1203581,
    "water": 0,
-   "column_smoke": 87864,
-   "detached_cloud": 34302
+   "column_smoke": 90841,
+   "detached_cloud": 34739
   }
  },
  "12": {
@@ -267,12 +267,12 @@
   ],
   "swath_px": {
    "fire_interim": 17456,
-   "veil": 60876,
-   "smoke": 1458227,
-   "land": 526324,
+   "veil": 59394,
+   "smoke": 1513921,
+   "land": 470973,
    "water": 0,
-   "column_smoke": 57650,
-   "detached_cloud": 68995
+   "column_smoke": 57665,
+   "detached_cloud": 70119
   }
  },
  "13": {
@@ -290,12 +290,12 @@
   ],
   "swath_px": {
    "fire_interim": 15981,
-   "veil": 90332,
-   "smoke": 1353691,
-   "land": 772371,
+   "veil": 90190,
+   "smoke": 1401061,
+   "land": 720418,
    "water": 0,
-   "column_smoke": 35722,
-   "detached_cloud": 66063
+   "column_smoke": 36108,
+   "detached_cloud": 70402
   }
  },
  "14": {
@@ -313,12 +313,12 @@
   ],
   "swath_px": {
    "fire_interim": 16060,
-   "veil": 104243,
-   "smoke": 1461590,
-   "land": 524171,
+   "veil": 102909,
+   "smoke": 1504170,
+   "land": 478625,
    "water": 0,
-   "column_smoke": 36131,
-   "detached_cloud": 96737
+   "column_smoke": 36094,
+   "detached_cloud": 101074
   }
  },
  "15": {
@@ -336,12 +336,12 @@
   ],
   "swath_px": {
    "fire_interim": 14690,
-   "veil": 30462,
-   "smoke": 1578492,
-   "land": 712522,
+   "veil": 30289,
+   "smoke": 1640804,
+   "land": 648783,
    "water": 0,
-   "column_smoke": 20469,
-   "detached_cloud": 16189
+   "column_smoke": 20815,
+   "detached_cloud": 17443
   }
  },
  "16": {
@@ -359,12 +359,12 @@
   ],
   "swath_px": {
    "fire_interim": 15099,
-   "veil": 60937,
-   "smoke": 1769691,
-   "land": 436831,
+   "veil": 61713,
+   "smoke": 1797026,
+   "land": 406908,
    "water": 0,
-   "column_smoke": 18028,
-   "detached_cloud": 24982
+   "column_smoke": 18211,
+   "detached_cloud": 26611
   }
  },
  "17": {
@@ -382,12 +382,12 @@
   ],
   "swath_px": {
    "fire_interim": 14166,
-   "veil": 14520,
-   "smoke": 1670209,
-   "land": 725826,
+   "veil": 14001,
+   "smoke": 1760611,
+   "land": 635752,
    "water": 0,
-   "column_smoke": 18717,
-   "detached_cloud": 5282
+   "column_smoke": 18801,
+   "detached_cloud": 5389
   }
  },
  "18": {
@@ -405,12 +405,12 @@
   ],
   "swath_px": {
    "fire_interim": 14118,
-   "veil": 2856,
-   "smoke": 1736396,
-   "land": 485991,
+   "veil": 2532,
+   "smoke": 1788329,
+   "land": 434021,
    "water": 0,
-   "column_smoke": 2280,
-   "detached_cloud": 7315
+   "column_smoke": 2472,
+   "detached_cloud": 7484
   }
  },
  "19": {
@@ -428,12 +428,12 @@
   ],
   "swath_px": {
    "fire_interim": 13230,
-   "veil": 11233,
-   "smoke": 1923483,
-   "land": 661402,
+   "veil": 10414,
+   "smoke": 2010152,
+   "land": 575232,
    "water": 0,
-   "column_smoke": 4173,
-   "detached_cloud": 1311
+   "column_smoke": 4270,
+   "detached_cloud": 1534
   }
  }
 }
