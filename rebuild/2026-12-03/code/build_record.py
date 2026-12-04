@@ -131,17 +131,76 @@ E = [
  "history, and every image viewed during the session (recovered from the transcript). It now runs automatically "
  "before any script redraws a picture.",
  "Hades: do not lose a single picture; track everything so we have something to talk about.", []),
+("2026-12-04", "Is it stable enough to scale up?",
+ "Retrained with 3 other random seeds: 99.0–99.3 % of held-out pixels stay the same (IoU 0.95–0.99 for the big classes). "
+ "Detached cloud on track 09 is the least stable (IoU 0.80–0.91). Moving each hand-set rule by about 25 % changes at most "
+ "0.16 % of pixels. So the model is stable, but stable is not the same as right: the open question is accuracy, not noise.",
+ "Hades asked whether to rent a GPU now. Answer: not yet; the limit is the teacher and the referee, not compute.", []),
+("2026-12-04", "First autonomous loop (clicks as referee): stopped",
+ "A loop was built that changes one setting at a time, retrains, and keeps the change only if more held-back clicks come "
+ "out right. It crashed at its baseline on a Windows file lock. More importantly, its only referee was Hades's clicks.",
+ "Hades: clicking every round defeats the point of self-training, and I am not an expert grader. "
+ "Decision: stop it; grade against instruments instead; clicks become one reviewer's opinion.", []),
+("2026-12-04", "CPL lidar as an independent referee",
+ "The lidar on the same aircraft records which layer is on top at nadir. Its public quicklook image was decoded into about "
+ "3000 columns, time-matched to MASTER (position check within 0.06–0.46 km). The shipped model agrees 59 % (63 % balanced). "
+ "Clear: 90 %. Smoke aerosol: 72 % (misses a 4.5–5.6 km haze on tracks 01–07, which confirms Hades's thin-smoke clicks). "
+ "Cloud: 27 % (thin water/ice cloud above the smoke is called smoke: VEIL is the weakest class).",
+ "Even-numbered passes may steer changes; odd-numbered passes are kept as the hidden test.",
+ [("disk:out/cpl/cpl_vs_master.png", "Top: lidar's top layer at nadir. Bottom: the model at the same spots.")]),
+("2026-12-04", "Multi-pass background: did not work for the haze",
+ "Idea: the ground stays and smoke moves across 19 passes, so each spot's clearest pass gives its own background. "
+ "Result: it catches 1 of Hades's 16 haze misses. The haze is a persistent layer that never leaves, so it is in the "
+ "background too. A pre-fire clear-day image (Sentinel-2) would be needed.",
+ "Kept as a clear-ground check, not used in training. Sentinel-2 needs Hades's OK.", []),
+("2026-12-04", "GOES-18 satellite as a second referee",
+ "NOAA's operational smoke, cloud and fire products (public, no login) for the scan nearest each pass, compared per 3 km "
+ "GOES pixel. Where GOES says smoke, the model has smoke 98.6 % of the time. Where the model is clear, GOES says smoke "
+ "only 0.2 %. Model cloud confirmed by GOES 83 %. Fire agrees about 55 % both ways (3 km pixels vs 33 m; GOES misses "
+ "small fires and the thick plume is often called cloudy by GOES). GOES is conservative: it flags only 14 % of what the "
+ "model calls smoke, so it serves as a guardrail, not a target.",
+ "Used as guardrails in the new loop.",
+ [("disk:out/goes/goes_vs_master.png", "Top: the model per GOES pixel. Bottom: GOES-18 (red fire, cyan cloud, tan smoke, yellow probably cloudy, green clear).")]),
+("2026-12-04", "New autonomous loop, graded by instruments",
+ "Each round it changes one setting (model settings or a physics-teacher threshold), retrains, maps all 19 tracks and "
+ "scores itself against the lidar on even passes. It keeps a change only if that score improves by more than 0.5 points "
+ "and the guardrails hold: GOES smoke/clear/cloud not worse, lidar clear not worse, no class collapses, confidence high, "
+ "and the model still matches its physics teacher. The odd passes are a hidden test that warns of overfitting. "
+ "Its first move is to try training without Hades's clicks. It never touches the shipped maps.",
+ "Hades approved the plan. The champion becomes the shipped model only after Hades says so.", []),
+("2026-12-04", "Sentinel-2 clear-day background",
+ "Smoke-free dates were picked by Sentinel-2's own aerosol band: 11 July was the cleanest (0.087); 10 August, the day "
+ "before the flight, was already smoky (0.35). A by-product: MASTER and Sentinel-2 line up within 20 m, so the "
+ "geolocation is good. The test itself: Hades's 17 haze misses stand out about 0.03 above clear land with ANY background, "
+ "with or without Sentinel-2 (16 of 17 caught either way). So the background was never the problem; the teacher's "
+ "thin-smoke cut (0.045) was too high for this haze.",
+ "Hades approved the download. Result: the loop now tries lower thin-smoke cuts, judged by the lidar and GOES.",
+ [("disk:out/s2bg/t01_s2excess.png", "Track 01: old single-pass excess vs excess over the Sentinel-2 clear day. Cyan + = haze clicks the old model missed.")]),
+("2026-12-04", "Lowering the haze cut: the lidar says no",
+ "Following the Sentinel-2 result, the loop tried calling fainter haze smoke (cut 0.03, then 0.025). Both made the lidar "
+ "score worse on the steering and the hidden passes, mostly by calling smoke where the lidar sees clear air. The cut stays at 0.045.",
+ "Decided by the instruments, not by hand.", []),
+("2026-12-04", "Thin cloud over smoke: found and fixed",
+ "Where the lidar sees cloud on top (tops 6-9.5 km), MASTER's 1.88 µm water-vapour band lights up (only high things "
+ "reflect there) and the 5.26 µm band reads colder than clear sky. The old cloud rule used a weaker band and excluded "
+ "clouds warmer than 290 K, which is half of them. A new rule was fitted on the even passes and checked on the odd ones. "
+ "The loop accepted its stricter version: lidar agreement 66.4 -> 73.3 % on the steering passes and 61.4 -> 67.1 % on "
+ "the hidden ones; thin cloud found 29 -> 56 %. The looser version scored higher but took too much real smoke "
+ "(GOES check failed), so it was rejected.",
+ "Hades: 'whatever best'. Shipped: no clicks in training + the thin-cloud rule. Old maps backed up.",
+ [("disk:out/instloop/iter06_vs_iter01.png", "Change from the new rule. Blue = became thin cloud/veil (over the plume sheets of tracks 05, 09, 13); magenta = became smoke (track 01 east, where Hades clicked haze).")]),
 ]
 
 STATE = [
-("Current model", "Physics teacher plus Hades's clicks, gradient boosting on 68 features. Column radius 200 px, "
- "30 px no-land gap near plumes, 100 px plume guard, interim fire mask (needs a 3.9 µm excess; 0.5–0.8 % fire per track)."),
-("Held-out shares (%)", "05: column 2.9 / cloud 5.7 / veil 2.4 / smoke 46.1 / land 42.4. "
- "09: 2.8 / 3.0 / 3.5 / 46.3 / 43.6. 13: 1.5 / 3.0 / 3.9 / 60.0 / 30.9. 18: 0.1 / 0.3 / 0.1 / 79.5 / 19.3."),
-("Honest score so far", "Only a line split of track 01 clicks (in-sample track): thin smoke 12/15, smoke 12/13, "
- "column 11/12. No held-out score yet."),
-("Open", "Clicks on tracks 05/09/13/18. Check the track 13 top-left speckle. "
- "The one-time 26-691-00 run (needs Hades's go). Repo visibility (public now). Merging PRs #1/#2 (Hades only)."),
+("Current model", "Physics teacher only (clicks dropped: they are one reviewer's opinion), gradient boosting on 68 "
+ "features, plus the thin-cloud-over-smoke rule (1.88 µm and 5.26 µm, tuned by the lidar). Column radius 200 px, "
+ "30 px no-land gap, 100 px plume guard, interim fire mask."),
+("Held-out shares (%)", "05: column 2.6 / cloud 5.4 / veil 9.3 / smoke 41.1 / land 41.7. "
+ "09: 2.7 / 1.9 / 20.0 / 31.8 / 43.6. 13: 1.5 / 2.7 / 15.4 / 49.1 / 31.4. 18: 0.1 / 0.3 / 0.4 / 80.0 / 19.2."),
+("Honest score so far", "Lidar (CPL) hidden passes: 67 % (was 61 %); thin cloud 45 %, smoke 69 %, clear 88 %. "
+ "GOES-18: finds 96.7 % of GOES smoke; 0.2 % of clear calls are GOES smoke. Knob tuning has stalled at this level."),
+("Open", "VEIL specks at the left edge of tracks 05/09. Lidar 1064 nm backscatter filter (thin layers MASTER cannot see). "
+ "The one-time 26-691-00 run (needs Hades's go). Repo visibility. Merging PRs #1/#2 (Hades only)."),
 ]
 
 def md():

@@ -20,9 +20,18 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 CLASSES = ["UNLAB", "TOP", "VEIL", "SMOKE", "LAND", "WATER"]   # 0..5
 HELD = ["05", "09", "13", "18"]
 P_KEEP, ROUNDS, PER_CLASS = 0.97, 0, 15000   # ROUNDS=0: self-training drifted thin smoke to land (run2.log)
+HGB = dict(max_iter=300, learning_rate=0.1, max_leaf_nodes=63, l2_regularization=1.0)   # tunable by code/autoloop.py
+VEIL_MIN_PX = 25
 RNG = np.random.default_rng(0)
+# physics-teacher thresholds (defaults = shipped rule). The instrument loop (code/instrument_loop.py) may tune them.
+TEACH = dict(top_bt=278.0, top_r19=0.02, veil_btd=1.8, veil_r19=0.018, veil_bt_hi=290.0, thin_ex=0.045,
+             # thin cloud over smoke (code/cloud_study.py, fit on CPL even passes): reflective at 1.88 um, where water
+             # vapour hides everything low, AND colder at 5.26 um than this track's own clear-sky value (relative, so the
+             # day's humidity drift and limb cooling do not count). Off by default (shipped rule unchanged).
+             # 2026-12-04 instrument loop champion (iter06): ON with r188 > 0.022 (CPL even 66.4 -> 73.3, odd 61.4 -> 67.1)
+             veil2_on=1, veil2_dep=-0.17, veil2_r188=0.022)
 CLICK_FILE = "labels/hades_swath_clicks_2026-12-04_v2.json"   # local only, never in git
-W_CLICK = 100.0                                              # per-pixel sample weight of click samples (CV 2026-12-04)
+W_CLICK = 0.0   # 2026-12-04: clicks dropped from training (instrument loop iter01; Hades: clicks are one reviewer's opinion)
 LAND_PLUME_GAP = 30                                          # px; see autolabel
 CLICK_MAP = {"SMOKE": 3, "THIN_SMOKE": 3, "COLUMN_SMOKE": 1, "CLOUD": 1, "VEIL": 2, "LAND": 4, "BURN_SCAR": 4, "WATER": 5}
 # FIRE clicks are not a model class (fire is the interim hot-pixel mask) and are skipped.
@@ -125,17 +134,33 @@ def water_mask(b):
     lab, _ = ndi.label(w); a = np.bincount(lab.ravel()); a[0] = 0
     return w & (a[lab] >= 30)
 
+def bt526_depression(b):
+    """BT(5.26 um) minus this track's clear-sky value per 40-px swath-column bin (75th percentile over pixels dark
+    at 1.88 um, i.e. no high condensate). Negative = colder than clear sky at that view angle."""
+    bt = ndi.median_filter(b[39], 3); clear = (b[16] < 0.010) & np.isfinite(bt); P = bt.shape[1]
+    edges = np.arange(0, P + 40, 40); cen, ref = [], []
+    for a in edges[:-1]:
+        v = bt[:, a:a + 40][clear[:, a:a + 40]]
+        if v.size > 500: cen.append(a + 20); ref.append(np.percentile(v, 75))
+    if len(cen) < 2: return np.zeros_like(bt)
+    return bt - np.interp(np.arange(P), cen, ref)[None, :]
+
 def autolabel(b):
     r046, r065, r087, r193, r216, bt11, bt12 = b[0], b[4], b[8], b[17], b[20], b[47], b[48]
     bt = ndi.median_filter(bt11, 3); r19 = ndi.median_filter(r193, 3); btd = ndi.median_filter(bt11 - bt12, 5)
     hot = ndi.binary_dilation(bt11 > 320, iterations=5)
     rat = r065 / (r216 + 1e-4); br = r046 / (r065 + 1e-4)
     ex = ndi.median_filter(blue_excess(b), 3)
-    top = (bt < 278) & (r19 > 0.02)                                   # cold + condensate signal
-    veil = (btd > 1.8) & (r19 > 0.018) & (bt < 290) & (bt > 280)       # widening to 1.5/0.016/279-291 tried 2026-12-03: speckle, reverted
+    T = TEACH
+    top = (bt < T['top_bt']) & (r19 > T['top_r19'])                   # cold + condensate signal
+    veil = (btd > T['veil_btd']) & (r19 > T['veil_r19']) & (bt < T['veil_bt_hi']) & (bt > 280)   # widening to 1.5/0.016/279-291 tried 2026-12-03: speckle, reverted
+    veil2 = np.zeros_like(veil)
+    if T.get('veil2_on', 0):
+        veil2 = (bt526_depression(b) < T['veil2_dep']) & (ndi.median_filter(b[16], 3) > T['veil2_r188']) & (bt > 280) & ~top
+        veil = veil | veil2
     thick = (rat > 1.6) & (br < 1.25) & (r065 > 0.18) & (bt > 286) & (r19 < 0.015)
-    thin = (ex > 0.045) & (bt > 285) & (r19 < 0.015) & ~top & ~veil   # thin smoke over land (Hades: counts as smoke)
-    smoke = thick | thin
+    thin = (ex > T['thin_ex']) & (bt > 285) & (r19 < 0.015) & ~top & ~veil   # thin smoke over land (Hades: counts as smoke)
+    smoke = (thick | thin) & ~veil2
     land = (rat < 1.35) & (br > 1.3) & (r065 < 0.2) & (bt > 285) & (r19 < 0.013) & (r087 > 0.08) & (ex < 0.02)
     water = water_mask(b)                                              # v3-style lake test (ported 2026-12-03)
     lab = np.zeros(bt11.shape, np.uint8)
@@ -163,12 +188,17 @@ def gate(prob, classes, F2):
     p = prob.copy()
     ci = {c: i for i, c in enumerate(classes)}
     if 1 in ci: p[(bt11 >= 285) | (r193 <= 0.012), ci[1]] = 0
-    if 2 in ci: p[(bt11 >= 292) | (btd <= 1.0) | (r193 <= 0.012), ci[2]] = 0
+    if 2 in ci:
+        block = (bt11 >= 292) | (btd <= 1.0) | (r193 <= 0.012)
+        if TEACH.get('veil2_on', 0):   # the thin-cloud-over-smoke signal also makes VEIL plausible
+            block &= ~(F2[16] > TEACH['veil2_r188'])
+        p[block, ci[2]] = 0
     if 5 in ci: p[(F2[8] > 0.09) | (bt11 < 275) | (F2[20] > 0.05), ci[5]] = 0   # water must be dark in NIR/SWIR
     return p / p.sum(1, keepdims=True).clip(1e-9)
 
-def despeckle(pred, prob, classes, k=2, min_px=25):
+def despeckle(pred, prob, classes, k=2, min_px=None):
     """Veil specks smaller than min_px take their second-best class (VEIL strengthening, 2026-12-03)."""
+    min_px = VEIL_MIN_PX if min_px is None else min_px
     lab, n = ndi.label(pred == k); a = np.bincount(lab.ravel()); a[0] = 10**9
     small = a[lab] < min_px
     if small.any():
@@ -181,10 +211,11 @@ COLUMN_RADIUS_PX = 200   # Hades 2026-12-04 (was 15): cold tops up to ~6.6 km fr
 
 PLUME_REACH_PX = 100   # 2026-12-04: all of Hades's thin-smoke clicks are <= 97 px from physics plume
 
-def plume_guard(pred, prob, classes, lab, b, reach=PLUME_REACH_PX):
+def plume_guard(pred, prob, classes, lab, b, reach=None):
     """SMOKE farther than `reach` px from physics smoke/top (teacher labels) AND without its own smoke signal
     (blue excess < 0.045 and 0.65/2.16 um < 1.6, i.e. below both teacher smoke tests) takes its second-best class.
     Added because click-weighted training turned bright clear valleys (track 01 north) into smoke."""
+    reach = PLUME_REACH_PX if reach is None else reach
     plume = ndi.binary_fill_holes((lab == 3) | (lab == 1))   # unlabelled holes inside a plume are plume
     if not plume.any(): return pred
     weak = (blue_excess(b) < 0.045) & (b[4] / (b[20] + 1e-4) < 1.6)
@@ -194,7 +225,8 @@ def plume_guard(pred, prob, classes, lab, b, reach=PLUME_REACH_PX):
         pred = pred.copy(); pred[far] = np.asarray(classes)[p.argmax(-1)]
     return pred
 
-def apply_rule(pred, hot, radius=COLUMN_RADIUS_PX):
+def apply_rule(pred, hot, radius=None):
+    radius = COLUMN_RADIUS_PX if radius is None else radius
     top = pred == 1
     lab, n = ndi.label(top, structure=np.ones((3, 3)))
     final = pred.copy()                       # 1 TOP -> split below
@@ -242,8 +274,7 @@ def main(click_keep=None, out=OUT, heldout=True, click_path=CLICK_FILE):
     X = np.concatenate(X); y = np.concatenate(y); wts = np.concatenate(wts)
     log = {"rounds": []}
     for rnd in range(ROUNDS + 1):
-        model = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.1, max_leaf_nodes=63,
-                                               l2_regularization=1.0, random_state=0)
+        model = HistGradientBoostingClassifier(**HGB, random_state=0)
         model.fit(X, y, sample_weight=wts)
         print(f"round {rnd}: trained on {len(y)} px  class mix {np.bincount(y, minlength=6)[1:].tolist()}  {time.time()-t0:.0f}s", flush=True)
         rec = {"round": rnd, "n_train": int(len(y)), "mix": np.bincount(y, minlength=6)[1:].tolist()}
