@@ -1,0 +1,202 @@
+{
+ "seed": {
+  "1": {
+   "05": {
+    "agree_%": 99.21,
+    "iou_column_smoke": 0.968,
+    "iou_detached_cloud": 0.982,
+    "iou_veil": 0.969,
+    "iou_smoke": 0.985,
+    "iou_land": 0.986
+   },
+   "09": {
+    "agree_%": 99.16,
+    "iou_column_smoke": 0.986,
+    "iou_detached_cloud": 0.884,
+    "iou_veil": 0.976,
+    "iou_smoke": 0.984,
+    "iou_land": 0.99
+   },
+   "13": {
+    "agree_%": 99.09,
+    "iou_column_smoke": 0.989,
+    "iou_detached_cloud": 0.922,
+    "iou_veil": 0.984,
+    "iou_smoke": 0.986,
+    "iou_land": 0.98
+   },
+   "18": {
+    "agree_%": 99.25,
+    "iou_column_smoke": 0.937,
+    "iou_detached_cloud": 0.967,
+    "iou_veil": 0.949,
+    "iou_smoke": 0.991,
+    "iou_land": 0.963
+   }
+  },
+  "2": {
+   "05": {
+    "agree_%": 99.08,
+    "iou_column_smoke": 0.975,
+    "iou_detached_cloud": 0.986,
+    "iou_veil": 0.96,
+    "iou_smoke": 0.982,
+    "iou_land": 0.983
+   },
+   "09": {
+    "agree_%": 99.08,
+    "iou_column_smoke": 0.98,
+    "iou_detached_cloud": 0.908,
+    "iou_veil": 0.974,
+    "iou_smoke": 0.982,
+    "iou_land": 0.987
+   },
+   "13": {
+    "agree_%": 98.97,
+    "iou_column_smoke": 0.99,
+    "iou_detached_cloud": 0.946,
+    "iou_veil": 0.986,
+    "iou_smoke": 0.984,
+    "iou_land": 0.974
+   },
+   "18": {
+    "agree_%": 99.1,
+    "iou_column_smoke": 0.911,
+    "iou_detached_cloud": 0.971,
+    "iou_veil": 0.939,
+    "iou_smoke": 0.989,
+    "iou_land": 0.956
+   }
+  },
+  "3": {
+   "05": {
+    "agree_%": 99.22,
+    "iou_column_smoke": 0.97,
+    "iou_detached_cloud": 0.985,
+    "iou_veil": 0.958,
+    "iou_smoke": 0.985,
+    "iou_land": 0.986
+   },
+   "09": {
+    "agree_%": 99.19,
+    "iou_column_smoke": 0.981,
+    "iou_detached_cloud": 0.913,
+    "iou_veil": 0.972,
+    "iou_smoke": 0.985,
+    "iou_land": 0.989
+   },
+   "13": {
+    "agree_%": 98.91,
+    "iou_column_smoke": 0.988,
+    "iou_detached_cloud": 0.954,
+    "iou_veil": 0.983,
+    "iou_smoke": 0.983,
+    "iou_land": 0.971
+   },
+   "18": {
+    "agree_%": 98.94,
+    "iou_column_smoke": 0.948,
+    "iou_detached_cloud": 0.978,
+    "iou_veil": 0.963,
+    "iou_smoke": 0.987,
+    "iou_land": 0.947
+   }
+  }
+ },
+ "land_gap": {
+  "20": {
+   "05": {
+    "agree_%": 99.06,
+    "iou_column_smoke": 0.976,
+    "iou_detached_cloud": 0.986,
+    "iou_veil": 0.961,
+    "iou_smoke": 0.982,
+    "iou_land": 0.982
+   },
+   "09": {
+    "agree_%": 99.14,
+    "iou_column_smoke": 0.99,
+    "iou_detached_cloud": 0.926,
+    "iou_veil": 0.969,
+    "iou_smoke": 0.983,
+    "iou_land": 0.988
+   },
+   "13": {
+    "agree_%": 98.98,
+    "iou_column_smoke": 0.992,
+    "iou_detached_cloud": 0.958,
+    "iou_veil": 0.987,
+    "iou_smoke": 0.984,
+    "iou_land": 0.973
+   },
+   "18": {
+    "agree_%": 99.22,
+    "iou_column_smoke": 0.961,
+    "iou_detached_cloud": 0.981,
+    "iou_veil": 0.965,
+    "iou_smoke": 0.99,
+    "iou_land": 0.961
+   }
+  },
+  "40": {
+   "05": {
+    "agree_%": 99.12,
+    "iou_column_smoke": 0.976,
+    "iou_detached_cloud": 0.975,
+    "iou_veil": 0.968,
+    "iou_smoke": 0.983,
+    "iou_land": 0.985
+   },
+   "09": {
+    "agree_%": 98.96,
+    "iou_column_smoke": 0.992,
+    "iou_detached_cloud": 0.798,
+    "iou_veil": 0.977,
+    "iou_smoke": 0.98,
+    "iou_land": 0.991
+   },
+   "13": {
+    "agree_%": 98.84,
+    "iou_column_smoke": 0.993,
+    "iou_detached_cloud": 0.949,
+    "iou_veil": 0.99,
+    "iou_smoke": 0.981,
+    "iou_land": 0.969
+   },
+   "18": {
+    "agree_%": 99.26,
+    "iou_column_smoke": 0.946,
+    "iou_detached_cloud": 0.975,
+    "iou_veil": 0.958,
+    "iou_smoke": 0.991,
+    "iou_land": 0.964
+   }
+  }
+ },
+ "rules": {
+  "column_radius_150": {
+   "05": 0.041,
+   "09": 0.0,
+   "13": 0.013,
+   "18": 0.032
+  },
+  "column_radius_250": {
+   "05": 0.008,
+   "09": 0.155,
+   "13": 0.001,
+   "18": 0.075
+  },
+  "plume_reach_75": {
+   "05": 0.02,
+   "09": 0.049,
+   "13": 0.035,
+   "18": 0.001
+  },
+  "plume_reach_125": {
+   "05": 0.021,
+   "09": 0.028,
+   "13": 0.05,
+   "18": 0.0
+  }
+ }
+}

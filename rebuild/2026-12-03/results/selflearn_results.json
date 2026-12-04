@@ -2,81 +2,79 @@
  "rounds": [
   {
    "round": 0,
-   "n_train": 791560,
+   "n_train": 871921,
    "mix": [
     211670,
-    129014,
+    209375,
     225495,
     225000,
     381
    ],
    "t09_share_%": {
-    "column_smoke": 2.85,
-    "detached_cloud": 2.98,
-    "veil": 3.53,
-    "smoke": 47.1,
-    "land": 43.55,
+    "column_smoke": 2.74,
+    "detached_cloud": 1.87,
+    "veil": 20.0,
+    "smoke": 31.94,
+    "land": 43.46,
     "water": 0.0
    }
   }
  ],
  "heldout": {
   "05": {
-   "agree_with_autolabels_on_heldout": 0.9999,
-   "frac_pixels_autolabeled": 0.497,
+   "agree_with_autolabels_on_heldout": 0.9977,
+   "frac_pixels_autolabeled": 0.547,
    "share_%": {
-    "column_smoke": 2.86,
-    "detached_cloud": 5.68,
-    "veil": 2.38,
-    "smoke": 46.58,
-    "land": 42.51,
+    "column_smoke": 2.64,
+    "detached_cloud": 5.39,
+    "veil": 9.26,
+    "smoke": 41.06,
+    "land": 41.65,
     "water": 0.0
    },
-   "mean_conf_unlabeled": 0.955
+   "mean_conf_unlabeled": 0.938
   },
   "09": {
-   "agree_with_autolabels_on_heldout": 0.9998,
-   "frac_pixels_autolabeled": 0.413,
+   "agree_with_autolabels_on_heldout": 0.9936,
+   "frac_pixels_autolabeled": 0.55,
    "share_%": {
-    "column_smoke": 2.85,
-    "detached_cloud": 2.98,
-    "veil": 3.55,
-    "smoke": 46.91,
-    "land": 43.71,
+    "column_smoke": 2.74,
+    "detached_cloud": 1.87,
+    "veil": 20.0,
+    "smoke": 31.84,
+    "land": 43.56,
     "water": 0.0
    },
-   "mean_conf_unlabeled": 0.955
+   "mean_conf_unlabeled": 0.962
   },
   "13": {
-   "agree_with_autolabels_on_heldout": 0.9999,
-   "frac_pixels_autolabeled": 0.446,
+   "agree_with_autolabels_on_heldout": 0.9941,
+   "frac_pixels_autolabeled": 0.576,
    "share_%": {
-    "column_smoke": 1.55,
-    "detached_cloud": 3.02,
-    "veil": 3.86,
-    "smoke": 60.67,
-    "land": 30.9,
+    "column_smoke": 1.49,
+    "detached_cloud": 2.68,
+    "veil": 15.41,
+    "smoke": 49.05,
+    "land": 31.38,
     "water": 0.0
    },
-   "mean_conf_unlabeled": 0.956
+   "mean_conf_unlabeled": 0.97
   },
   "18": {
    "agree_with_autolabels_on_heldout": 1.0,
    "frac_pixels_autolabeled": 0.664,
    "share_%": {
-    "column_smoke": 0.11,
-    "detached_cloud": 0.33,
-    "veil": 0.11,
-    "smoke": 80.12,
-    "land": 19.33,
+    "column_smoke": 0.1,
+    "detached_cloud": 0.26,
+    "veil": 0.38,
+    "smoke": 80.03,
+    "land": 19.23,
     "water": 0.0
    },
-   "mean_conf_unlabeled": 0.988
+   "mean_conf_unlabeled": 0.98
   }
  },
- "seconds": 183,
+ "seconds": 286,
  "click_file": "labels/hades_swath_clicks_2026-12-04_v2.json",
- "w_click": 100.0,
- "plume_reach_px": 100,
- "land_plume_gap_px": 30
+ "w_click": 0.0
 }

@@ -1,0 +1,24 @@
+{
+ "01": {
+  "fit_R2_no_illum": 0.826,
+  "fit_R2_illum": 0.817,
+  "slope_vs_S2_blue": -0.068,
+  "n_calibration": 202646,
+  "coverage_%": 99.7,
+  "far_clear_land": {
+   "median": -0.0003,
+   "p90": 0.0068,
+   "n": 15162
+  },
+  "haze_misses": {
+   "n": 17,
+   "s2_excess_median": 0.0305,
+   "single_excess_median": 0.0111,
+   "caught_above_far_land_p90": 15
+  },
+  "haze_hits": {
+   "n": 37,
+   "s2_excess_median": 0.1213
+  }
+ }
+}

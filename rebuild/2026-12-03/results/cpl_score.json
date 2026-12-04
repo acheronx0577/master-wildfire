@@ -1,0 +1,40 @@
+{
+ "n_columns": 3068,
+ "agree_%": 64.9,
+ "balanced_agree_%": 69.9,
+ "per_cpl_class": {
+  "aerosol": {
+   "n": 1734,
+   "agree_%": 67.9
+  },
+  "cloud": {
+   "n": 999,
+   "agree_%": 50.9
+  },
+  "clear": {
+   "n": 335,
+   "agree_%": 91.0
+  }
+ },
+ "confusion": {
+  "aerosol": {
+   "clear": 431,
+   "smoke": 1122,
+   "cold_top": 45,
+   "veil": 80,
+   "fire": 56
+  },
+  "cloud": {
+   "smoke": 469,
+   "cold_top": 182,
+   "veil": 326,
+   "fire": 3,
+   "clear": 19
+  },
+  "clear": {
+   "fire": 2,
+   "clear": 305,
+   "smoke": 28
+  }
+ }
+}
