@@ -1,0 +1,14 @@
+{
+ "H_KM": 7.5,
+ "shipped_frozen": {
+  "high": 2,
+  "high_hit": 2,
+  "none": 266,
+  "none_fa": 74,
+  "low": 57,
+  "low_cloud": 21,
+  "hit_%": 100.0,
+  "false_alarm_%": 27.8,
+  "low_called_cloud_%": 36.8
+ }
+}

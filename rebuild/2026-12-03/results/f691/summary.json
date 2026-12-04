@@ -1,0 +1,119 @@
+{
+ "01": {
+  "share_%": {
+   "fire_interim": 0.0,
+   "column_smoke": 0.0,
+   "detached_cloud": 17.19,
+   "veil": 1.78,
+   "smoke": 9.5,
+   "land": 71.53,
+   "water": 0.0
+  },
+  "low_conf_%": 2.52,
+  "teacher_agree_%": 99.87
+ },
+ "02": {
+  "share_%": {
+   "fire_interim": 0.0,
+   "column_smoke": 0.0,
+   "detached_cloud": 0.01,
+   "veil": 8.05,
+   "smoke": 5.54,
+   "land": 86.38,
+   "water": 0.01
+  },
+  "low_conf_%": 8.55,
+  "teacher_agree_%": 99.15
+ },
+ "03": {
+  "share_%": {
+   "fire_interim": 0.0,
+   "column_smoke": 0.0,
+   "detached_cloud": 0.01,
+   "veil": 30.52,
+   "smoke": 0.61,
+   "land": 68.86,
+   "water": 0.0
+  },
+  "low_conf_%": 7.35,
+  "teacher_agree_%": 98.26
+ },
+ "04": {
+  "share_%": {
+   "fire_interim": 0.0,
+   "column_smoke": 0.0,
+   "detached_cloud": 0.01,
+   "veil": 7.32,
+   "smoke": 29.52,
+   "land": 63.15,
+   "water": 0.0
+  },
+  "low_conf_%": 10.36,
+  "teacher_agree_%": 93.76
+ },
+ "05": {
+  "share_%": {
+   "fire_interim": 0.0,
+   "column_smoke": 0.0,
+   "detached_cloud": 0.29,
+   "veil": 2.62,
+   "smoke": 18.03,
+   "land": 79.06,
+   "water": 0.0
+  },
+  "low_conf_%": 1.94,
+  "teacher_agree_%": 92.38
+ },
+ "06": {
+  "share_%": {
+   "fire_interim": 0.0,
+   "column_smoke": 0.0,
+   "detached_cloud": 0.04,
+   "veil": 21.07,
+   "smoke": 31.05,
+   "land": 47.84,
+   "water": 0.0
+  },
+  "low_conf_%": 3.0,
+  "teacher_agree_%": 93.05
+ },
+ "07": {
+  "share_%": {
+   "fire_interim": 0.0,
+   "column_smoke": 0.0,
+   "detached_cloud": 0.1,
+   "veil": 33.41,
+   "smoke": 27.84,
+   "land": 38.64,
+   "water": 0.0
+  },
+  "low_conf_%": 1.83,
+  "teacher_agree_%": 92.18
+ },
+ "08": {
+  "share_%": {
+   "fire_interim": 0.0,
+   "column_smoke": 0.0,
+   "detached_cloud": 0.0,
+   "veil": 17.62,
+   "smoke": 5.37,
+   "land": 77.01,
+   "water": 0.0
+  },
+  "low_conf_%": 4.26,
+  "teacher_agree_%": 90.68
+ },
+ "09": {
+  "share_%": {
+   "fire_interim": 0.0,
+   "column_smoke": 0.0,
+   "detached_cloud": 1.18,
+   "veil": 59.0,
+   "smoke": 2.04,
+   "land": 37.79,
+   "water": 0.0
+  },
+  "low_conf_%": 1.87,
+  "teacher_agree_%": 78.15
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "min_strength_0.0": {
+  "n": 3390,
+  "agree_%": 20.6,
+  "balanced_%": 49.9,
+  "per_class": {
+   "aerosol": 13.5,
+   "cloud": 38.0,
+   "clear": 98.2
+  }
+ },
+ "min_strength_0.003": {
+  "n": 467,
+  "agree_%": 60.2,
+  "balanced_%": 52.2,
+  "per_class": {
+   "aerosol": 5.4,
+   "cloud": 52.9,
+   "clear": 98.2
+  }
+ }
+}

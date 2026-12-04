@@ -1,0 +1,267 @@
+{
+ "summary": {
+  "totals": {
+   "goes_smoke_px": 387,
+   "master_smoke_smoke": 26,
+   "master_smoke_cloudy": 42,
+   "master_smoke_neither": 671,
+   "master_smoke_no_adp": 0,
+   "master_cloud_px": 136,
+   "master_cloud_hit": 119,
+   "master_clear_px": 2671,
+   "master_clear_goes_smoke": 275,
+   "master_clear_goes_cloudy": 33,
+   "goes_fire_px": 0,
+   "master_fire_px": 0,
+   "goes_smoke_hit": 45
+  },
+  "goes_smoke_found_by_master_%": 11.6,
+  "master_cloud_confirmed_by_goes_%": 87.5,
+  "goes_fire_found_by_master_%": null,
+  "master_fire_near_goes_fire_%": null,
+  "master_clear_but_goes_smoke_%": 10.3,
+  "master_clear_but_goes_cloudy_%": 1.2
+ },
+ "per_track": {
+  "01": {
+   "goes_smoke_px": 0,
+   "goes_smoke_master_smoke_%": null,
+   "master_smoke_px": 7,
+   "master_smoke_goes": {
+    "smoke": 0,
+    "cloudy": 4,
+    "neither": 3,
+    "no_adp": 0
+   },
+   "master_cloud_px": 136,
+   "master_cloud_goes_cloudy_%": 87.5,
+   "goes_cloudy_px": 317,
+   "goes_cloudy_master": {
+    "smoke": 0.176,
+    "cloud": 0.37,
+    "veil": 0.033,
+    "fire": 0.0,
+    "clear": 0.421
+   },
+   "master_clear_px": 542,
+   "master_clear_goes": {
+    "smoke": 0,
+    "cloudy": 33
+   },
+   "goes_fire_px": 0,
+   "goes_fire_master_fire_%": null,
+   "master_fire_px": 0,
+   "master_fire_goes_fire_near_%": null
+  },
+  "02": {
+   "goes_smoke_px": 0,
+   "goes_smoke_master_smoke_%": null,
+   "master_smoke_px": 42,
+   "master_smoke_goes": {
+    "smoke": 0,
+    "cloudy": 0,
+    "neither": 42,
+    "no_adp": 0
+   },
+   "master_cloud_px": 0,
+   "master_cloud_goes_cloudy_%": null,
+   "goes_cloudy_px": 0,
+   "goes_cloudy_master": null,
+   "master_clear_px": 584,
+   "master_clear_goes": {
+    "smoke": 0,
+    "cloudy": 0
+   },
+   "goes_fire_px": 0,
+   "goes_fire_master_fire_%": null,
+   "master_fire_px": 0,
+   "master_fire_goes_fire_near_%": null
+  },
+  "03": {
+   "goes_smoke_px": 0,
+   "goes_smoke_master_smoke_%": null,
+   "master_smoke_px": 1,
+   "master_smoke_goes": {
+    "smoke": 0,
+    "cloudy": 0,
+    "neither": 1,
+    "no_adp": 0
+   },
+   "master_cloud_px": 0,
+   "master_cloud_goes_cloudy_%": null,
+   "goes_cloudy_px": 0,
+   "goes_cloudy_master": null,
+   "master_clear_px": 359,
+   "master_clear_goes": {
+    "smoke": 0,
+    "cloudy": 0
+   },
+   "goes_fire_px": 0,
+   "goes_fire_master_fire_%": null,
+   "master_fire_px": 0,
+   "master_fire_goes_fire_near_%": null
+  },
+  "04": {
+   "goes_smoke_px": 0,
+   "goes_smoke_master_smoke_%": null,
+   "master_smoke_px": 270,
+   "master_smoke_goes": {
+    "smoke": 0,
+    "cloudy": 6,
+    "neither": 264,
+    "no_adp": 0
+   },
+   "master_cloud_px": 0,
+   "master_cloud_goes_cloudy_%": null,
+   "goes_cloudy_px": 0,
+   "goes_cloudy_master": null,
+   "master_clear_px": 198,
+   "master_clear_goes": {
+    "smoke": 0,
+    "cloudy": 0
+   },
+   "goes_fire_px": 0,
+   "goes_fire_master_fire_%": null,
+   "master_fire_px": 0,
+   "master_fire_goes_fire_near_%": null
+  },
+  "05": {
+   "goes_smoke_px": 0,
+   "goes_smoke_master_smoke_%": null,
+   "master_smoke_px": 49,
+   "master_smoke_goes": {
+    "smoke": 0,
+    "cloudy": 1,
+    "neither": 48,
+    "no_adp": 0
+   },
+   "master_cloud_px": 0,
+   "master_cloud_goes_cloudy_%": null,
+   "goes_cloudy_px": 1,
+   "goes_cloudy_master": {
+    "smoke": 0.398,
+    "cloud": 0.0,
+    "veil": 0.0,
+    "fire": 0.0,
+    "clear": 0.602
+   },
+   "master_clear_px": 217,
+   "master_clear_goes": {
+    "smoke": 0,
+    "cloudy": 0
+   },
+   "goes_fire_px": 0,
+   "goes_fire_master_fire_%": null,
+   "master_fire_px": 0,
+   "master_fire_goes_fire_near_%": null
+  },
+  "06": {
+   "goes_smoke_px": 82,
+   "goes_smoke_master_smoke_%": 3.7,
+   "master_smoke_px": 205,
+   "master_smoke_goes": {
+    "smoke": 3,
+    "cloudy": 11,
+    "neither": 191,
+    "no_adp": 0
+   },
+   "master_cloud_px": 0,
+   "master_cloud_goes_cloudy_%": null,
+   "goes_cloudy_px": 3,
+   "goes_cloudy_master": {
+    "smoke": 0.996,
+    "cloud": 0.0,
+    "veil": 0.002,
+    "fire": 0.0,
+    "clear": 0.002
+   },
+   "master_clear_px": 240,
+   "master_clear_goes": {
+    "smoke": 75,
+    "cloudy": 0
+   },
+   "goes_fire_px": 0,
+   "goes_fire_master_fire_%": null,
+   "master_fire_px": 0,
+   "master_fire_goes_fire_near_%": null
+  },
+  "07": {
+   "goes_smoke_px": 53,
+   "goes_smoke_master_smoke_%": 43.4,
+   "master_smoke_px": 148,
+   "master_smoke_goes": {
+    "smoke": 17,
+    "cloudy": 20,
+    "neither": 111,
+    "no_adp": 0
+   },
+   "master_cloud_px": 0,
+   "master_cloud_goes_cloudy_%": null,
+   "goes_cloudy_px": 6,
+   "goes_cloudy_master": {
+    "smoke": 0.808,
+    "cloud": 0.002,
+    "veil": 0.042,
+    "fire": 0.0,
+    "clear": 0.148
+   },
+   "master_clear_px": 120,
+   "master_clear_goes": {
+    "smoke": 25,
+    "cloudy": 0
+   },
+   "goes_fire_px": 0,
+   "goes_fire_master_fire_%": null,
+   "master_fire_px": 0,
+   "master_fire_goes_fire_near_%": null
+  },
+  "08": {
+   "goes_smoke_px": 252,
+   "goes_smoke_master_smoke_%": 7.5,
+   "master_smoke_px": 17,
+   "master_smoke_goes": {
+    "smoke": 6,
+    "cloudy": 0,
+    "neither": 11,
+    "no_adp": 0
+   },
+   "master_cloud_px": 0,
+   "master_cloud_goes_cloudy_%": null,
+   "goes_cloudy_px": 0,
+   "goes_cloudy_master": null,
+   "master_clear_px": 362,
+   "master_clear_goes": {
+    "smoke": 175,
+    "cloudy": 0
+   },
+   "goes_fire_px": 0,
+   "goes_fire_master_fire_%": null,
+   "master_fire_px": 0,
+   "master_fire_goes_fire_near_%": null
+  },
+  "09": {
+   "goes_smoke_px": 0,
+   "goes_smoke_master_smoke_%": null,
+   "master_smoke_px": 0,
+   "master_smoke_goes": {
+    "smoke": 0,
+    "cloudy": 0,
+    "neither": 0,
+    "no_adp": 0
+   },
+   "master_cloud_px": 0,
+   "master_cloud_goes_cloudy_%": null,
+   "goes_cloudy_px": 0,
+   "goes_cloudy_master": null,
+   "master_clear_px": 49,
+   "master_clear_goes": {
+    "smoke": 0,
+    "cloudy": 0
+   },
+   "goes_fire_px": 0,
+   "goes_fire_master_fire_%": null,
+   "master_fire_px": 0,
+   "master_fire_goes_fire_near_%": null
+  }
+ }
+}

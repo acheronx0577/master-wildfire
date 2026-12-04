@@ -1,0 +1,53 @@
+{
+ "n_columns": 3390,
+ "agree_%": 20.6,
+ "balanced_agree_%": 49.9,
+ "per_cpl_class": {
+  "aerosol": {
+   "n": 2835,
+   "agree_%": 13.5
+  },
+  "cloud": {
+   "n": 384,
+   "agree_%": 38.0
+  },
+  "clear": {
+   "n": 171,
+   "agree_%": 98.2
+  }
+ },
+ "confusion": {
+  "aerosol": {
+   "clear": 2117,
+   "cold_top": 31,
+   "smoke": 384,
+   "veil": 303
+  },
+  "cloud": {
+   "cold_top": 106,
+   "smoke": 28,
+   "clear": 210,
+   "veil": 40
+  },
+  "clear": {
+   "cold_top": 2,
+   "clear": 168,
+   "smoke": 1
+  }
+ },
+ "tracks_covered": [
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07"
+ ],
+ "cpl_top_class_share_%": {
+  "cloud": 9.6,
+  "aerosol": 80.8,
+  "clear": 9.6
+ },
+ "aerosol_top_above_8km_%": 81.5
+}
