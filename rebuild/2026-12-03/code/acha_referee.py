@@ -17,6 +17,7 @@ import h5py
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FINAL_DIR = os.path.join("out", "final")   # where tNN_classes.npz (with lat/lon) live
 H_KM = 7.5
 
 def geos_index(f, lat, lon, h_m=0.0):
@@ -44,7 +45,7 @@ def score(maps, fetched, step=3):
     tot = {"high": 0, "high_hit": 0, "none": 0, "none_fa": 0, "low": 0, "low_cloud": 0}
     for t, info in sorted(fetched.items()):
         if t not in maps or "ABI-L2-ACHAC" not in info: continue
-        with np.load(os.path.join(ROOT, "out", "final", f"t{t}_classes.npz")) as d:
+        with np.load(os.path.join(ROOT, FINAL_DIR, f"t{t}_classes.npz")) as d:
             lat, lon = d["lat"][::step, ::step].astype(np.float64), d["lon"][::step, ::step].astype(np.float64)
         cls = maps[t][::step, ::step]; ok = np.isfinite(lat) & np.isfinite(lon)
         with h5py.File(os.path.join(ROOT, info["ABI-L2-ACHAC"]["file"]), "r") as f:

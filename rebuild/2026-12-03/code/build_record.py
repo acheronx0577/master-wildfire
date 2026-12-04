@@ -223,6 +223,15 @@ E = [
 ("2026-12-04 ~22:15", "AGU slide deck",
  "A 12-slide deck built from this record: the problem, the referees, the results, the SIT-FUSE comparison, the negatives.",
  "", []),
+("2026-12-04 ~23:30", "One-time test on another flight: 26-691-00 (8 Sep)",
+ "Hades: 'Yes, run it'. The shipped model ran frozen on the 9 tracks of 26-691-00 (public L1B; nothing learned from it). "
+ "The scene is different: the CPL lidar sees aged smoke at 11-12 km over 81 % of the flight, and no fire. Lidar agreement "
+ "20.6 % (balanced 49.9 %): the model calls 75 % of that high smoke clear. GOES smoke found 11.6 % (was 96.7 %). A solar "
+ "hot spot on tracks 06/07 is called thin cloud: GOES cloud-top height false alarms 28 % (was 0). What carries: clear ground "
+ "98 %, cumulus on track 01, GOES-confirmed cloud 87.5 %, no false fire.",
+ "The model is specific to plume smoke over an active fire. Nothing is tuned on this flight: it stays the honest test.",
+ [("disk:out/f691/flight_contact_sheet.png", "26-691-00, shipped model applied frozen. Top: true colour; bottom: classes."),
+  ("disk:out/f691/cpl/cpl_vs_master.png", "26-691-00 lidar top layer (gold = the high smoke layer) vs the model at nadir.")]),
 ]
 
 STATE = [
@@ -233,9 +242,9 @@ STATE = [
  "09: 2.7 / 1.9 / 20.0 / 31.8 / 43.6. 13: 1.5 / 2.7 / 15.4 / 49.1 / 31.4. 18: 0.1 / 0.3 / 0.4 / 80.0 / 19.2."),
 ("Honest score so far", "Lidar (CPL) hidden passes: 67 % (was 61 %); thin cloud 45 %, smoke 69 %, clear 88 %. "
  "GOES-18: finds 96.7 % of GOES smoke; 0.2 % of clear calls are GOES smoke. Knob tuning has stalled at this level."),
-("Checks done", "Left-edge specks are real cloud. Faint-layer filter: 74 % overall, 85 % smoke. ACHA confirms the "
+("Checks done", "26-691-00 one-time test: lidar 20.6 % (balanced 49.9 %), GOES smoke found 11.6 %. Left-edge specks are real cloud. Faint-layer filter: 74 % overall, 85 % smoke. ACHA confirms the "
  "thin-cloud rule (27 -> 51 %, no false alarms). Fire: 87.7 % of GOES fire within one ABI pixel."),
-("Open", "Thin-cloud misses (52 %) need new information. The one-time 26-691-00 run (needs Hades's go). Repo visibility. Merging PRs #1/#2 (Hades only)."),
+("Open", "Thin-cloud misses (52 %) need new information. 26-691-00 test: the model does not carry over to aged high smoke or the solar hot spot. Repo visibility. Merging PRs #1/#2 (Hades only)."),
 ]
 
 def md():

@@ -20,6 +20,7 @@ import h5py
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FINAL_DIR = os.path.join("out", "final")   # where tNN_classes.npz (with lat/lon) live
 OUT = os.path.join(ROOT, "out", "goes"); os.makedirs(OUT, exist_ok=True)
 FIRE_CODES = {10, 11, 12, 13, 14, 15, 30, 31, 32, 33, 34, 35}
 
@@ -41,7 +42,7 @@ def raw(f, k):
     return f[k][...]
 
 def score_track(t, info, fin_classes=None, step=3):
-    d = np.load(os.path.join(ROOT, "out", "final", f"t{t}_classes.npz"))
+    d = np.load(os.path.join(ROOT, FINAL_DIR, f"t{t}_classes.npz"))
     cls = (fin_classes if fin_classes is not None else d["classes"])[::step, ::step]
     lat, lon = d["lat"][::step, ::step].astype(np.float64), d["lon"][::step, ::step].astype(np.float64)
     ok = np.isfinite(lat) & np.isfinite(lon)

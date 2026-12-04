@@ -57,7 +57,8 @@ def planck_bt(L, lam):
         return c2 / (lam * np.log1p(c1 / (lam ** 5 * np.clip(L, 1e-6, None))))
 
 def load(granule):
-    if "_2669100_" in granule: sys.exit("REFUSED 26-691-00")
+    if "_2669100_" in granule and os.environ.get("HADES_GO_691") != "2026-12-04":   # one-time test run, Hades's go 2026-12-04
+        sys.exit("REFUSED 26-691-00")
     global _LAST_TRACK; _LAST_TRACK = os.path.basename(granule).split("_")[2]   # for the SIT-FUSE fusion layer
     sd = SD.SD(granule); r = sd.select("CalibratedData"); at = r.attributes(full=1)
     rad = r.get().astype(np.float32) * np.asarray(at["scale_factor"][0], np.float32)[None, :, None]
