@@ -419,3 +419,41 @@ Hades: "train by itself and improve, and you watch it".
   - `selflearn` defaults are now W_CLICK = 0 and TEACH veil2_on = 1, veil2_r188 = 0.022;
   - retrained, then out/final and the GeoTIFFs were regenerated;
   - backups in `out/final_pre_instloop`, `out/selflearn_pre_instloop` and `out/geotiff_pre_instloop`.
+
+## New model vs SIT-FUSE, same referee (2026-12-04, `code/sitfuse_vs_model.py`, `out/sitfuse_compare/`)
+- SIT-FUSE (pretrained FIREX-AQ DBN + cluster heads, `code/encode_track.py`) was run on all 19 tracks (`out/sitfuse/`).
+- **Naming:** clusters have no names, so SIT-FUSE got the most generous naming possible. Each fine cluster (67 used) was named by the CPL lidar itself, on even passes.
+- **Scoring:** both are scored on the 1571 odd-pass columns, which neither the naming nor the loop used.
+
+| CPL on top (odd passes) | SIT-FUSE, named by the lidar | our model |
+|---|---|---|
+| thin cloud | **57.0** | 44.6 |
+| smoke (aerosol) | **73.0** | 68.7 |
+| clear | 32.4 | **88.1** |
+| overall | 62.6 | **64.4** |
+| balanced | 54.1 | **67.1** |
+
+- **Reading:** ours is better overall and much better balanced, mainly because SIT-FUSE cannot tell clear ground from thin haze. SIT-FUSE clusters do carry thin-cloud information that our model misses, even though they got naming from the referee itself, which ours did not.
+- In normal use SIT-FUSE has no names at all. Its edges are also limited (track 09 best-case IoU 0.55, Finding 1).
+- **Next idea:** fuse the two. Use the SIT-FUSE cluster id as an extra feature, or as a thin-cloud hint in the teacher, judged by the loop.
+
+## SIT-FUSE fusion (2026-12-04, `code/sitfuse_names.py`, `selflearn.sitfuse_cloudprob`, loop rounds 16-20)
+- **Cluster meanings:** each SIT-FUSE cluster's cloud probability was learned from CPL even passes only (`out/sitfuse_compare/cluster_cloud_prob.json`; 67 fine clusters, prior 0.36, best clusters 0.70-0.78).
+- **Two modes** (`TEACH.fuse_on`):
+  - 1 = the probability is an extra model input;
+  - 2 = it is also a VEIL teacher hint, where p >= fuse_p, r1.876 > 0.012 and BT11 > 280 K.
+
+| round | change | CPL even (cloud / aerosol) | CPL odd (hidden) | GOES smoke found | decision |
+|---|---|---|---|---|---|
+| champion | | 73.3 (56.2 / 67.1) | 67.1 | 96.7 | |
+| 16 | fusion as input only | 73.3 | 67.6 | 96.8 | tie |
+| 17 | input + teacher hint, p >= 0.6 | 73.5 (59.4 / 64.6) | **70.1** | 96.4 | rejected: +0.2 < 0.5 bar |
+| 18 | input + teacher hint, p >= 0.5 | 73.6 (73.1 / 51.0) | 70.4 | 94.5 | rejected: GA |
+| 19-20 | old VEIL thresholds | 72.9-73.1 | 67.9-68.6 | | rejected |
+
+- **Reading:**
+  - The SIT-FUSE hint buys more thin cloud for less smoke, about one for one on even passes. So the steering score barely moves.
+  - The hidden odd score rose 3 points with mode 2. Rejected rounds scatter 67.1-68.7 on odd passes, so +3 is above that noise.
+  - Not adopted: the odd passes are the hidden test and must not decide. The loop's rule (even +0.5) holds.
+- **Champion unchanged:** no clicks + thin-cloud rule (r1.876 > 0.022).
+- **Fusion stays available but off** (`fuse_on = 0`). A third, independent referee (for example more lidar data, or CALIPSO-like products) could settle it.
