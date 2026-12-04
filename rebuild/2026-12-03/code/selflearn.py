@@ -29,7 +29,9 @@ TEACH = dict(top_bt=278.0, top_r19=0.02, veil_btd=1.8, veil_r19=0.018, veil_bt_h
              # vapour hides everything low, AND colder at 5.26 um than this track's own clear-sky value (relative, so the
              # day's humidity drift and limb cooling do not count). Off by default (shipped rule unchanged).
              # 2026-12-04 instrument loop champion (iter06): ON with r188 > 0.022 (CPL even 66.4 -> 73.3, odd 61.4 -> 67.1)
-             veil2_on=1, veil2_dep=-0.17, veil2_r188=0.022)
+             veil2_on=1, veil2_dep=-0.17, veil2_r188=0.022,
+             # SIT-FUSE fusion (2026-12-04): 0 off, 1 cluster cloud probability as a model input, 2 also a VEIL teacher hint
+             fuse_on=0, fuse_p=0.6, fuse_r188=0.012)
 CLICK_FILE = "labels/hades_swath_clicks_2026-12-04_v2.json"   # local only, never in git
 W_CLICK = 0.0   # 2026-12-04: clicks dropped from training (instrument loop iter01; Hades: clicks are one reviewer's opinion)
 LAND_PLUME_GAP = 30                                          # px; see autolabel
@@ -56,6 +58,7 @@ def planck_bt(L, lam):
 
 def load(granule):
     if "_2669100_" in granule: sys.exit("REFUSED 26-691-00")
+    global _LAST_TRACK; _LAST_TRACK = os.path.basename(granule).split("_")[2]   # for the SIT-FUSE fusion layer
     sd = SD.SD(granule); r = sd.select("CalibratedData"); at = r.attributes(full=1)
     rad = r.get().astype(np.float32) * np.asarray(at["scale_factor"][0], np.float32)[None, :, None]
     rad = np.transpose(rad, (1, 0, 2))                                       # (50, L, P)
@@ -70,6 +73,26 @@ def load(granule):
     lat = sd.select("PixelLatitude").get().astype(np.float32); lon = sd.select("PixelLongitude").get().astype(np.float32)
     return b, mu, lat, lon
 
+_LAST_TRACK = None
+_SF_PROB = None
+
+def sitfuse_cloudprob(shape, t=None):
+    """Per-pixel cloud probability of the pixel's SIT-FUSE cluster (fine -> parent -> prior), learned from the CPL
+    lidar on EVEN passes only (code/sitfuse_names.py). Clusters: out/sitfuse/tNN_clusters.npz (code/encode_track.py)."""
+    global _SF_PROB
+    if _SF_PROB is None:
+        _SF_PROB = json.load(open("out/sitfuse_compare/cluster_cloud_prob.json", encoding="utf-8"))
+    t = t or _LAST_TRACK; P = _SF_PROB
+    with np.load(f"out/sitfuse/t{t}_clusters.npz") as z: par, chi = z["parent"].astype(int), z["child"].astype(int)
+    fine = np.where(chi >= 0, par * 100 + chi, par * 100 + 99)
+    lut_p = {int(k): v for k, v in P["parent"].items()}; lut_f = {int(k): v for k, v in P["fine"].items()}
+    out = np.full(par.shape, P["prior"], np.float32)
+    for k, v in lut_p.items(): out[par == k] = v
+    for k, v in lut_f.items(): out[fine == k] = v
+    out[par < 0] = P["prior"]
+    assert out.shape == tuple(shape), (out.shape, shape)
+    return out
+
 def features(b, mu):
     r046, r065, r087, r193, r216 = b[0], b[4], b[8], b[17], b[20]
     bt11, bt12 = b[47], b[48]
@@ -83,6 +106,8 @@ def features(b, mu):
     tex += [ndi.uniform_filter(bt11, 15), ndi.uniform_filter(r065, 15)]
     ex = blue_excess(b)                                                         # appended last: gate indices unchanged
     tex += [ex, ndi.uniform_filter(ex, 15)]
+    if TEACH.get("fuse_on", 0):                                                 # SIT-FUSE fusion: one extra, last channel
+        tex += [sitfuse_cloudprob(b.shape[1:])]
     F = np.concatenate([b, np.stack(extra + tex)], 0).astype(np.float32)
     F[~np.isfinite(F)] = 0
     return F                                                                    # (n_feat, L, P)
@@ -160,6 +185,9 @@ def autolabel(b):
         veil = veil | veil2
     thick = (rat > 1.6) & (br < 1.25) & (r065 > 0.18) & (bt > 286) & (r19 < 0.015)
     thin = (ex > T['thin_ex']) & (bt > 285) & (r19 < 0.015) & ~top & ~veil   # thin smoke over land (Hades: counts as smoke)
+    if T.get("fuse_on", 0) >= 2:   # teacher hint: cloud-like SIT-FUSE cluster + some 1.88 um signal
+        veil3 = (sitfuse_cloudprob(bt.shape) >= T["fuse_p"]) & (ndi.median_filter(b[16], 3) > T["fuse_r188"]) & (bt > 280) & ~top
+        veil = veil | veil3; veil2 = veil2 | veil3
     smoke = (thick | thin) & ~veil2
     land = (rat < 1.35) & (br > 1.3) & (r065 < 0.2) & (bt > 285) & (r19 < 0.013) & (r087 > 0.08) & (ex < 0.02)
     water = water_mask(b)                                              # v3-style lake test (ported 2026-12-03)
@@ -192,6 +220,8 @@ def gate(prob, classes, F2):
         block = (bt11 >= 292) | (btd <= 1.0) | (r193 <= 0.012)
         if TEACH.get('veil2_on', 0):   # the thin-cloud-over-smoke signal also makes VEIL plausible
             block &= ~(F2[16] > TEACH['veil2_r188'])
+        if TEACH.get("fuse_on", 0) >= 2:
+            block &= ~((F2[-1] >= TEACH["fuse_p"]) & (F2[16] > TEACH["fuse_r188"]))
         p[block, ci[2]] = 0
     if 5 in ci: p[(F2[8] > 0.09) | (bt11 < 275) | (F2[20] > 0.05), ci[5]] = 0   # water must be dark in NIR/SWIR
     return p / p.sum(1, keepdims=True).clip(1e-9)
@@ -279,7 +309,8 @@ def main(click_keep=None, out=OUT, heldout=True, click_path=CLICK_FILE):
         print(f"round {rnd}: trained on {len(y)} px  class mix {np.bincount(y, minlength=6)[1:].tolist()}  {time.time()-t0:.0f}s", flush=True)
         rec = {"round": rnd, "n_train": int(len(y)), "mix": np.bincount(y, minlength=6)[1:].tolist()}
         if "09" in tracks:
-            if "F09" not in globals():
+            if "F09" not in globals() or globals().get("F09_key") != TEACH.get("fuse_on", 0):
+                globals()["F09_key"] = TEACH.get("fuse_on", 0)
                 b9, mu9, *_ = load(tracks["09"]); globals()["F09"] = features(b9, mu9); globals()["B09"] = b9; globals()["H09"] = autolabel(b9)[1]
             pr = predict(model, F09, B09); pd = despeckle(model.classes_[pr.argmax(-1)].astype(np.uint8), pr, model.classes_); fn = apply_rule(pd, H09)
             rec["t09_share_%"] = {n: round(100 * float((fn == k).mean()), 2) for k, n in

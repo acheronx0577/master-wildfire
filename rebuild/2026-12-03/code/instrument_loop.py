@@ -47,18 +47,22 @@ SPACE = {"W_CLICK": [0.0, 100.0],
          "TEACH.top_bt": [273.0, 278.0, 283.0], "TEACH.top_r19": [0.015, 0.02, 0.025],
          "TEACH.veil_btd": [1.4, 1.6, 1.8, 2.2], "TEACH.veil_r19": [0.012, 0.015, 0.018, 0.022],
          "TEACH.veil_bt_hi": [288.0, 290.0, 292.0, 295.0], "TEACH.thin_ex": [0.02, 0.025, 0.03, 0.035, 0.04, 0.045, 0.055],
-         "TEACH.veil2_on": [0, 1], "TEACH.veil2_dep": [-1.0, -0.17, 0.5], "TEACH.veil2_r188": [0.016, 0.018, 0.022]}
+         "TEACH.veil2_on": [0, 1], "TEACH.veil2_dep": [-1.0, -0.17, 0.5], "TEACH.veil2_r188": [0.016, 0.018, 0.022],
+         "TEACH.fuse_on": [0, 1, 2], "TEACH.fuse_p": [0.5, 0.6, 0.7], "TEACH.fuse_r188": [0.010, 0.012, 0.015]}
 BASE = {"W_CLICK": 100.0, "HGB.max_leaf_nodes": 63, "HGB.learning_rate": 0.1, "HGB.max_iter": 300,
         "HGB.l2_regularization": 1.0, "PER_CLASS": 15000, "LAND_PLUME_GAP": 30, "PLUME_REACH_PX": 100, "VEIL_MIN_PX": 25,
         "TEACH.top_bt": 278.0, "TEACH.top_r19": 0.02, "TEACH.veil_btd": 1.8, "TEACH.veil_r19": 0.018,
-        "TEACH.veil_bt_hi": 290.0, "TEACH.thin_ex": 0.045, "TEACH.veil2_on": 0, "TEACH.veil2_dep": -0.17, "TEACH.veil2_r188": 0.018}
+        "TEACH.veil_bt_hi": 290.0, "TEACH.thin_ex": 0.045, "TEACH.veil2_on": 0, "TEACH.veil2_dep": -0.17, "TEACH.veil2_r188": 0.018,
+        "TEACH.fuse_on": 0, "TEACH.fuse_p": 0.6, "TEACH.fuse_r188": 0.012}
 # queued tries; each is a dict of settings changed together
 FIRST = [{"W_CLICK": 0.0},                                         # Hades: try dropping the clicks first
          # thin cloud over smoke rule (code/cloud_study.py). Plain rule (r188 > 0.018, dep < -0.17): CPL +10 pt on both
          # even and odd, but GOES smoke found fell 98.5 -> 93.6 (GA). Stricter versions keep more smoke:
          {"TEACH.veil2_on": 1, "TEACH.veil2_r188": 0.022},
          {"TEACH.veil2_on": 1, "TEACH.veil2_dep": -1.0},
-         {"TEACH.veil2_on": 1, "TEACH.veil2_r188": 0.022, "TEACH.veil2_dep": -1.0}]
+         {"TEACH.veil2_on": 1, "TEACH.veil2_r188": 0.022, "TEACH.veil2_dep": -1.0},
+         # SIT-FUSE fusion (code/sitfuse_names.py; cluster meanings learned on even passes only)
+         {"TEACH.fuse_on": 1}, {"TEACH.fuse_on": 2}, {"TEACH.fuse_on": 2, "TEACH.fuse_p": 0.5}]
 
 def say(msg): print(f"INSTLOOP {time.strftime('%H:%M:%S')} {msg}", flush=True)
 

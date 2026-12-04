@@ -189,6 +189,18 @@ E = [
  "(GOES check failed), so it was rejected.",
  "Hades: 'whatever best'. Shipped: no clicks in training + the thin-cloud rule. Old maps backed up.",
  [("disk:out/instloop/iter06_vs_iter01.png", "Change from the new rule. Blue = became thin cloud/veil (over the plume sheets of tracks 05, 09, 13); magenta = became smoke (track 01 east, where Hades clicked haze).")]),
+("2026-12-04", "Better than SIT-FUSE?",
+ "SIT-FUSE was run on all 19 tracks and given the most generous naming possible: the lidar itself named its clusters (even passes). "
+ "On the hidden odd passes: overall 62.6 % (SIT-FUSE) vs 64.4 % (ours); balanced 54.1 % vs 67.1 %. Ours is far better at clear "
+ "ground (88 vs 32 %); SIT-FUSE is better at thin cloud (57 vs 45 %) and slightly at smoke (73 vs 69 %).",
+ "Ours is better overall. SIT-FUSE's clusters hold thin-cloud information worth fusing in.",
+ [("disk:out/sitfuse_compare/compare.png", "Same 1571 lidar columns (odd passes): SIT-FUSE named by the lidar vs our model.")]),
+("2026-12-04 ~14:00", "Fusing SIT-FUSE into our model: close, not adopted",
+ "SIT-FUSE's clusters were given meanings from the lidar (steering passes only) and fed into our model, first as an extra "
+ "input (no change), then also as a thin-cloud hint for the teacher. The hint traded smoke for thin cloud about one for one "
+ "on the steering passes (73.3 -> 73.5 %, below the 0.5-point bar), but lifted the hidden passes 67.1 -> 70.1 %. A looser "
+ "version took too much smoke (GOES check failed).",
+ "Rule kept: the hidden passes never decide. Champion unchanged; fusion stays available, switched off.", []),
 ]
 
 STATE = [
