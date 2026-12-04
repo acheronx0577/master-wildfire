@@ -163,3 +163,36 @@ The official v0 fire rasters cannot be used because their grid's georeference is
   - Clicks are stored in raw swath (line, px), which is the model's own grid, so there is no georeference problem.
   - `code/score_clicks.py <export.json>` adds lat/lon and reports exact and within-1px agreement, per-class scores and a confusion table.
   - **No score exists yet. It needs Hades's clicks.**
+
+## First click score (Hades, labels/hades_swath_clicks_2026-12-04.json; 55 clicks, all on track 01, which was a TRAINING track)
+- SMOKE: 14/16 exact (88 %), 94 % within 1 px. THIN_SMOKE: 23/39 exact (59 %), 72 % within 1 px. The 16 misses all go to LAND, most at confidence 1.0.
+- The cause is that the misses look like clear land to the physics:
+
+  | clicks | blue excess | 0.65 / 2.16 µm ratio |
+  |---|---|---|
+  | thin-smoke misses | 0.011 | 0.84 |
+  | thin-smoke hits | 0.063 | 1.40 |
+  | clear land on track 01 (10th–90th percentile) | -0.009 to 0.014 | |
+
+  The teacher labelled 4 of the missed pixels LAND. Either this smoke is below the blue-excess detection limit, or those clicks sit on clear ground. This needs Hades's call before any change.
+- Not yet a fair score: one in-sample track and two classes. Held-out tracks 05/09/13/18 and the other classes are still needed.
+- **Hades (2026-12-04): the missed clicks ARE smoke, thick and thin. The land is only what lies beneath.** So the 16 misses are model errors.
+- The cause is not the view-angle correction, which accounts for only about 0.01.
+  - Raw blue excess at the misses is 0.020, inside the clear-land range of -0.013 to 0.017.
+  - The misses are brighter than teacher LAND in every band, 2.16 µm included (0.105 vs 0.066), with the same blue/SWIR ratio.
+  - So it is faint smoke over brighter ground, and no single spectral test separates it from land.
+  - The strongest separator is spatial: the 15×15 mean of 0.65 µm reflectance (0.098 vs 0.059). The misses sit in bright neighbourhoods next to the plumes.
+- Conclusion: the physics teacher cannot label this haze. A fix needs either Hades's clicks as extra teacher labels or a new spatial (context) rule.
+- **Hades (2026-12-04): the 12 thermal-view clicks t01-0056..0067 are COLUMN_SMOKE.** They were tagged THIN_SMOKE because the wrong key was selected. Corrected in `labels/hades_swath_clicks_2026-12-04_v2.json`; the original file is kept unchanged.
+- **Column rule changed (Hades approved, 2026-12-04).** A cold top counts as column smoke if any part of it is within **200 px (about 6.6 km)** of a hot pixel, measured as straight-line distance. Before it was 15 px. `selflearn.COLUMN_RADIUS_PX`.
+  - Rejected alternative: linking tops to the fire through the bright plume. It turned track 09's accepted detached puffs into column (cloud 2.6 % -> 0.7 %).
+  - The 200 px figure is bounded by two numbers: the track 01 column top at 188 px and the nearest accepted track 09 puff at 236 px. **The margin is thin.**
+  - Track 04 has cold blobs at lines 1300-1800, well downwind inside the plume, that are now column. They are unverified. See `out/final/column_radius_test.png`.
+  - Track 09 is unchanged.
+- **Score after these changes** (67 clicks, v2 labels, all on track 01, which is in-sample): 71.6 % exact, 82.1 % within 1 px.
+
+  | class | exact |
+  |---|---|
+  | SMOKE | 88 % |
+  | COLUMN_SMOKE | 92 % (11/12; 1 called veil) |
+  | THIN_SMOKE | 59 % (16 called land, still unfixed: the haze A/B decision is open) |

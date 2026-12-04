@@ -15,7 +15,7 @@ A per-pixel model that learns from **physics, not hand labels**:
    - WATER: the handoff v3 lake rule (dark NIR/SWIR, NDWI ≥ 0, ≥ 14 K cooler than local land, ≥ 30 px). It finds one lake, at 45.54 N 113.62 W.
 2. **Student.** Gradient boosting on 68 features per pixel: 50 bands as reflectance or brightness temperature, ratios, blue excess, and 5×5 / 15×15 texture.
 3. **Physics gate.** The model may only call TOP or VEIL where the pixel is cold or shows a water signal. WATER is allowed only within 3 px of a physics-confirmed water body. Veil specks under 25 px are removed.
-4. **Hades's rule.** A TOP connected to fire becomes COLUMN SMOKE; a detached TOP becomes CLOUD.
+4. **Hades's rule.** A cold top with any part within 200 px (about 6.6 km) of a hot pixel becomes COLUMN SMOKE. Other cold tops become DETACHED CLOUD. The radius was 15 px until 4 Dec 2026.
 5. **Interim FIRE** (`fire_mask`, modelled on MODIS): BT3.9 > 360 K, or BT11 > 320 K, or a contextual hot pixel (BT3.9 > 330 K, BT3.9 − BT11 > 25 K, BT11 > 285 K, more than 15 K above its 15×15 median). Fire overrides every other class.
 
 Self-training (learning from its own guesses) was tested and rejected: it drifted thin smoke into land. This model is round 0.
@@ -32,10 +32,10 @@ Held-out tracks 05, 09, 13 and 18 were never trained on. Share of each track (%)
 
 | track | fire (interim) | column smoke | detached cloud | veil | smoke | land |
 |---|---|---|---|---|---|---|
-| 05 | 0.6 | 2.7 | 5.7 | 2.8 | 44.2 | 44.0 |
+| 05 | 0.6 | 2.8 | 5.6 | 2.8 | 44.2 | 44.0 |
 | 09 | 0.8 | 2.8 | 2.6 | 4.0 | 44.8 | 45.0 |
-| 13 | 0.7 | 1.3 | 3.1 | 3.9 | 58.0 | 33.1 |
-| 18 | 0.6 | 0.0 | 0.4 | 0.1 | 77.2 | 21.6 |
+| 13 | 0.7 | 1.5 | 2.8 | 3.9 | 58.0 | 33.1 |
+| 18 | 0.6 | 0.1 | 0.3 | 0.1 | 77.2 | 21.6 |
 
 Water is about 100 px per track on tracks 02–08 (under 0.01 %).
 
@@ -48,12 +48,24 @@ Key negative result: even with perfect naming, SIT-FUSE clusters cannot draw the
 - `out/geotiff/tNN_classes.tif` and `tNN_conf.tif`: EPSG:4326, about 33 m, nearest neighbour, made by `code/write_geotiff.py`.
 - `out/clicktool/index.html`: a blind click labeller on the swath grid (`code/make_click_tool.py`). Score with `code/score_clicks.py <export.json>`.
 
+## First check against Hades's clicks (4 Dec 2026)
+67 clicks, all on track 01 (an in-sample track), labels v2. **71.6 % exact, 82.1 % within 1 px.**
+
+| class | exact |
+|---|---|
+| SMOKE | 88 % |
+| COLUMN_SMOKE | 92 % |
+| THIN_SMOKE | 59 % |
+
+This is not yet a fair score: one in-sample track, three classes.
+
 ## Known gaps
-- **There is no accuracy score yet.** Agreement with the physics teacher (99.9 %) is not accuracy. A real score needs Hades's clicks from the click tool.
-- VEIL is still the weakest class. Widening its teacher added speckle and was reverted.
-- The lake on track 09 is missed: physics finds 69 px, the model keeps 0.
-- Hades's 52 old clicks are on the class4 grid, whose georeference is lost, so they cannot be scored.
-- B31 (3.9 µm) is clipped at 299.92 K on 24 % of track 09, so it is not used for edges.
+- **Faint haze over bright ground is called LAND.** That is 16 of 39 thin-smoke clicks. No spectral test separates it from land, so it needs a decision: use Hades's clicks as training labels, or add a context rule.
+- **The column radius margin is thin.** The track 01 column top is 188 px from the fire; the nearest accepted detached puff on track 09 is 236 px. Track 04's downwind blobs that became column are unverified.
+- No held-out click score yet. It needs clicks on tracks 05, 09, 13 and 18, and on the LAND, CLOUD and VEIL classes.
+- The lake on track 09 is missed. VEIL is the weakest class.
+- The interim FIRE mask flags large warm areas on track 01 (2 %), probably hot burn scar. Not yet checked.
+- B31 (3.9 µm) is clipped at 299.92 K on 24 % of track 09.
 
 ## Reproduce
 Inputs are public, and their hashes are in `repo/manifests/`:
