@@ -239,3 +239,183 @@ The official v0 fire rasters cannot be used because their grid's georeference is
   - Fire is now 0.48-0.80 % on every track (before: 0.5-2.0 %).
   - Track 01: 1.99 -> 0.61 %. Track 02: 1.22 -> 0.48 %. Track 03: 1.05 -> 0.58 %.
   - Held-out tracks 09, 13 and 18 are unchanged; track 05 went 0.64 -> 0.62 %.
+
+## Stability test (2026-12-04, `code/stability_test.py`, `out/stability/stability.json`)
+Hades asked whether the model is stable enough for large-scale / GPU training.
+- **Seeds:** 3 retrains with different training samples. Held-out maps agree on 99.0-99.3 % of pixels with the shipped model. Class IoU 0.95-0.99 for smoke, land, veil and column smoke.
+- **Least stable class: detached cloud on track 09.** IoU 0.88-0.91, and 0.80 when the land gap is 40 px. Its edges move the most.
+- **Rule sensitivity:**
+  - Column radius 150 / 250 px changes <= 0.16 % of pixels.
+  - Plume guard reach 75 / 125 px changes <= 0.05 %.
+  - Land gap 20 / 40 px: agreement 98.8-99.3 %.
+- **Verdict:** stable, but not yet shown to be accurate. There is no held-out click score.
+- **Not yet ready for GPU scaling.** Compute is not the bottleneck: the model trains in 2 min on CPU. A context (U-Net) model is the right later step, once the referee exists.
+
+## Autonomous improvement loop (2026-12-04, `code/autoloop.py`)
+Hades: "train by itself and improve, and you watch it".
+- Each iteration changes one setting of the champion (model settings, click weight, land gap, plume reach, sample size, veil despeckle), retrains and scores it.
+- **Referee (fixed, never trained on):**
+  - track 01 clicks at line >= 950;
+  - every click on held-out tracks 05/09/13/18. These join automatically as soon as a new export appears in labels/ or Downloads/, with the known t01-0056..0067 COLUMN_SMOKE correction applied.
+- **Guardrails** against the champion:
+  - track 09 column and cloud within ±0.5 points;
+  - land and smoke within ±3 points;
+  - no class halves;
+  - low-confidence pixels <= 5 %;
+  - teacher agreement >= 0.995.
+- **Accept** only if the candidate is strictly better and passes the guardrails.
+- **Not tuned:** Hades-fixed rules (column radius, fire mask, class definitions). Self-training on the model's own guesses is not used.
+- **Safety:** never touches 26-691-00; never overwrites the shipped model; never commits or pushes. The champion becomes the shipped model only with Hades's OK.
+- **Loop run 1 (2026-12-04) aborted while scoring its baseline:** a Windows file lock on deleting a .npz it still had open. Nothing changed.
+- **Then redesigned (Hades: "I'm not an expert, my input may be unsure").** The 40-click referee was smoke-only (it rewards calling smoke) and too small (one click is 2.5 %). Grading now comes from instruments, not from Hades.
+
+## CPL lidar as an independent referee (2026-12-04, `code/cpl_referee.py`)
+- **Source:** the CPL 'Feature Type' quicklook (same ER-2 flight; processed data not public).
+  - Decoded from the image: 4998 columns at about 3.5 s each. Top layer per column: smoke (11), other aerosol (5-10, 12, 13), water cloud (2), unknown cloud (3), ice cloud (4).
+- **Time match checked:** at 6 axis checkpoints, CPL's printed lat/lon falls on MASTER's centre pixel (357-358 of 716), 0.06-0.46 km away.
+- **Comparison:** each CPL column against the majority class of MASTER's nadir window (the lines it spans x 7 centre pixels). 3068 columns fall inside passes.
+- **Current model (shipped maps):** 59.2 % agreement (62.9 % balanced over CPL classes).
+
+  | CPL on top | columns | model agrees | model's main other answer |
+  |---|---|---|---|
+  | clear | 335 | 90 % | |
+  | aerosol | 1734 | 72 % | clear 429 |
+  | cloud | 999 | 27 % | smoke 708 |
+
+- **Aerosol -> model clear (429):** a smoke layer at 4.5-5.6 km, mostly on tracks 01-07. This independently confirms the faint-haze miss: Hades's thin-smoke clicks were right.
+- **Cloud -> model smoke (708):** water cloud at about 6-7 km and ice cloud at about 9 km over smoke. This is optically thin cloud, the VEIL target, mostly called smoke. VEIL is the weakest class.
+- **Caveat:** the lidar sees layers too thin for any passive imager, so 100 % is not reachable. A layer-strength filter from the 1064 nm backscatter quicklook is a later refinement.
+- **Rule to avoid grading with training data:** CPL may guide changes using even-numbered passes only; the score is reported on odd-numbered passes.
+
+## Multi-pass clear-ground background (2026-12-04, `code/multipass.py`): negative for the haze
+- **What was built:** a common grid of 66 m cells (1.31 M cells with a background, 94-99 % pixel coverage). Background = 2nd-lowest blue over usable passes (warm, not shadowed). Each pass's excess is calibrated per view-angle bin.
+- **Track 01 check:**
+
+  | pixels | multi-pass excess | single-pass excess |
+  |---|---|---|
+  | Hades's haze misses (16) | **0.002** | 0.011 |
+  | haze hits | 0.019 | 0.068 |
+  | far clear land (median) | 0.002 | |
+  | far clear land (p90) | 0.006 | |
+
+  - At any threshold it catches 1/16 misses.
+  - It is clean on clear land (0 % flagged) and on the north valley.
+- **Why it fails:** the haze is a persistent elevated layer. CPL shows smoke at 4.5-5.6 km through tracks 01-07, so it sits over those spots in nearly every pass and contaminates the background. Repeat passes within 4.5 h cannot remove smoke that never leaves.
+- **What would work:** a truly smoke-free surface background from a clear day before the fire, at the same spot. Sentinel-2 L2A surface reflectance (public on AWS, no login) or NASA HLS / MODIS (Earthdata login). Needs Hades's OK, since it is not NOAA/NASA without a login.
+- The multi-pass excess is kept (`out/multipass/`) as a clean clear-ground check, but it is not used in training.
+
+## GOES-18 referee (2026-12-04, `code/goes_fetch.py`, `code/goes_referee.py`, `out/goes/goes_score.json`)
+- **Data:** NOAA GOES-18 ABI L2 CONUS products on AWS (`noaa-goes18`, public, no login): ADP smoke flag, ACM cloud mask, FDC fire mask. The scan nearest each track's mid-time was used (all within 5 min). 57 files, 76 MB, in `data/goes18/` (not in git).
+- **Method:** MASTER pixels mapped to the ABI fixed grid (GOES-R PUG projection). Per ABI pixel (about 3 x 3.5 km), the fraction of MASTER pixels in each class is compared with the GOES flags.
+- **Results over 19 tracks:**
+
+  | check | result |
+  |---|---|
+  | GOES smoke pixels where the model has >= 25 % smoke | **98.6 %** (714/724) |
+  | model >= 90 % clear but GOES smoke | **0.2 %** (4/2204) |
+  | model >= 50 % detached cloud confirmed cloudy by GOES | 82.8 % (135/163) |
+  | model >= 50 % smoke: GOES smoke / GOES cloudy / neither | 698 / 1606 / 2813 |
+  | GOES fire pixels with model fire inside | 54.6 % |
+  | model fire within 1 ABI pixel of GOES fire | 54.5 % |
+  | model clear but GOES cloudy | 6.4 % (mostly tracks 01-07) |
+
+- **Reading:** GOES ADP is conservative (daytime, clear-sky smoke only) and ACM calls the thick plume "cloudy". So GOES cannot judge how much smoke there is, but it strongly confirms the smoke the model finds and finds almost no smoke the model calls clear. Fire agreement is limited by the 3 km pixels: GOES misses small or cool fires, and its detections are offset about 1 pixel. Model-clear / GOES-cloudy on tracks 01-07 is partly parallax (high cloud shifts about 10-15 km on the GOES grid at this viewing angle) and partly the thin high cloud the lidar also found.
+- **Use:** guardrails in the instrument loop (GOES smoke found, clear-but-GOES-smoke, cloud confirmed). Not a training target.
+
+## Instrument-refereed loop (2026-12-04, `code/instrument_loop.py`, `out/instloop/`)
+- Replaces the click-refereed `code/autoloop.py`, which crashed at its baseline (Windows file lock on an open .npz) and depended on Hades grading.
+- Each round changes one setting, retrains, predicts all 19 tracks and scores. The setting can be a model setting, the click weight (0 = no clicks) or a physics-teacher threshold (`selflearn.TEACH`; the defaults are the shipped rule).
+- **Decision:** accept only if CPL balanced agreement on EVEN passes improves by > 0.5 points AND the guardrails pass:
+  - GOES smoke found within 2 points;
+  - clear-but-GOES-smoke within +0.5 points;
+  - GOES cloud confirmation within 5 points;
+  - CPL-even clear agreement within 3 points;
+  - no class collapse;
+  - low-confidence share <= 5 %;
+  - teacher agreement >= 0.99.
+- ODD passes are a hidden test: if an accepted change drops them more than 2 points below baseline, it is logged as possible overfitting.
+- Clicks are reported as an opinion only. The first try is training without them.
+- Fixed by Hades and not tuned: column radius, fire mask, class definitions.
+
+## Sentinel-2 clear-day background (2026-12-04, `code/s2_fetch.py`, `code/s2_background.py`, `out/s2bg/`)
+- **Approved by Hades:** "Yes, get Sentinel-2".
+- **Source:** Element 84 Earth Search STAC, Sentinel-2 L2A COGs on AWS (public, no login). Only the flight box was read, by range requests. Stored in `data/sentinel2/` (566 MB, not in git).
+- **Choosing smoke-free dates by aerosol (L2A AOT band, median over the box):**
+
+  | date | AOT | note |
+  |---|---|---|
+  | 06-18 | 0.115 | |
+  | 06-23 | 0.133 | |
+  | 07-11 | **0.087** | cleanest, 0 % cloud |
+  | 07-31 | 0.139 | |
+  | 08-02 | 0.161 | p90 0.21: smoke arriving |
+  | 08-05 | 0.136 | |
+  | 08-10 | **0.349** | smoky, the day before the flight |
+
+  - Composite: 07-11 first, gaps filled from 07-31 and 06-23 (SCL vegetation / bare / water only).
+- **Registration check (a by-product):** MASTER NIR vs S2 NIR on teacher land correlates 0.75 (track 01) and 0.89 (track 09). The best shift is 1 S2 pixel (20 m). MASTER geolocation is good to about 20 m.
+- **Haze test, track 01:** the 17 smoke/thin-smoke clicks the pre-click model called land. Each row is a different background for the fit; the far clear land is > 100 px from any plume.
+
+  | background in the fit | weight on S2 blue | far-land p90 | misses above it |
+  |---|---|---|---|
+  | swath-column baseline only (no S2) | - | 0.0063 | 16/17 |
+  | + MASTER r216 | - | 0.0042 | 16/17 |
+  | + S2 blue | 0.167 | 0.0054 | 16/17 |
+  | + S2 blue + MASTER r216 | 0.031 | 0.0041 | 16/17 |
+
+- **Conclusion: Sentinel-2 adds nothing measurable.** Surface blue is dark and uniform, so blue at the aircraft is dominated by path radiance and haze, not by the ground. The haze misses sit about 0.03 above clear land (median 0.028-0.030) whatever background is used. The old teacher missed them because its thin-smoke cut is 0.045, not because of a bad background. The multi-pass background failed for a different reason: the haze contaminated it.
+- **Action:** the instrument loop now tries thin-smoke cuts 0.03, 0.025 and 0.02 first. CPL decides, and the GOES clear-but-smoke and CPL-clear guardrails stop it from over-calling. The Sentinel-2 data stay on disk as a geolocation check.
+
+## Thin cloud over smoke (2026-12-04, `code/cloud_study.py`, `out/cloudstudy/`)
+- **Question:** the lidar puts cloud on top in about 1000 columns, and the model called about 70 % of them smoke. What does MASTER see there?
+- **Method:** for all 3068 CPL columns, the MASTER nadir window means of all 50 bands plus physics combinations. Signals were ranked on EVEN passes only (cloud on top vs aerosol on top).
+- **Cloud tops:** 6.3-9.5 km (median 7.8). Water cloud about 6-7 km, ice about 9 km.
+- **Best signals:**
+  - BT 5.26 µm (band 39), colder in cloud: AUC 0.84.
+  - r1.876 µm (band 16), the water-vapour band where low surfaces are hidden: AUC 0.83. Cloud median 0.025, aerosol 0.014.
+  - Inside the columns the model calls smoke, r1.876 is the best: AUC 0.79.
+  - The old VEIL rule uses r1.93 and only allows BT11 of 280-290 K, with a gate at 292 K. Half of these clouds have BT11 above 290 K.
+- **Absolute BT5.26 cut rejected:** the track's clear-sky BT5.26 drifts from 276.0 K (track 01) to 271.1 K (track 19) over the afternoon, so an absolute cut partly encodes time of day. A relative signal (BT5.26 minus the track's clear-sky value per swath-column bin, `selflearn.bt526_depression`) was used instead.
+- **Rule (fit on even passes):** VEIL if r1.876 > 0.018 and the BT5.26 depression < -0.17 K and BT11 > 280 K, and not a cold top. It also removes the smoke label there, and the gate lets VEIL through where r1.876 is high.
+  - Odd passes, inside model-smoke columns: catches 61 % of the cloud, and wrongly moves 11 % of the smoke.
+  - Edge check: no pile-up at the swath edges. Track 09 is 24 % VEIL, tracks 02/18 are 1-2 %.
+- **Rejected along the way:** lower thin-smoke cuts.
+
+  | thin-smoke cut | CPL even | CPL odd | note |
+  |---|---|---|---|
+  | 0.045 (kept) | 66.4 | 61.4 | |
+  | 0.03 | 64.9 | 59.5 | failed the CPL-clear guardrail |
+  | 0.025 | 62.0 | 55.4 | |
+
+  The lidar does not support calling more faint haze smoke.
+
+## Instrument loop result (2026-12-04, 15 rounds, `out/instloop/log.jsonl`)
+
+| round | change | CPL even | CPL odd (hidden) | decision |
+|---|---|---|---|---|
+| 0 | shipped settings | 65.7 | 60.8 | baseline |
+| 1 | no clicks in training | 66.4 | 61.4 | ACCEPT |
+| 5 | thin-cloud rule, r1.876 > 0.018 | 76.5 | 72.1 | REJECT: GOES smoke found 98.5 -> 93.6 (limit -2) |
+| 6 | thin-cloud rule, r1.876 > 0.022 | **73.3** | **67.1** | **ACCEPT** |
+| 2, 7-10, 13-15 | model settings, stricter 5.26 µm cut, patch size, land gap | 72.9-73.3 | 67.1-68.7 | ties, rejected |
+| 11 | clicks back in | 72.9 | 67.6 | rejected (clicks do not help) |
+| 12 | rule off again | 66.4 | 61.4 | rejected (guardrail: VEIL collapses) |
+
+- **Champion vs the shipped model, by CPL class (even / odd):**
+
+  | CPL class | shipped | champion |
+  |---|---|---|
+  | cloud | 29 / 25 | 56 / 45 |
+  | aerosol | 73 / 69 | 67 / 69 |
+  | clear | 97 / 90 | 97 / 88 |
+
+- **GOES with the champion:**
+  - smoke found 96.7 % (98.5 % before);
+  - clear but GOES smoke 0.2 %;
+  - cloud confirmed 83 %.
+- **Knob tuning has stalled:** 8 rounds tied at about 73.3. Further gains need new physics or new referee data, not compute.
+- **Visible flaw:** a few VEIL specks over dark ground at the left swath edge of tracks 05 and 09 (`out/instloop/iter06_vs_iter01.png`).
+- **Shipped (Hades: "whatever best"):**
+  - `selflearn` defaults are now W_CLICK = 0 and TEACH veil2_on = 1, veil2_r188 = 0.022;
+  - retrained, then out/final and the GeoTIFFs were regenerated;
+  - backups in `out/final_pre_instloop`, `out/selflearn_pre_instloop` and `out/geotiff_pre_instloop`.
