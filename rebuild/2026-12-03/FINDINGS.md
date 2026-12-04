@@ -142,3 +142,24 @@ The official v0 fire rasters cannot be used because their grid's georeference is
 - Sunlit cold cloud tops reach ~336 K at 3.9 µm; the BT11 > 285 K test excludes them. Overlap with cold tops: 05 → 1 px, 13 → 66, 18 → 0. On 09, 714 px at the column base are the fire front seen through the thin column edge.
 - Fire overrides every class in `out/final` (code 1). Held-out shares: 05 0.64 %, 09 0.79 %, 13 0.68 %, 18 0.63 %.
 - Column connectivity still uses the original BT11 > 320 K hot seed, so the accepted column outlines are unchanged.
+
+## "Finish it all" batch (Hades, 2026-12-03, evening)
+- **WATER is back.** The handoff v3 water rule was ported as `selflearn.water_mask`. Its tests: NDWI >= 0; 0.87 um <= 0.09; 2.2 um <= 0.035; 1.6 um <= 0.07; at least 14 K cooler than the local land; area >= 30 px. It finds one lake at 45.54 N, 113.62 W, about 100 px on each of tracks 02-08. The same body on every pass suggests a real lake and not noise.
+  - Without a constraint, the model put water on tracks 13 and 18 (0.1-0.5 %), probably in shadow or burn scar. WATER is now allowed only within 3 px of a physics-confirmed body (`predict(..., b)`).
+  - The track 09 pass of the lake (69 physics px) was not kept by the model. This is a known gap.
+- **VEIL teacher.**
+  - Widening the thresholds (BTD 1.5, 1.93 um 0.016, 279-291 K) was tried and **reverted**. It sprayed veil speckle through the southern smoke, and track 09 low-confidence pixels rose from 1.4 to 4.2 %.
+  - What was kept:
+    - Erosion of 1 px (not 2) for VEIL and WATER, so the teacher keeps more of them.
+    - `despeckle`: veil blobs under 25 px take their second-best class.
+  - Held-out veil is now 2.8 / 4.0 / 3.9 / 0.1 % on tracks 05 / 09 / 13 / 18.
+- **GeoTIFFs.** `code/write_geotiff.py` writes `out/geotiff/tNN_classes.tif` (uint8, colour table) and `tNN_conf.tif` for all 19 tracks.
+  - Grid: EPSG:4326, about 33 m cells, nearest neighbour.
+  - Cells more than 1.5 swath pixels from data are nodata.
+  - `index.json` holds bounds and per-class pixel counts.
+- **Click tool, so the model can finally be scored.** Run `code/make_click_tool.py`, then open `out/clicktool/index.html`.
+  - It has three views (true colour, SWIR false colour, 11 um thermal) and 9 classes.
+  - It is **blind**: the model output is never shown.
+  - Clicks are stored in raw swath (line, px), which is the model's own grid, so there is no georeference problem.
+  - `code/score_clicks.py <export.json>` adds lat/lon and reports exact and within-1px agreement, per-class scores and a confusion table.
+  - **No score exists yet. It needs Hades's clicks.**

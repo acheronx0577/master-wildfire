@@ -12,8 +12,9 @@ A per-pixel model that learns from **physics, not hand labels**:
    - SMOKE, thick: 0.65/2.16 µm > 1.6 and blue/red < 1.25.
    - SMOKE, thin: blue excess over a per-track clear-land baseline (dark-target idea) > 0.045, with view-angle correction.
    - LAND: 0.65/2.16 µm < 1.35, blue/red > 1.3, blue excess < 0.02.
+   - WATER: the handoff v3 lake rule (dark NIR/SWIR, NDWI ≥ 0, ≥ 14 K cooler than local land, ≥ 30 px). It finds one lake, at 45.54 N 113.62 W.
 2. **Student.** Gradient boosting on 68 features per pixel: 50 bands as reflectance or brightness temperature, ratios, blue excess, and 5×5 / 15×15 texture.
-3. **Physics gate.** The model may only call TOP or VEIL where the pixel is cold or shows a water signal.
+3. **Physics gate.** The model may only call TOP or VEIL where the pixel is cold or shows a water signal. WATER is allowed only within 3 px of a physics-confirmed water body. Veil specks under 25 px are removed.
 4. **Hades's rule.** A TOP connected to fire becomes COLUMN SMOKE; a detached TOP becomes CLOUD.
 5. **Interim FIRE** (`fire_mask`, modelled on MODIS): BT3.9 > 360 K, or BT11 > 320 K, or a contextual hot pixel (BT3.9 > 330 K, BT3.9 − BT11 > 25 K, BT11 > 285 K, more than 15 K above its 15×15 median). Fire overrides every other class.
 
@@ -31,19 +32,27 @@ Held-out tracks 05, 09, 13 and 18 were never trained on. Share of each track (%)
 
 | track | fire (interim) | column smoke | detached cloud | veil | smoke | land |
 |---|---|---|---|---|---|---|
-| 05 | 0.6 | 2.7 | 5.6 | 3.1 | 43.7 | 44.3 |
-| 09 | 0.8 | 2.8 | 2.2 | 4.8 | 44.4 | 45.1 |
-| 13 | 0.7 | 1.3 | 2.8 | 5.0 | 56.4 | 33.8 |
-| 18 | 0.6 | 0.0 | 0.4 | 0.2 | 76.1 | 22.7 |
+| 05 | 0.6 | 2.7 | 5.7 | 2.8 | 44.2 | 44.0 |
+| 09 | 0.8 | 2.8 | 2.6 | 4.0 | 44.8 | 45.0 |
+| 13 | 0.7 | 1.3 | 3.1 | 3.9 | 58.0 | 33.1 |
+| 18 | 0.6 | 0.0 | 0.4 | 0.1 | 77.2 | 21.6 |
 
-All 19 tracks are in `results/flight_summary.json`. Low-confidence pixels are 0.3–1.4 % per track.
+Water is about 100 px per track on tracks 02–08 (under 0.01 %).
+
+All 19 tracks are in `results/flight_summary.json`. Low-confidence pixels are 0.5–3.1 % per track.
 
 Key negative result: even with perfect naming, SIT-FUSE clusters cannot draw the cloud edges. The best possible IoU against the 11 µm cold mask is 0.36 for parent clusters and 0.55 for fine clusters (`results/sitfuse_cluster_oracle_t09.json`).
 
+## Outputs
+- `out/final/tNN_classes.npz`: raw swath grid.
+- `out/geotiff/tNN_classes.tif` and `tNN_conf.tif`: EPSG:4326, about 33 m, nearest neighbour, made by `code/write_geotiff.py`.
+- `out/clicktool/index.html`: a blind click labeller on the swath grid (`code/make_click_tool.py`). Score with `code/score_clicks.py <export.json>`.
+
 ## Known gaps
-- No WATER class: the rule found 1 pixel across 15 tracks.
-- VEIL has few teacher pixels and is the weakest class.
-- Hades's 52 clicks are on the old class4 grid, whose georeference is lost, so they cannot be scored. A lat/lon click tool (`code/make_labeler.py`) is parked.
+- **There is no accuracy score yet.** Agreement with the physics teacher (99.9 %) is not accuracy. A real score needs Hades's clicks from the click tool.
+- VEIL is still the weakest class. Widening its teacher added speckle and was reverted.
+- The lake on track 09 is missed: physics finds 69 px, the model keeps 0.
+- Hades's 52 old clicks are on the class4 grid, whose georeference is lost, so they cannot be scored.
 - B31 (3.9 µm) is clipped at 299.92 K on 24 % of track 09, so it is not used for edges.
 
 ## Reproduce
@@ -55,5 +64,8 @@ Inputs are public, and their hashes are in `repo/manifests/`:
 python -m venv venv && venv\Scripts\pip install -r requirements.lock.txt
 venv\Scripts\python -I code\selflearn.py        # trains on 15 tracks (~2 min CPU), writes out/selflearn/
 venv\Scripts\python -I code\predict_all.py      # maps all 19 tracks to out/final/
+venv\Scripts\python -I code\write_geotiff.py     # out/geotiff/
+venv\Scripts\python -I code\make_click_tool.py   # out/clicktool/index.html (serve the folder, e.g. python -m http.server)
+venv\Scripts\python -I code\score_clicks.py labels\<clicks>.json
 ```
 `SHA256SUMS` covers the local checkpoint, including the class maps, which are not in git.
