@@ -196,3 +196,28 @@ The official v0 fire rasters cannot be used because their grid's georeference is
   | SMOKE | 88 % |
   | COLUMN_SMOKE | 92 % (11/12; 1 called veil) |
   | THIN_SMOKE | 59 % (16 called land, still unfixed: the haze A/B decision is open) |
+
+## Option A: Hades's clicks used as training labels (Hades, 2026-12-04)
+- Clicks enter training as weighted samples: a 3x3 patch around each click, **W_CLICK = 100**, mapped THIN_SMOKE/SMOKE -> SMOKE and COLUMN_SMOKE -> TOP (the column rule then makes it column).
+- **Clicks alone did not generalise.** In a line split (train on clicks above line 950, test on the 40 clicks below it), thin smoke went 9/15 before -> 10/15 (W 20) -> 9/15 (W 100) -> 10/15 (W 500).
+  - Cause: the physics teacher labels thousands of look-alike pixels near plumes as LAND, which contradicts the clicks.
+- **Fix 1: LAND_PLUME_GAP = 30.** The teacher no longer labels LAND within 30 px of physics smoke or top.
+  - Gap + clicks (W 100): **12/15** thin smoke on the unseen clicks.
+  - Gap alone: 10/15.
+  - SMOKE 12/13 and COLUMN 11/12 were unchanged.
+- **Fix 2: plume guard (PLUME_REACH_PX = 100).**
+  - Problem: trained on all clicks, the model turned 12.3 % of track 01 to smoke, including the bright clear valley in the north (lines 0-500). It had learned "bright ground = haze".
+  - Rule: SMOKE more than 100 px from physics plume (holes filled) **and** with no smoke signal of its own (blue excess < 0.045 and 0.65/2.16 um < 1.6) takes its second-best class.
+  - All thin-smoke clicks are within 97 px of the plume.
+  - A first version without the signal test turned a smoke patch inside the track 13 plume into land. The patch was unlabelled because its 1.93 um value is 0.020. That version was fixed.
+- **Result** (`out/final/clicks_change_map.png`, compared with the pre-click maps):
+
+  | track | land -> smoke | smoke -> land | note |
+  |---|---|---|---|
+  | 01 | 5.9 % | 0 % | |
+  | 09 | 1.4 % | 0 % | held out |
+  | 13 | 2.3 % | 0 % | held out; plume edges plus some speckle on bright ground at the top left, unverified |
+  | 18 | 2.3 % | 0 % | held out |
+
+- **The 98.5 % click agreement now means nothing:** all 67 clicks are training data. A real score needs clicks on tracks 05/09/13/18. The honest number so far is the line-split check: 12/15 thin, 12/13 smoke, 11/12 column, on unseen clicks of an in-sample track.
+- Pre-click maps are kept in `out/final_pre_clicks/` and `out/selflearn_pre_clicks/`.
