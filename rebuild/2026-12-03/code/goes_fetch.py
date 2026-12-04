@@ -10,7 +10,7 @@ import datetime as dt, json, os, re, sys, urllib.request, xml.etree.ElementTree 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUCKET = "https://noaa-goes18.s3.amazonaws.com"
-PRODUCTS = ["ABI-L2-ADPC", "ABI-L2-ACMC", "ABI-L2-FDCC"]
+PRODUCTS = ["ABI-L2-ADPC", "ABI-L2-ACMC", "ABI-L2-FDCC"] + (sys.argv[1:] if __name__ == "__main__" else [])   # extra: e.g. ABI-L2-ACHAC (cloud-top height, 2026-12-04)
 OUT = os.path.join(ROOT, "data", "goes18")
 NS = "{http://s3.amazonaws.com/doc/2006-03-01/}"
 _cache = {}
@@ -35,9 +35,10 @@ def nearest(prod, t):
 if __name__ == "__main__":
     tt = json.load(open(os.path.join(ROOT, "out", "track_times.json"), encoding="utf-8"))
     p = lambda s: dt.datetime.strptime(s, "%Y%m%d %H%M%S").replace(tzinfo=dt.timezone.utc)
-    got = {}
+    fj = os.path.join(OUT, "fetched.json")
+    got = json.load(open(fj, encoding="utf-8")) if os.path.exists(fj) else {}
     for t, (b, e) in sorted(tt.items()):
-        mid = p(b) + (p(e) - p(b)) / 2; got[t] = {"mid": mid.isoformat()}
+        mid = p(b) + (p(e) - p(b)) / 2; got.setdefault(t, {})["mid"] = mid.isoformat()
         for prod in PRODUCTS:
             key, size = nearest(prod, mid); d = os.path.join(OUT, prod); os.makedirs(d, exist_ok=True)
             fn = os.path.join(d, os.path.basename(key))

@@ -201,6 +201,28 @@ E = [
  "on the steering passes (73.3 -> 73.5 %, below the 0.5-point bar), but lifted the hidden passes 67.1 -> 70.1 %. A looser "
  "version took too much smoke (GOES check failed).",
  "Rule kept: the hidden passes never decide. Champion unchanged; fusion stays available, switched off.", []),
+("2026-12-04 ~15:00", "Left-edge thin-cloud specks: real cloud",
+ "The VEIL specks at the left edge of tracks 05 and 09 were checked against the 1.88 µm band and the 5.26 µm depression. "
+ "They sit where both signals say thin high cloud, so they are real cloud, not an edge artefact.",
+ "No change: the specks stay.", []),
+("2026-12-04 ~15:30", "Lidar faint-layer filter (1064 nm)",
+ "The lidar sees layers too faint for any passive imager. Backscatter strength was read from the public CPL 1064 nm "
+ "quicklook. Leaving out top layers weaker than 0.003 /sr/km: overall 64.9 -> 73.6 %, smoke on top 67.9 -> 85.2 %, "
+ "balanced 69.9 -> 76.2 %. Thin cloud stays at 52 %: those misses are genuine.",
+ "Many apparent misses are invisible to MASTER; the real gap is thin cloud.",
+ [("disk:out/cpl/strength.png", "Agreement per lidar class as faint top layers are left out.")]),
+("2026-12-04 ~16:00", "Third referee: GOES-18 cloud-top height (ACHA)",
+ "ACHA was never used for tuning. With a parallax correction for 7.5 km cloud tops: GOES high cloud called cloud by the "
+ "model went 17 -> 32 of 63 pixels (27 -> 51 %) with the thin-cloud rule, and 0 of 142 no-cloud pixels were called cloud. "
+ "Fusion scored 33 of 63: one pixel, a tie.",
+ "The thin-cloud rule is independently confirmed. Fusion is undecidable and stays off.", []),
+("2026-12-04 ~16:30", "Fire check against GOES-18",
+ "87.7 % of GOES fire pixels have MASTER fire within one ABI pixel. The rest are GOES detections kept by its time filter, "
+ "with no MASTER heat under them.",
+ "Fire mask is consistent with GOES.", []),
+("2026-12-04 ~22:15", "AGU slide deck",
+ "A 12-slide deck built from this record: the problem, the referees, the results, the SIT-FUSE comparison, the negatives.",
+ "", []),
 ]
 
 STATE = [
@@ -211,8 +233,9 @@ STATE = [
  "09: 2.7 / 1.9 / 20.0 / 31.8 / 43.6. 13: 1.5 / 2.7 / 15.4 / 49.1 / 31.4. 18: 0.1 / 0.3 / 0.4 / 80.0 / 19.2."),
 ("Honest score so far", "Lidar (CPL) hidden passes: 67 % (was 61 %); thin cloud 45 %, smoke 69 %, clear 88 %. "
  "GOES-18: finds 96.7 % of GOES smoke; 0.2 % of clear calls are GOES smoke. Knob tuning has stalled at this level."),
-("Open", "VEIL specks at the left edge of tracks 05/09. Lidar 1064 nm backscatter filter (thin layers MASTER cannot see). "
- "The one-time 26-691-00 run (needs Hades's go). Repo visibility. Merging PRs #1/#2 (Hades only)."),
+("Checks done", "Left-edge specks are real cloud. Faint-layer filter: 74 % overall, 85 % smoke. ACHA confirms the "
+ "thin-cloud rule (27 -> 51 %, no false alarms). Fire: 87.7 % of GOES fire within one ABI pixel."),
+("Open", "Thin-cloud misses (52 %) need new information. The one-time 26-691-00 run (needs Hades's go). Repo visibility. Merging PRs #1/#2 (Hades only)."),
 ]
 
 def md():
