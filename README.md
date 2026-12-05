@@ -96,6 +96,16 @@ Set `selflearn.V2["column_per_pixel"] = 0` to reproduce the per-body v2 maps; al
 
 The SIT-FUSE comparison used `nlahaye/SIT_FUSE@e961d28` with the FIREX-AQ 2019 weights `njlahaye/FIREX_AQ_2019_Fire_Smoke@da6b863` (hashes in `manifests/model_assets.json`).
 
+## Run the app
+Local web UI — Oreana / Codegrid styling via FastAPI + static frontend (wraps `code/run_flight.py`; CPU-only):
+
+```
+pip install -r requirements.txt
+python app.py
+```
+
+Open the URL printed in the terminal. Point it at `l1b/` (or upload a `MASTERL1B_*.hdf`), with `out/selflearn/model.pkl` present (`python -I code/selflearn.py` trains it first). `./master-app` is the same entry point.
+
 ## History
 The repo used to hold the earlier SIT-FUSE work: GPU inference on all 19 tracks, the provisional four-layer map, the v4/v5 SIT-FUSE heads, the 3 December handoff package, Vast.ai run logs and the environment locks. It was removed from the main branch on 5 December 2026 to keep the repo to the current model. Nothing is lost:
 
