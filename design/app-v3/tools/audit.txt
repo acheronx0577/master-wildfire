@@ -1,0 +1,633 @@
+MASTER v3 — verification summary (for the full run log see audit-run.txt; measured evidence in evidence.txt)
+
+MASTER v3 audit — run 12/5/2026, 3:50:04 AM PT
+Cases: 45 state/viewport combos. Text blocks measured: 952. Controls checked: 280. Focus stops: 61.
+Worst text contrast anywhere: 6.58:1 (min over 4x4-px blocks of the real background behind each text box, text hidden).
+FAILS: 0
+
+Checks per case: page scroll (wide = none), sideways scroll, nested scroll areas, dock covering content, skip link hidden until focused,
+main action topmost + on screen, text contrast (worst 4x4 block behind each text box, text hidden), clipping / offscreen / top<0, truncation, tap targets >= 44x44, overlaps; focus walks with ring check.
+Viewports: 1440x900, 1280x800, 1920x1080, 640x400 (=1280x800 at 200% zoom), 390x844, 320x568, 768x1024.
+
+== Cerberus Report.md points 1-9 -> fix -> evidence ==
+## Cerberus test (Report.md) — the 9 points and how v3 solves them
+| # | Problem | Fix in v3 | Evidence |
+|---|---|---|---|
+| 1 | Cover-crop showed 22%, fire out of frame | Results open at "Whole track": the whole north-up strip fits the stage (zoom to look closer, minimap when zoomed). The default split (30%) puts the divider inside the fire band. | 100.0% of the track inside the stage at 1440, 1280, 1920, 640×400, 390, 320. Fire band x 302–533 of 1440; phone y 270–433 of an 844 first screen. `shots/results-*.png`, `verification/evidence.txt` |
+| 2 | Upload vs sample unclear | Source switch in one panel. "Using" tag, "Using: your file · Change" in the nav, "Classify your file" button. One tap back to the sample. | `shots/extra-own-data-your-file-1440x900.png`, `extra-idle-your-file-1440x900.png`. Evidence: switch back → nav reads "Use your own data", focus returns to the link |
+| 3 | Run hidden at some sizes / zoom | Wide: the hero button. Compact: a fixed dock. No nested scroll anywhere. | Button topmost and fully on screen at 640×400 (=1280×800 @200%) [20,332,600,56], 390 [20,776,350,56], 320 [20,500,280,56], 1440, 1280. Audit: nested scroll areas = none in all 45 cases |
+| 4 | Phone swipe stuck on slider | `touch-action: pan-y` on the stage, `none` only on the handle. Drag starts only from the handle. | Measured: stage pan-y, handle none; a scroll over the map moves the page 0 → 400 px |
+| 5 | Slider not keyboard-accessible | Handle is `role=slider` with value text, arrows, Shift, PageUp/Down, Home/End, and the off-white ring. | 30 → 32 → 42 → 0 → 100. Text "30% True colour, 70% Labels". Ring `#080808 3px + #fdfdf9 5px` |
+| 6 | Fake 30 s ETA | Real stages from `app_pipeline.tick` (Loading model 0.05 · Reading 0.15 · Building features 0.35 · Predict 0.55 · Done 1.0), shown in plain words. Then track x/y, then elapsed time. Times quoted from the report: 25–31 s per track, 620 s for all. | `shots/running-1440x900.png`, `extra-running-390x844.png` |
+| 7 | No plain summary, no caveat, no orientation | "45.3% of this 104 km strip is smoke. Fire covers 0.6%, in the western third." + the README caveat. Map frame shows "↑ N", a 10 km bar and the flight direction. | 10 km = 135.4 px at 1440 (10,000 m ÷ 34.56 m × scale). `shots/results-1440x900.png` |
+| 8 | Jargon on screen | L1B, swath, granule, model.pkl and device appear nowhere. The settings panel uses plain words ("map maker", "this computer's processor"). | Scan of visible text in 8 states: none of those words. Only file-format tags (PNG, GeoTIFF, NPZ) in the Download menu |
+| 9 | No friendly errors | Two error screens with a clear next step. | `shots/error-bad-file-1440x900.png`, `shots/error-no-model-1440x900.png` |
+
+The report's other items (refresh/back, model training) are out of design scope.
+
+
+== Layers ==
+## Layers: switcher, any-two compare, linked 4-up
+Left ▾ opens menu=true, focus on "True colour"
+  True colour — What your eye would see from the plane.
+  Infrared — Sees through thin smoke. Cloud stays white, plants look green.
+  Heat — Ground temperature. Cold cloud tops look dark, hot ground bright.
+  Labels — What the app decided for each pixel.
+keyboard ↓ + Enter: left=ir, right=labels, handle reads "INFRARED ‹ › LABELS", focus back on #pickL
+key 3 -> right side = heat
+All four, zoom 400%: every tile has the same transform:
+  true translate3d(-674.92px, -541.943px, 0px) scale(0.932468)
+  ir translate3d(-674.92px, -541.943px, 0px) scale(0.932468)
+  heat translate3d(-674.92px, -541.943px, 0px) scale(0.932468)
+  labels translate3d(-674.92px, -541.943px, 0px) scale(0.932468)
+linked viewport: yes (identical)
+
+== Measured evidence (verification/evidence.txt) ==
+MASTER v3 measured evidence — 12/5/2026, 3:51:35 AM PT
+
+## 1. Whole track, fire in frame (results, zoom = whole track)
+1440x900: track area inside the stage 100.0% · drawn 1440x552 (aspect 2.610; ground grid 3080x1180 = 2.610) · fire band at x 302–533 of 1440
+1280x800: track area inside the stage 100.0% · drawn 1280x490 (aspect 2.610; ground grid 3080x1180 = 2.610) · fire band at x 269–474 of 1280
+1920x1080: track area inside the stage 100.0% · drawn 1920x736 (aspect 2.610; ground grid 3080x1180 = 2.610) · fire band at x 403–710 of 1920
+640x400: track area inside the stage 100.0% · drawn 639x245 (aspect 2.610; ground grid 3080x1180 = 2.610) · fire band at x 135–237 of 640
+390x844: track area inside the stage 100.0% · drawn 390x1018 (aspect 0.383; ground grid 3080x1180 = 2.610, rotated 1180x3080 = 0.383) · fire band at page y 270–433 (first screen is 0–844)
+320x568: track area inside the stage 100.0% · drawn 320x835 (aspect 0.383; ground grid 3080x1180 = 2.610, rotated 1180x3080 = 0.383) · fire band at page y 231–365 (first screen is 0–568)
+
+## 2. Sample vs your file
+source=file: nav link reads "USING: YOUR FILE · CHANGE", button reads "Classify your file ABOUT 30 S"
+after "Sand Creek sample" + Close: source=sample, nav reads "USE YOUR OWN DATA", focus back on #ownDataBtn
+
+## 3. Main action always on screen, no nested scroll (see audit-run.txt "main action" lines)
+640x400 (=1280x800 at 200%): Classify button at [20,332,600,56] topmost=true
+390x844: Classify button at [20,776,350,56] topmost=true
+320x568: Classify button at [20,500,280,56] topmost=true
+1440x900: Classify button at [965,352,438,56] topmost=true
+1280x800: Classify button at [858,322,389,56] topmost=true
+
+## 4-5. Phone swipe + keyboard slider
+390: stage touch-action=pan-y, handle touch-action=none, handle role=slider
+vertical scroll over the map moves the page: scrollY 0 -> 400
+keys on the handle: start 30 "30% True colour, 70% Labels" · → 32 "32% True colour, 68% Labels" · Shift+→ 42 "42% True colour, 58% Labels" · Home 0 "0% True colour, 100% Labels" · End 100 "100% True colour, 0% Labels"
+focus ring: rgb(8, 8, 8) 0px 0px 0px 3px, rgb(253, 253, 249) 0px 0px 0px 5px
+
+## 6. Honest progress
+stages on screen: [done] Getting the map maker ready | [done] Reading the flight file | [done] Measuring every pixel | [now] Labelling every pixel | Saving your maps
+text: TIME SO FAR 0:14 STAGE 4 OF 5 · TRACK 1 OF 1 Getting the map maker ready Reading the flight file Measuring every pixel Labelling every pixel Saving your maps One track usually takes about half a minut
+
+## 7. Plain summary, accuracy, orientation, scale
+summary: 45.3% of this 104 km strip is smoke. Fire covers 0.6%, in the western third.
+caveat: How sure? On flights it never saw, it matched NASA’s laser check 68% of the time — 45% for thin cloud. This track was used to teach it.
+orientation: North is up; FLEW WEST → EAST; 10 km bar = 135.4px (10 000 m / 34.56 m per map px × display scale)
+
+## 8. Jargon on screen (outside the "Use your own data" panel)
+idle: none
+running: none
+done: none
+error-file&source=file: none
+error-model: none
+done&menu=download: npz
+done&menu=layers: none
+done&view=grid: none
+
+## Layers: switcher, any-two compare, linked 4-up
+Left ▾ opens menu=true, focus on "True colour"
+  True colour — What your eye would see from the plane.
+  Infrared — Sees through thin smoke. Cloud stays white, plants look green.
+  Heat — Ground temperature. Cold cloud tops look dark, hot ground bright.
+  Labels — What the app decided for each pixel.
+keyboard ↓ + Enter: left=ir, right=labels, handle reads "INFRARED ‹ › LABELS", focus back on #pickL
+key 3 -> right side = heat
+All four, zoom 400%: every tile has the same transform:
+  true translate3d(-674.92px, -541.943px, 0px) scale(0.932468)
+  ir translate3d(-674.92px, -541.943px, 0px) scale(0.932468)
+  heat translate3d(-674.92px, -541.943px, 0px) scale(0.932468)
+  labels translate3d(-674.92px, -541.943px, 0px) scale(0.932468)
+linked viewport: yes (identical)
+
+== Full audit log ==
+MASTER v3 audit — run 12/5/2026, 3:50:04 AM PT
+Cases: 45 state/viewport combos. Text blocks measured: 952. Controls checked: 280. Focus stops: 61.
+Worst text contrast anywhere: 6.58:1 (min over 4x4-px blocks of the real background behind each text box, text hidden).
+FAILS: 0
+
+## 1440x900 idle
+layout: one screen; scrollHeight 900/900, scrollWidth 1440/1440 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+[top] main action .hero .cta-run on top + fully on screen [965,352,438,56] -> OK
+controls: 3, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 6.81:1 at "reveal:Where does the smoke end and"
+
+## 1440x900 running
+layout: one screen; scrollHeight 900/900, scrollWidth 1440/1440 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+controls: 2, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.79:1 at "LI:Saving your maps"
+
+## 1440x900 done
+layout: one screen; scrollHeight 900/900, scrollWidth 1440/1440 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn on top + fully on screen [1081,747,322,56] -> OK
+controls: 10, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.97:1 at "g-sub:Haze 44.8 · Column 0.5"
+
+## 1440x900 error-file&source=file
+layout: one screen; scrollHeight 900/900, scrollWidth 1440/1440 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+controls: 4, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.07:1 at "err-h:We can’t read that file."
+
+## 1440x900 error-model
+layout: one screen; scrollHeight 900/900, scrollWidth 1440/1440 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+controls: 4, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 9.80:1 at "err-h:The map maker isn’t set up o"
+
+## 1440x900 done&menu=download
+layout: one screen; scrollHeight 900/900, scrollWidth 1440/1440 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+controls: 15, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.18:1 at "mono-sm:PNG"
+
+## 1440x900 done&zoom=4
+layout: one screen; scrollHeight 900/900, scrollWidth 1440/1440 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn on top + fully on screen [1081,747,322,56] -> OK
+controls: 11, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.97:1 at "g-sub:Haze 44.8 · Column 0.5"
+
+## 1440x900 idle&source=file
+layout: one screen; scrollHeight 900/900, scrollWidth 1440/1440 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+[top] main action .hero .cta-run on top + fully on screen [965,326,438,56] -> OK
+controls: 3, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 6.81:1 at "reveal:Where does the smoke end and"
+
+## 1440x900 idle&panel=data
+layout: one screen; scrollHeight 900/900, scrollWidth 1440/1440 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+controls: 6, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 10.72:1 at "own-big opt-file:Your own file UsingNASA MAST"
+
+## 1440x900 idle&panel=data&source=file
+layout: one screen; scrollHeight 900/900, scrollWidth 1440/1440 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+controls: 5, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 10.72:1 at "own-big opt-sample:Sand Creek sample Using"
+
+## 1440x900 done&menu=layers
+layout: one screen; scrollHeight 900/900, scrollWidth 1440/1440 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+controls: 14, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 9.68:1 at "vname:Labels"
+
+## 1440x900 done&left=ir&right=labels
+layout: one screen; scrollHeight 900/900, scrollWidth 1440/1440 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn on top + fully on screen [1081,747,322,56] -> OK
+controls: 10, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.97:1 at "g-sub:Haze 44.8 · Column 0.5"
+
+## 1440x900 done&view=grid
+layout: one screen; scrollHeight 900/900, scrollWidth 1440/1440 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn on top + fully on screen [1081,747,322,56] -> OK
+controls: 7, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.97:1 at "g-sub:Haze 44.8 · Column 0.5"
+
+## 1440x900 done&view=grid&zoom=4
+layout: one screen; scrollHeight 900/900, scrollWidth 1440/1440 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn on top + fully on screen [1081,747,322,56] -> OK
+controls: 8, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.23:1 at "mono-sm:Heat"
+
+## 1280x800 idle
+layout: one screen; scrollHeight 800/800, scrollWidth 1280/1280 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+[top] main action .hero .cta-run on top + fully on screen [858,322,389,56] -> OK
+controls: 3, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 6.81:1 at "reveal:Where does the smoke end and"
+
+## 1280x800 running
+layout: one screen; scrollHeight 800/800, scrollWidth 1280/1280 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+controls: 2, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.80:1 at "LI:Saving your maps"
+
+## 1280x800 done
+layout: one screen; scrollHeight 800/800, scrollWidth 1280/1280 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn on top + fully on screen [961,656,286,56] -> OK
+controls: 10, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.97:1 at "g-sub:Haze 44.8 · Column 0.5"
+
+## 1280x800 done&menu=layers
+layout: one screen; scrollHeight 800/800, scrollWidth 1280/1280 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+controls: 14, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 9.68:1 at "vname:Labels"
+
+## 1280x800 done&view=grid
+layout: one screen; scrollHeight 800/800, scrollWidth 1280/1280 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn on top + fully on screen [961,656,286,56] -> OK
+controls: 7, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.97:1 at "g-sub:Haze 44.8 · Column 0.5"
+
+## 1280x800 error-file&source=file
+layout: one screen; scrollHeight 800/800, scrollWidth 1280/1280 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+controls: 4, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 10.97:1 at "err-h:We can’t read that file."
+
+## 1280x800 error-model
+layout: one screen; scrollHeight 800/800, scrollWidth 1280/1280 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+controls: 4, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 9.58:1 at "err-h:The map maker isn’t set up o"
+
+## 1920x1080 idle
+layout: one screen; scrollHeight 1080/1080, scrollWidth 1920/1920 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+[top] main action .hero .cta-run on top + fully on screen [1287,398,586,56] -> OK
+controls: 3, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 6.58:1 at "reveal:Where does the smoke end and"
+
+## 1920x1080 running
+layout: one screen; scrollHeight 1080/1080, scrollWidth 1920/1920 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+controls: 2, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.77:1 at "LI:Saving your maps"
+
+## 1920x1080 done
+layout: one screen; scrollHeight 1080/1080, scrollWidth 1920/1920 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn on top + fully on screen [1442,906,431,56] -> OK
+controls: 10, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.97:1 at "g-sub:Haze 44.8 · Column 0.5"
+
+## 1920x1080 done&view=grid
+layout: one screen; scrollHeight 1080/1080, scrollWidth 1920/1920 -> OK
+nested scroll areas: none
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn on top + fully on screen [1442,906,431,56] -> OK
+controls: 7, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.97:1 at "g-sub:Haze 44.8 · Column 0.5"
+
+## 640x400 idle  (= 1280x800 at 200% zoom)
+layout: flow page + fixed dock; scrollHeight 574/400, scrollWidth 640/640 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 81 >= dock 81 -> OK
+skip link hidden until focused: bottom -31 -> OK
+[top] main action .dock .cta-run on top + fully on screen [20,332,600,56] -> OK
+controls: 3, all >= 44x44: yes
+[top] overlaps: none
+[bottom] main action .dock .cta-run on top + fully on screen [20,332,600,56] -> OK
+[bottom] overlaps: none
+worst text contrast: 12.49:1 at "brand-word:Smoke & Fire Map"
+
+## 640x400 running  (= 1280x800 at 200% zoom)
+layout: flow page + fixed dock; scrollHeight 604/400, scrollWidth 640/640 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 0 >= dock 0 -> OK
+skip link hidden until focused: bottom -31 -> OK
+controls: 2, all >= 44x44: yes
+[top] overlaps: none
+[bottom] overlaps: none
+worst text contrast: 99.00:1 at ""
+
+## 640x400 done  (= 1280x800 at 200% zoom)
+layout: flow page + fixed dock; scrollHeight 910/400, scrollWidth 640/640 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 81 >= dock 81 -> OK
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn2 on top + fully on screen [20,332,600,56] -> OK
+controls: 8, all >= 44x44: yes
+[top] overlaps: none
+[bottom] main action #dlBtn2 on top + fully on screen [20,332,600,56] -> OK
+[bottom] overlaps: none
+worst text contrast: 11.97:1 at "g-sub:Haze 44.8 · Column 0.5"
+
+## 640x400 done&view=grid  (= 1280x800 at 200% zoom)
+layout: flow page + fixed dock; scrollHeight 851/400, scrollWidth 640/640 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 81 >= dock 81 -> OK
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn2 on top + fully on screen [20,332,600,56] -> OK
+controls: 5, all >= 44x44: yes
+[top] overlaps: none
+[bottom] main action #dlBtn2 on top + fully on screen [20,332,600,56] -> OK
+[bottom] overlaps: none
+worst text contrast: 11.07:1 at "mono-sm:Heat"
+
+## 640x400 error-model  (= 1280x800 at 200% zoom)
+layout: flow page + fixed dock; scrollHeight 519/400, scrollWidth 640/640 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 0 >= dock 0 -> OK
+skip link hidden until focused: bottom -31 -> OK
+controls: 4, all >= 44x44: yes
+[top] overlaps: none
+[bottom] overlaps: none
+worst text contrast: 99.00:1 at ""
+
+## 390x844 idle
+layout: flow page + fixed dock; scrollHeight 844/844, scrollWidth 390/390 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 81 >= dock 81 -> OK
+skip link hidden until focused: bottom -31 -> OK
+[top] main action .dock .cta-run on top + fully on screen [20,776,350,56] -> OK
+controls: 3, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 12.49:1 at "brand-word:Smoke & Fire Map"
+
+## 390x844 running
+layout: flow page + fixed dock; scrollHeight 844/844, scrollWidth 390/390 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 0 >= dock 0 -> OK
+skip link hidden until focused: bottom -31 -> OK
+controls: 2, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 99.00:1 at ""
+
+## 390x844 done
+layout: flow page + fixed dock; scrollHeight 1686/844, scrollWidth 390/390 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 81 >= dock 81 -> OK
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn2 on top + fully on screen [20,776,350,56] -> OK
+controls: 8, all >= 44x44: yes
+[top] overlaps: none
+[bottom] main action #dlBtn2 on top + fully on screen [20,776,350,56] -> OK
+[bottom] overlaps: none
+worst text contrast: 11.18:1 at "vname:True colour"
+
+## 390x844 done&menu=download
+layout: flow page + fixed dock; scrollHeight 1686/844, scrollWidth 390/390 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 81 >= dock 81 -> OK
+skip link hidden until focused: bottom -31 -> OK
+controls: 13, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.18:1 at "mono-sm:PNG"
+
+## 390x844 done&menu=layers
+layout: flow page + fixed dock; scrollHeight 1686/844, scrollWidth 390/390 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 81 >= dock 81 -> OK
+skip link hidden until focused: bottom -31 -> OK
+controls: 12, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 11.18:1 at "vname:True colour"
+
+## 390x844 done&left=ir&right=labels
+layout: flow page + fixed dock; scrollHeight 1686/844, scrollWidth 390/390 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 81 >= dock 81 -> OK
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn2 on top + fully on screen [20,776,350,56] -> OK
+controls: 8, all >= 44x44: yes
+[top] overlaps: none
+[bottom] main action #dlBtn2 on top + fully on screen [20,776,350,56] -> OK
+[bottom] overlaps: none
+worst text contrast: 11.18:1 at "vname:Infrared"
+
+## 390x844 done&view=grid
+layout: flow page + fixed dock; scrollHeight 1626/844, scrollWidth 390/390 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 81 >= dock 81 -> OK
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn2 on top + fully on screen [20,776,350,56] -> OK
+controls: 5, all >= 44x44: yes
+[top] overlaps: none
+[bottom] main action #dlBtn2 on top + fully on screen [20,776,350,56] -> OK
+[bottom] overlaps: none
+worst text contrast: 11.41:1 at "mono-sm:Heat"
+
+## 390x844 error-file&source=file
+layout: flow page + fixed dock; scrollHeight 844/844, scrollWidth 390/390 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 0 >= dock 0 -> OK
+skip link hidden until focused: bottom -31 -> OK
+controls: 4, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 99.00:1 at ""
+
+## 390x844 idle&panel=data
+layout: flow page + fixed dock; scrollHeight 844/844, scrollWidth 390/390 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 81 >= dock 81 -> OK
+skip link hidden until focused: bottom -31 -> OK
+controls: 6, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 10.72:1 at "own-big opt-file:Your own file UsingNASA MAST"
+
+## 320x568 idle
+layout: flow page + fixed dock; scrollHeight 740/568, scrollWidth 320/320 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 81 >= dock 81 -> OK
+skip link hidden until focused: bottom -31 -> OK
+[top] main action .dock .cta-run on top + fully on screen [20,500,280,56] -> OK
+controls: 3, all >= 44x44: yes
+[top] overlaps: none
+[bottom] main action .dock .cta-run on top + fully on screen [20,500,280,56] -> OK
+[bottom] overlaps: none
+worst text contrast: 12.49:1 at "brand-word:Smoke & Fire Map"
+
+## 320x568 running
+layout: flow page + fixed dock; scrollHeight 636/568, scrollWidth 320/320 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 0 >= dock 0 -> OK
+skip link hidden until focused: bottom -31 -> OK
+controls: 2, all >= 44x44: yes
+[top] overlaps: none
+[bottom] overlaps: none
+worst text contrast: 99.00:1 at ""
+
+## 320x568 done
+layout: flow page + fixed dock; scrollHeight 1534/568, scrollWidth 320/320 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 81 >= dock 81 -> OK
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn2 on top + fully on screen [20,500,280,56] -> OK
+controls: 8, all >= 44x44: yes
+[top] overlaps: none
+[bottom] main action #dlBtn2 on top + fully on screen [20,500,280,56] -> OK
+[bottom] overlaps: none
+worst text contrast: 11.18:1 at "vname:True colour"
+
+## 320x568 done&view=grid
+layout: flow page + fixed dock; scrollHeight 1475/568, scrollWidth 320/320 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 81 >= dock 81 -> OK
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn2 on top + fully on screen [20,500,280,56] -> OK
+controls: 5, all >= 44x44: yes
+[top] overlaps: none
+[bottom] main action #dlBtn2 on top + fully on screen [20,500,280,56] -> OK
+[bottom] overlaps: none
+worst text contrast: 11.63:1 at "mono-sm:Infrared"
+
+## 768x1024 idle
+layout: flow page + fixed dock; scrollHeight 1024/1024, scrollWidth 768/768 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 81 >= dock 81 -> OK
+skip link hidden until focused: bottom -31 -> OK
+[top] main action .dock .cta-run on top + fully on screen [22,956,725,56] -> OK
+controls: 3, all >= 44x44: yes
+[top] overlaps: none
+worst text contrast: 12.49:1 at "brand-word:Smoke & Fire Map"
+
+## 768x1024 done
+layout: flow page + fixed dock; scrollHeight 2655/1024, scrollWidth 768/768 -> OK
+nested scroll areas: none
+dock never hides the end of the page: padding-bottom 81 >= dock 81 -> OK
+skip link hidden until focused: bottom -31 -> OK
+[top] main action #dlBtn2 on top + fully on screen [22,956,725,56] -> OK
+controls: 8, all >= 44x44: yes
+[top] overlaps: none
+[bottom] main action #dlBtn2 on top + fully on screen [22,956,725,56] -> OK
+[bottom] overlaps: none
+worst text contrast: 11.18:1 at "vname:True colour"
+
+## focus walk 1440x900 idle
+OK   skip mono-sm:Skip to the map ring=off-white 2px + 3px black gap inView=true
+OK   brand:Smoke & Fire MapNASA air ring=off-white 2px + 3px black gap inView=true
+OK   ownDataBtn:Use your own data Using: ring=off-white 2px + 3px black gap inView=true
+OK   runBtn:Classify Sand Creek Clas ring=off-white 2px + 3px black gap inView=true
+end of tab order (focus left the page)
+
+## focus walk 1440x900 done
+OK   skip mono-sm:Skip to the map ring=off-white 2px + 3px black gap inView=true
+OK   brand:Smoke & Fire MapNASA air ring=off-white 2px + 3px black gap inView=true
+OK   ownDataBtn:Use your own data Using: ring=off-white 2px + 3px black gap inView=true
+OK   handle:True colour‹ ›Labels ring=off-white 2px + 3px black gap inView=true
+OK   pickL:LeftTrue colour▾ ring=off-white 2px + 3px black gap inView=true
+OK   vm:Compare ring=off-white 2px + 3px black gap inView=true
+OK   vm:All four ring=off-white 2px + 3px black gap inView=true
+OK   pickR:RightLabels▾ ring=off-white 2px + 3px black gap inView=true
+OK   zoomOut:− ring=off-white 2px + 3px black gap inView=true
+OK   zoomIn:+ ring=off-white 2px + 3px black gap inView=true
+OK   dlBtn:Download▾ ring=off-white 2px + 3px black gap inView=true
+end of tab order (focus left the page)
+
+## focus walk 1440x900 done&view=grid
+OK   skip mono-sm:Skip to the map ring=off-white 2px + 3px black gap inView=true
+OK   brand:Smoke & Fire MapNASA air ring=off-white 2px + 3px black gap inView=true
+OK   ownDataBtn:Use your own data Using: ring=off-white 2px + 3px black gap inView=true
+OK   vm:Compare ring=off-white 2px + 3px black gap inView=true
+OK   vm:All four ring=off-white 2px + 3px black gap inView=true
+OK   zoomOut:− ring=off-white 2px + 3px black gap inView=true
+OK   zoomIn:+ ring=off-white 2px + 3px black gap inView=true
+OK   dlBtn:Download▾ ring=off-white 2px + 3px black gap inView=true
+end of tab order (focus left the page)
+
+## focus walk 1440x900 error-file&source=file
+OK   skip mono-sm:Skip to the map ring=off-white 2px + 3px black gap inView=true
+OK   brand:Smoke & Fire MapNASA air ring=off-white 2px + 3px black gap inView=true
+OK   ownDataBtn:Use your own data Using: ring=off-white 2px + 3px black gap inView=true
+OK   cta:Choose another file ring=off-white 2px + 3px black gap inView=true
+OK   ghost:Use the Sand Creek sampl ring=off-white 2px + 3px black gap inView=true
+end of tab order (focus left the page)
+
+## focus walk 1440x900 error-model
+OK   skip mono-sm:Skip to the map ring=off-white 2px + 3px black gap inView=true
+OK   brand:Smoke & Fire MapNASA air ring=off-white 2px + 3px black gap inView=true
+OK   ownDataBtn:Use your own data Using: ring=off-white 2px + 3px black gap inView=true
+OK   cta:Check again ring=off-white 2px + 3px black gap inView=true
+OK   ghost:Show me how to set it up ring=off-white 2px + 3px black gap inView=true
+end of tab order (focus left the page)
+
+## focus walk 1440x900 idle&panel=data
+OK   own-big opt-file:Your own file UsingNASA  ring=off-white 2px + 3px black gap inView=true
+OK   trackSel:Track 01 — about 30 seco ring=off-white 2px + 3px black gap inView=true
+OK   mono-sm:More settings ring=off-white 2px + 3px black gap inView=true
+OK   ownRun:Classify Sand CreekClass ring=off-white 2px + 3px black gap inView=true
+OK   ownClose:Close ring=off-white 2px + 3px black gap inView=true
+OK   own-big opt-sample:Sand Creek sample Using ring=off-white 2px + 3px black gap inView=true
+(wrapped to own-big opt-file:Your own file UsingNASA  — focus trapped in the open panel)
+
+## focus walk 1440x900 done&menu=download
+OK   A:Labelled mapPNG ring=off-white 2px + 3px black gap inView=true
+OK   A:Map for GIS appsGeoTIFF ring=off-white 2px + 3px black gap inView=true
+OK   A:How sure, per pixelGeoTI ring=off-white 2px + 3px black gap inView=true
+OK   A:Raw numbersNPZ ring=off-white 2px + 3px black gap inView=true
+OK   dlBtn:Download▾ ring=off-white 2px + 3px black gap inView=true
+end of tab order (focus left the page)
+
+## focus walk 1440x900 done&menu=layers
+OK   zoomOut:− ring=off-white 2px + 3px black gap inView=true
+OK   zoomIn:+ ring=off-white 2px + 3px black gap inView=true
+OK   dlBtn:Download▾ ring=off-white 2px + 3px black gap inView=true
+end of tab order (focus left the page)
+
+## focus walk 390x844 idle
+OK   skip mono-sm:Skip to the map ring=off-white 2px + 3px black gap inView=true
+OK   brand:Smoke & Fire MapNASA air ring=off-white 2px + 3px black gap inView=true
+OK   ownDataBtn:Use your own data Using: ring=off-white 2px + 3px black gap inView=true
+OK   cta cta-run:Classify Sand CreekClass ring=off-white 2px + 3px black gap inView=true
+end of tab order (focus left the page)
+
+## focus walk 390x844 done
+OK   skip mono-sm:Skip to the map ring=off-white 2px + 3px black gap inView=true
+OK   brand:Smoke & Fire MapNASA air ring=off-white 2px + 3px black gap inView=true
+OK   ownDataBtn:Use your own data Using: ring=off-white 2px + 3px black gap inView=true
+OK   handle:True colour‹ ›Labels ring=off-white 2px + 3px black gap inView=true
+OK   pickL:LeftTrue colour▾ ring=off-white 2px + 3px black gap inView=true
+OK   vm:Compare ring=off-white 2px + 3px black gap inView=true
+OK   vm:All four ring=off-white 2px + 3px black gap inView=true
+OK   pickR:RightLabels▾ ring=off-white 2px + 3px black gap inView=true
+OK   dlBtn2:Download▾ ring=off-white 2px + 3px black gap inView=true
+end of tab order (focus left the page)
+
+## focus walk 390x844 done&menu=layers
+OK   dlBtn2:Download▾ ring=off-white 2px + 3px black gap inView=true
+end of tab order (focus left the page)
