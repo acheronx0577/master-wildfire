@@ -692,7 +692,7 @@
     if (trackSel && config.sand_creek_tracks?.length) {
       trackSel.innerHTML = "";
       const o1 = document.createElement("option");
-      o1.textContent = "Track 01 — about 30 seconds";
+      o1.textContent = "Track 01 — about 1–2 minutes";
       o1.value = "01";
       trackSel.appendChild(o1);
       if (config.sand_creek_tracks.length > 1) {
