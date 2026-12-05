@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MASTER — Smoke / cloud / fire</title>
+    <link rel="stylesheet" href="/static/css/globals.css" />
+    <link rel="stylesheet" href="/static/css/app.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="navInner">
+        <div class="brand">
+          <span class="brandTitle">MASTER classifier</span>
+          <span class="mono-sm brandTag">Sand Creek model v2</span>
+        </div>
+        <span class="mono-sm">Local run</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <h1>Run the wildfire pipeline</h1>
+        <p>
+          Point at MASTER L1B data or upload granules. Inference uses the same steps as
+          <span class="mono-sm">code/run_flight.py</span>.
+          <em>Column smoke</em> is the plume column connected to fire; other cold tops are detached cloud.
+        </p>
+      </section>
+
+      <p id="samples" class="samples mono-sm" hidden></p>
+
+      <div class="layout">
+        <section class="panel">
+          <div class="panelInner">
+            <div class="field">
+              <span class="mono-sm sectionLabel">L1B path</span>
+              <input
+                id="pathText"
+                class="input"
+                type="text"
+                placeholder="l1b/MASTERL1B_2668100_01_*.hdf or l1b/"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field">
+              <span class="mono-sm sectionLabel">Upload</span>
+              <label class="fileDrop" id="fileDrop">
+                <input id="fileInput" type="file" accept=".hdf,.he5" multiple />
+                <span class="mono-sm">Drop HDF granules or click to browse</span>
+                <span class="fileList" id="fileList">No files selected</span>
+              </label>
+            </div>
+
+            <div class="field">
+              <span class="mono-sm sectionLabel">Model pickle</span>
+              <input id="modelPath" class="input" type="text" />
+            </div>
+
+            <div class="field">
+              <span class="mono-sm sectionLabel">Device</span>
+              <div class="deviceRow" role="radiogroup" aria-label="Device">
+                <label class="chip"
+                  ><input type="radio" name="device" value="Auto" checked /><span>Auto</span></label
+                >
+                <label class="chip"
+                  ><input type="radio" name="device" value="CPU" /><span>CPU</span></label
+                >
+                <label class="chip"
+                  ><input type="radio" name="device" value="GPU" /><span>GPU</span></label
+                >
+              </div>
+              <p class="progressMsg" style="margin-top: 0.35rem">
+                HistGradientBoosting runs on CPU (GPU option uses CPU today).
+              </p>
+            </div>
+
+            <label class="checkRow">
+              <input id="writeGeotiff" type="checkbox" checked />
+              <span>Write GeoTIFF outputs (EPSG:4326)</span>
+            </label>
+
+            <div class="field" id="trackField" hidden>
+              <span class="mono-sm sectionLabel">Preview track</span>
+              <select id="trackChoice" class="select"></select>
+            </div>
+
+            <div id="errorBox" class="errorBox" role="alert"></div>
+
+            <div id="progressBlock" class="progressBlock">
+              <p class="mono-sm sectionLabel">Progress</p>
+              <div class="progressTrack" aria-hidden="true">
+                <div id="progressFill" class="progressFill"></div>
+              </div>
+              <p id="progressMsg" class="progressMsg mono-sm">Idle</p>
+            </div>
+
+            <button id="runBtn" class="runBtn" type="button">Run inference</button>
+          </div>
+        </section>
+
+        <aside class="panel legendPanel">
+          <div class="panelInner">
+            <p class="mono-sm sectionLabel">Class legend</p>
+            <ul id="legendList" class="legendList"></ul>
+          </div>
+        </aside>
+      </div>
+
+      <section id="results" class="results">
+        <div class="metaGrid">
+          <div class="metaCard">
+            <p class="mono-sm">Device</p>
+            <p id="metaDevice">—</p>
+          </div>
+          <div class="metaCard">
+            <p class="mono-sm">Tracks</p>
+            <p id="metaTracks">—</p>
+          </div>
+          <div class="metaCard">
+            <p class="mono-sm">Model</p>
+            <p id="metaModel" class="mono-sm" style="word-break: break-all">—</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panelInner">
+            <p class="mono-sm sectionLabel">Class shares</p>
+            <table class="sharesTable">
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Share (%)</th>
+                </tr>
+              </thead>
+              <tbody id="sharesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="previewRow">
+          <article class="previewCard">
+            <div class="previewHead">
+              <h3>Overlay</h3>
+              <p class="mono-sm">True colour + classes</p>
+            </div>
+            <div class="previewFrame">
+              <img id="overlayImg" alt="True colour with class overlay" />
+            </div>
+          </article>
+          <article class="previewCard">
+            <div class="previewHead">
+              <h3>Mask</h3>
+              <p class="mono-sm">Per-pixel classes</p>
+            </div>
+            <div class="previewFrame">
+              <img id="maskImg" alt="Class mask" />
+            </div>
+          </article>
+        </div>
+
+        <div class="field">
+          <span class="mono-sm sectionLabel">Downloads</span>
+          <div id="downloads" class="downloads"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/js/app.js" type="module"></script>
+  </body>
+</html>

@@ -247,7 +247,14 @@ def share_markdown(share: dict) -> str:
 
 
 def legend_markdown() -> str:
-  return "\n".join(f"- **{label}**" for _k, _n, label, color in CLASS_INFO)
+    return "\n".join(f"- **{label}**" for _k, _n, label, color in CLASS_INFO)
+
+
+def legend_items() -> list[dict]:
+    return [
+        {"code": k, "key": name, "label": label, "color": color}
+        for k, name, label, color in CLASS_INFO
+    ]
 
 
 def run_batch(

@@ -97,7 +97,7 @@ Set `selflearn.V2["column_per_pixel"] = 0` to reproduce the per-body v2 maps; al
 The SIT-FUSE comparison used `nlahaye/SIT_FUSE@e961d28` with the FIREX-AQ 2019 weights `njlahaye/FIREX_AQ_2019_Fire_Smoke@da6b863` (hashes in `manifests/model_assets.json`).
 
 ## Run the app
-Local Gradio UI (wraps `code/run_flight.py`; CPU-only, no changes to model code):
+Local web UI — Oreana / Codegrid styling via FastAPI + static frontend (wraps `code/run_flight.py`; CPU-only):
 
 ```
 pip install -r requirements.txt

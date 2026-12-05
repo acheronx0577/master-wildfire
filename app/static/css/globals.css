@@ -1,0 +1,167 @@
+@font-face {
+  font-family: "neue-montreal";
+  src: url("/static/fonts/neue-montreal/neue-montreal-light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "neue-montreal";
+  src: url("/static/fonts/neue-montreal/neue-montreal-book.ttf") format("truetype");
+  font-weight: 350;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "neue-montreal";
+  src: url("/static/fonts/neue-montreal/neue-montreal-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "neue-montreal";
+  src: url("/static/fonts/neue-montreal/neue-montreal-medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "neue-montreal";
+  src: url("/static/fonts/neue-montreal/neue-montreal-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "gt-america-mono";
+  src: url("/static/fonts/gt-america-mono/gt-america-mono-light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "gt-america-mono";
+  src: url("/static/fonts/gt-america-mono/gt-america-mono-regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --color-amber-yellow: #ffc32a;
+  --color-surface-black: #080808;
+  --color-medium-grey: #242424;
+  --color-mid-grey: #999999;
+  --color-pure-black: #000000;
+  --color-pure-white: #ffffff;
+  --color-warm-off-white: #fdfdf9;
+  --color-dark-charcoal: #171717;
+  --color-primary: var(--color-amber-yellow);
+  --color-text: var(--color-amber-yellow);
+  --color-background: var(--color-surface-black);
+
+  --radius-sm: 7px;
+  --radius-md: 15px;
+  --radius-lg: 27px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 30px;
+  --space-2xl: 36px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
+  --space-section: 100px;
+  --space-content-max: 428px;
+
+  --container-max: 2000px;
+  --cols-gap: var(--space-xl);
+
+  --ease-power2-out: cubic-bezier(0.8, 0, 0.2, 1);
+  --ease-power4-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-power4-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: "neue-montreal", sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.9rem, 0.2vw + 0.9rem, 1rem);
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "neue-montreal", sans-serif;
+  font-weight: 400;
+  color: var(--color-text);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3vw + 0.85rem, 2.5rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 1vw + 0.85rem, 1.45rem);
+}
+
+p {
+  font-size: clamp(1rem, 0.2vw + 0.9rem, 1.25rem);
+  line-height: 1.35;
+  letter-spacing: -0.0025em;
+}
+
+.mono {
+  font-family: "gt-america-mono", monospace;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.mono-sm {
+  font-family: "gt-america-mono", monospace;
+  font-weight: 400;
+  font-size: clamp(0.7rem, 0.2vw + 0.35rem, 0.8rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
