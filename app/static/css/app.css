@@ -858,4 +858,14 @@
   .sideView {
     flex-direction: column;
   }
+
+  .viewBtn {
+    font-size: 0.58rem;
+    padding: 0.35rem 0.45rem;
+  }
+
+  .compareHead {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
 }
