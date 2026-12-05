@@ -212,6 +212,39 @@ def write_geotiff_track(npz_path: str, geotiff_dir: str) -> tuple[str, str]:
     return classes_tif, conf_tif
 
 
+def _class_lut_rgb() -> np.ndarray:
+    return np.array(
+        [tuple(int(h[i : i + 2], 16) for i in (1, 3, 5)) for *_, h in CLASS_INFO],
+        dtype=np.uint8,
+    )
+
+
+def render_overlay_preview_png(
+    result: TrackResult, path: str, *, downsample: int = 2, alpha: float = 0.55
+) -> str:
+    """Frameless PNG for in-app compare (no axes, title, or letterboxing)."""
+    from PIL import Image
+
+    rgb = result.rgb[::downsample, ::downsample]
+    fin = result.classes[::downsample, ::downsample]
+    base = (np.clip(rgb, 0, 1) * 255).astype(np.uint8)
+    lut = _class_lut_rgb()
+    over = lut[fin.clip(0, len(lut) - 1)].astype(np.float32)
+    out = (base.astype(np.float32) * (1.0 - alpha) + over * alpha).astype(np.uint8)
+    Image.fromarray(out, mode="RGB").save(path, optimize=True)
+    return path
+
+
+def render_mask_preview_png(result: TrackResult, path: str, *, downsample: int = 2) -> str:
+    """Frameless class-mask PNG for in-app compare."""
+    from PIL import Image
+
+    fin = result.classes[::downsample, ::downsample]
+    lut = _class_lut_rgb()
+    Image.fromarray(lut[fin.clip(0, len(lut) - 1)], mode="RGB").save(path, optimize=True)
+    return path
+
+
 def render_overlay_png(result: TrackResult, path: str, *, downsample: int = 2, alpha: float = 0.55) -> str:
     import matplotlib
 

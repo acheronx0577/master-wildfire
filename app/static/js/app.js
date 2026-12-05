@@ -177,17 +177,31 @@ function renderClassPanel(track, legend) {
 
 function renderDownloads(trackId) {
   const wrap = $("dlIcons");
+  const menu = $("dlMenu");
+  const menuList = $("dlMenuList");
   wrap.innerHTML = "";
-  if (!jobPayload?.tracks?.[trackId]) return;
-  for (const f of jobPayload.tracks[trackId].files) {
-    const a = document.createElement("a");
-    a.className = "iconBtn";
-    a.href = f.url;
-    a.download = f.name;
-    a.title = `Download ${f.name}`;
-    a.innerHTML = DL_ICON;
-    wrap.appendChild(a);
+  menuList.innerHTML = "";
+  if (!jobPayload?.tracks?.[trackId]) {
+    menu.hidden = true;
+    return;
   }
+  const files = jobPayload.tracks[trackId].files;
+  for (const f of files) {
+    const icon = document.createElement("a");
+    icon.className = "iconBtn";
+    icon.href = f.url;
+    icon.download = f.name;
+    icon.title = `Download ${f.name}`;
+    icon.innerHTML = DL_ICON;
+    wrap.appendChild(icon);
+
+    const row = document.createElement("a");
+    row.href = f.url;
+    row.download = f.name;
+    row.textContent = f.name;
+    menuList.appendChild(row);
+  }
+  menu.hidden = files.length === 0;
 }
 
 function updateStatChips(data) {

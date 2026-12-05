@@ -107,14 +107,18 @@ def _run_job(
         )
         tracks: dict[str, Any] = {}
         for result in results:
-            overlay_path = os.path.join(work, f"t{result.track_id}_overlay.png")
-            mask_path = os.path.join(work, f"t{result.track_id}_mask.png")
-            P.render_overlay_png(result, overlay_path)
-            P.render_mask_png(result, mask_path)
+            overlay_dl = os.path.join(work, f"t{result.track_id}_overlay.png")
+            mask_dl = os.path.join(work, f"t{result.track_id}_mask.png")
+            overlay_view = os.path.join(work, f"t{result.track_id}_overlay_view.png")
+            mask_view = os.path.join(work, f"t{result.track_id}_mask_view.png")
+            P.render_overlay_png(result, overlay_dl)
+            P.render_mask_png(result, mask_dl)
+            P.render_overlay_preview_png(result, overlay_view)
+            P.render_mask_preview_png(result, mask_view)
             files = [
                 {"name": os.path.basename(result.npz_path), "url": f"/api/jobs/{job_id}/file/{os.path.basename(result.npz_path)}"},
-                {"name": os.path.basename(overlay_path), "url": f"/api/jobs/{job_id}/file/{os.path.basename(overlay_path)}"},
-                {"name": os.path.basename(mask_path), "url": f"/api/jobs/{job_id}/file/{os.path.basename(mask_path)}"},
+                {"name": os.path.basename(overlay_dl), "url": f"/api/jobs/{job_id}/file/{os.path.basename(overlay_dl)}"},
+                {"name": os.path.basename(mask_dl), "url": f"/api/jobs/{job_id}/file/{os.path.basename(mask_dl)}"},
             ]
             if result.classes_tif:
                 files.append(
@@ -132,8 +136,8 @@ def _run_job(
                 )
             tracks[result.track_id] = {
                 "share_pct": result.share_pct,
-                "overlay_url": f"/api/jobs/{job_id}/file/{os.path.basename(overlay_path)}",
-                "mask_url": f"/api/jobs/{job_id}/file/{os.path.basename(mask_path)}",
+                "overlay_url": f"/api/jobs/{job_id}/file/{os.path.basename(overlay_view)}",
+                "mask_url": f"/api/jobs/{job_id}/file/{os.path.basename(mask_view)}",
                 "files": files,
             }
 

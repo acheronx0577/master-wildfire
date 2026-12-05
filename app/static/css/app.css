@@ -299,7 +299,7 @@
   min-width: 0;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
+  grid-template-columns: minmax(0, 1fr) 260px;
   gap: 0.75rem;
   padding: 0.75rem;
 }
@@ -359,10 +359,71 @@
   color: var(--color-text);
 }
 
+.dlWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
 .dlIcons {
   display: flex;
   align-items: center;
   gap: 0.25rem;
+}
+
+.dlMenu {
+  display: none;
+  position: relative;
+}
+
+.dlMenuBtn {
+  list-style: none;
+  cursor: pointer;
+  font-family: "gt-america-mono", monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--color-medium-grey);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  min-height: 2.35rem;
+  display: flex;
+  align-items: center;
+}
+
+.dlMenuBtn::-webkit-details-marker {
+  display: none;
+}
+
+.dlMenuList {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  z-index: 20;
+  min-width: 12rem;
+  max-width: 16rem;
+  padding: 0.35rem;
+  border: 1px solid var(--color-medium-grey);
+  border-radius: var(--radius-sm);
+  background: var(--color-dark-charcoal);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.dlMenuList a {
+  font-family: "gt-america-mono", monospace;
+  font-size: 0.68rem;
+  color: var(--color-text);
+  padding: 0.45rem 0.5rem;
+  border-radius: var(--radius-sm);
+  word-break: break-all;
+}
+
+.dlMenuList a:hover {
+  background: rgba(255, 195, 42, 0.08);
 }
 
 .iconBtn {
@@ -466,7 +527,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   display: block;
   pointer-events: none;
@@ -884,7 +945,24 @@
   }
 
   .compareHead {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 0.35rem;
+  }
+
+  .compareHeadLeft {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .viewToggle {
+    flex-shrink: 1;
+  }
+
+  .dlIcons {
+    display: none;
+  }
+
+  .dlMenu {
+    display: block;
   }
 }

@@ -138,7 +138,13 @@
                 <button type="button" class="viewBtn" data-view="side" id="viewSide">Side by side</button>
               </div>
             </div>
-            <div class="dlIcons" id="dlIcons" aria-label="Downloads"></div>
+            <div class="dlWrap">
+              <div class="dlIcons" id="dlIcons" aria-label="Downloads"></div>
+              <details class="dlMenu" id="dlMenu" hidden>
+                <summary class="dlMenuBtn">Download</summary>
+                <div class="dlMenuList" id="dlMenuList"></div>
+              </details>
+            </div>
           </header>
 
           <div class="compareStage" id="compareStage">
