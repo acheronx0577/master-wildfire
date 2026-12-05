@@ -67,7 +67,10 @@ for f in sorted(glob.glob(PAT)):
         sub = ii[:: max(1, len(ii) // 200)]
         comp.append((len(ii), float(nearest_km(lat[sub[:, 0], sub[:, 1]].astype(float), lon[sub[:, 0], sub[:, 1]].astype(float)).min())))
     rad_km = S.COLUMN_RADIUS_PX * px_km
-    res[t] = {"master_fire_px": int(len(fi)), "fire_px_viirs_within_1km_%": round(100 * float((dfire <= 1).mean()), 1) if len(fi) else None,
+    cp = np.argwhere(cls == 6); cp = cp[:: max(1, len(cp) // 5000)]            # per-pixel check (2026-12-05), sampled
+    cpix = (round(100 * float((nearest_km(lat[cp[:, 0], cp[:, 1]].astype(float), lon[cp[:, 0], cp[:, 1]].astype(float)) <= rad_km).mean()), 1)
+            if len(cp) and len(FL) else None)
+    res[t] = {"column_px_each_within_radius_of_viirs_%": cpix,"master_fire_px": int(len(fi)), "fire_px_viirs_within_1km_%": round(100 * float((dfire <= 1).mean()), 1) if len(fi) else None,
               "fire_px_viirs_within_3km_%": round(100 * float((dfire <= 3).mean()), 1) if len(fi) else None,
               "column_px": int(sum(c[0] for c in comp)), "column_rule_radius_km": round(rad_km, 1),
               "column_px_with_viirs_fire_within_radius_%": round(100 * sum(c[0] for c in comp if c[1] <= rad_km) / max(1, sum(c[0] for c in comp)), 1) if comp else None}

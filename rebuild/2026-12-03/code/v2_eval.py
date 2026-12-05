@@ -22,12 +22,13 @@ VARIANTS = {
     "fire": ({"fire_ctx": 1}, []),
     "fire_column": ({"fire_ctx": 1, "column_from_fire": 1}, []),
     "fire_column_water": ({"fire_ctx": 1, "column_from_fire": 1, "open_water": 1}, []),
+    "column_pp": ({"fire_ctx": 1, "column_from_fire": 1, "open_water": 1, "column_per_pixel": 1}, []),   # Hades 2026-12-05
     "multi": ({"fire_ctx": 1, "column_from_fire": 1, "open_water": 1},
               [("f0828", "l1b_0828/MASTERL1B_*.hdf"), ("f0910", "l1b_0910/MASTERL1B_*.hdf")]),
 }
 for name in sys.argv[1:]:
     v2, extra = VARIANTS[name]
-    S.V2 = {**dict(fire_ctx=0, column_from_fire=0, open_water=0), **v2}; S.EXTRA_FLIGHTS = extra
+    S.V2 = {**dict(fire_ctx=0, column_from_fire=0, open_water=0, column_per_pixel=0), **v2}; S.EXTRA_FLIGHTS = extra
     m = L.run(dict(champ["cfg"]), name)
     bad = L.guard(m, champ)
     line = {"name": name, "V2": S.V2, "extra": [e[0] for e in extra], "cpl_even": m["cpl_even"], "cpl_odd": m["cpl_odd"],

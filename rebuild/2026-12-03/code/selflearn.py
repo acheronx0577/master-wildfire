@@ -113,7 +113,9 @@ def features(b, mu):
     F[~np.isfinite(F)] = 0
     return F                                                                    # (n_feat, L, P)
 
-V2 = dict(fire_ctx=1, column_from_fire=1, open_water=1)   # model v2 shipped 2026-12-04 (all 0 = model v1). See FINDINGS "model v2".
+V2 = dict(fire_ctx=1, column_from_fire=1, open_water=1, column_per_pixel=1)   # model v2 shipped 2026-12-04 (all 0 = model v1). See FINDINGS "model v2".
+# column_per_pixel (Hades 2026-12-05): only cold-top pixels within COLUMN_RADIUS_PX of fire are column smoke; the rest of
+# the same cloud body is detached cloud. Post-processing only: the trained model is unchanged.
 SZA_MAX = 75.1   # highest solar zenith angle in the training flight 26-681-00 (32.4-75.0 deg) plus float margin. Not tuned: the data's limit.
 TEACHER_OK = 0.95  # a track whose model-vs-teacher agreement falls below this is flagged: scene unlike the training flight
 
@@ -281,8 +283,11 @@ def apply_rule(pred, hot, radius=None):
     if not hot.any():
         final[top] = 7; return final
     dist = ndi.distance_transform_edt(~hot)   # Euclidean px distance to nearest hot pixel
-    mn = np.r_[np.inf, ndi.minimum(dist, lab, np.arange(1, n + 1))]
-    col = top & (mn[lab] <= radius)
+    if V2.get("column_per_pixel", 0):          # per pixel: only the part of a cloud body near fire is column
+        col = top & (dist <= radius)
+    else:                                      # per body: a whole body is column if any of it is near fire
+        mn = np.r_[np.inf, ndi.minimum(dist, lab, np.arange(1, n + 1))]
+        col = top & (mn[lab] <= radius)
     final[col] = 6                            # 6 = COLUMN SMOKE (Hades rule)
     final[top & ~col] = 7                     # 7 = DETACHED CLOUD
     return final

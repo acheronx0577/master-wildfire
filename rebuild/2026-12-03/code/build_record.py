@@ -254,19 +254,29 @@ E = [
  [("disk:out/blind/f0820_v2/flight_contact_sheet.png", "20 Aug (blind), v2: smoky flight; GOES finds 77 % of its smoke in MASTER."),
   ("disk:out/blind/f0826_v2/flight_contact_sheet.png", "26 Aug (blind), v2: cloudy flight; lidar 71 %, GOES cloud height 92 %."),
   ("disk:out/v2f0910/flight_contact_sheet.png", "10 Sep with v2: the ocean is now water.")]),
+("2026-12-05 ~05:30", "Column rule per pixel",
+ "Hades: 'per-pixel'. Before, a whole connected cloud body became column smoke if any edge was within 200 px of fire. Now only "
+ "the cold-top pixels within 200 px are column smoke; the rest of the same body is detached cloud. Post-processing only: the "
+ "trained model is unchanged. Column smoke with a VIIRS fire within the radius, pixel by pixel: 20 Aug 23 -> 40 %, 26 Aug "
+ "5 -> 32 %, 28 Aug 16 -> 65 %. 26 Aug: MASTER smoke where GOES says cloudy 1222 -> 229 ABI pixels; GOES-confirmed detached "
+ "cloud 91.6 -> 93.3 % (20 Aug 26.3 -> 25.0 %). Lidar unchanged (it scores column and detached alike). Sand Creek: all "
+ "guardrails pass; 47 % of column pixels become detached cloud, including the downwind tails of the track 01 and 06 columns.",
+ "Shipped as the default (switch column_per_pixel; v2 per-body kept in out/final_v2_2026-12-05). Open for Hades: tails of "
+ "drifting column tops past 200 px are now detached cloud.",
+ [("disk:out/colpp/column_pp_compare.png", "Top: per cloud body (v2). Bottom: per pixel. Sand Creek 01, 06, 09; 26 Aug t10; 28 Aug t06.")]),
 ]
 
 STATE = [
-("Current model", "v2 (2026-12-05): VIIRS-checked fire mask with a context test, column rule keyed on the fire mask, open-sea water. Physics teacher only (clicks dropped: they are one reviewer's opinion), gradient boosting on 68 "
+("Current model", "v2 (2026-12-05): VIIRS-checked fire mask with a context test, column rule keyed on the fire mask and applied per pixel, open-sea water. Physics teacher only (clicks dropped: they are one reviewer's opinion), gradient boosting on 68 "
  "features, plus the thin-cloud-over-smoke rule (1.88 µm and 5.26 µm, tuned by the lidar). Column radius 200 px, "
  "30 px no-land gap, 100 px plume guard, interim fire mask."),
-("Held-out shares (%)", "05: column 2.6 / cloud 5.4 / veil 9.3 / smoke 41.1 / land 41.7. "
- "09: 2.7 / 1.9 / 20.0 / 31.8 / 43.6. 13: 1.5 / 2.7 / 15.4 / 49.1 / 31.4. 18: 0.1 / 0.3 / 0.4 / 80.0 / 19.2."),
+("Held-out shares (%)", "05: column 2.2 / cloud 6.1 / veil 8.8 / smoke 40.3 / land 42.1. "
+ "09: 1.6 / 3.1 / 19.7 / 31.1 / 43.8. 13: 1.2 / 2.9 / 15.3 / 47.9 / 32.0. 18: 0.2 / 0.2 / 0.3 / 78.9 / 19.9 (v2, per-pixel column rule)."),
 ("Honest score so far", "Lidar (CPL) hidden passes: 67 % (was 61 %); thin cloud 45 %, smoke 69 %, clear 88 %. "
  "GOES-18: finds 96.7 % of GOES smoke; 0.2 % of clear calls are GOES smoke. Knob tuning has stalled at this level."),
 ("Checks done", "26-691-00 one-time test: lidar 20.6 % (balanced 49.9 %), GOES smoke found 11.6 %. Left-edge specks are real cloud. Faint-layer filter: 74 % overall, 85 % smoke. ACHA confirms the "
  "thin-cloud rule (27 -> 51 %, no false alarms). Fire: 87.7 % of GOES fire within one ABI pixel."),
-("Open", "Thin-cloud misses (52 %) need new information. Still open (Hades): column rule per connected cloud body, high cloud on 20 Aug, aged high smoke. Repo visibility. PRs #1/#2 merged."),
+("Open", "Thin-cloud misses (52 %) need new information. Still open (Hades): column-top tails past 200 px (now detached cloud), high cloud on 20 Aug, aged high smoke. Repo visibility. PRs #1/#2 merged."),
 ]
 
 def md():
