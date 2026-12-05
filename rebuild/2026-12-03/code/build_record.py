@@ -264,10 +264,15 @@ E = [
  "Shipped as the default (switch column_per_pixel; v2 per-body kept in out/final_v2_2026-12-05). Open for Hades: tails of "
  "drifting column tops past 200 px are now detached cloud.",
  [("disk:out/colpp/column_pp_compare.png", "Top: per cloud body (v2). Bottom: per pixel. Sand Creek 01, 06, 09; 26 Aug t10; 28 Aug t06.")]),
+("2026-12-05 ~08:45", "AGU deck updated",
+ "Hades: 'update deck'. New slide 'Column smoke now stays near the fire' (after the v2 blind test) with the before/after maps "
+ "and VIIRS numbers; the flight slide now shows the v2 per-pixel maps; 'still open' notes and the Next takeaway now name "
+ "high cloud on 20 Aug, aged high smoke and drifting column tops.",
+ "", []),
 ]
 
 STATE = [
-("Current model", "v2 (2026-12-05): VIIRS-checked fire mask with a context test, column rule keyed on the fire mask and applied per pixel, open-sea water. Physics teacher only (clicks dropped: they are one reviewer's opinion), gradient boosting on 68 "
+("Current model", "v2 (2026-12-05): VIIRS-checked fire mask with a context test, column rule keyed on the fire mask and applied per pixel, open-sea water. Physics teacher only (clicks dropped: they are one reviewer's opinion), gradient boosting on 65 "
  "features, plus the thin-cloud-over-smoke rule (1.88 µm and 5.26 µm, tuned by the lidar). Column radius 200 px, "
  "30 px no-land gap, 100 px plume guard, interim fire mask."),
 ("Held-out shares (%)", "05: column 2.2 / cloud 6.1 / veil 8.8 / smoke 40.3 / land 42.1. "
