@@ -1,0 +1,105 @@
+{
+ "source": "out/final",
+ "total": {
+  "column_px_before": 1001649,
+  "column_px_after": 533081,
+  "moved_to_detached": 468568
+ },
+ "per_track": {
+  "01": {
+   "column_px_before": 21186,
+   "column_px_after": 11324,
+   "moved_to_detached": 9862
+  },
+  "02": {
+   "column_px_before": 15970,
+   "column_px_after": 12699,
+   "moved_to_detached": 3271
+  },
+  "03": {
+   "column_px_before": 43346,
+   "column_px_after": 27372,
+   "moved_to_detached": 15974
+  },
+  "04": {
+   "column_px_before": 65707,
+   "column_px_after": 27819,
+   "moved_to_detached": 37888
+  },
+  "05": {
+   "column_px_before": 68516,
+   "column_px_after": 56221,
+   "moved_to_detached": 12295
+  },
+  "06": {
+   "column_px_before": 158684,
+   "column_px_after": 45153,
+   "moved_to_detached": 113531
+  },
+  "07": {
+   "column_px_before": 86904,
+   "column_px_after": 55908,
+   "moved_to_detached": 30996
+  },
+  "08": {
+   "column_px_before": 124042,
+   "column_px_after": 35853,
+   "moved_to_detached": 88189
+  },
+  "09": {
+   "column_px_before": 74272,
+   "column_px_after": 41479,
+   "moved_to_detached": 32793
+  },
+  "10": {
+   "column_px_before": 75835,
+   "column_px_after": 42016,
+   "moved_to_detached": 33819
+  },
+  "11": {
+   "column_px_before": 77688,
+   "column_px_after": 43415,
+   "moved_to_detached": 34273
+  },
+  "12": {
+   "column_px_before": 54131,
+   "column_px_after": 23264,
+   "moved_to_detached": 30867
+  },
+  "13": {
+   "column_px_before": 35679,
+   "column_px_after": 28838,
+   "moved_to_detached": 6841
+  },
+  "14": {
+   "column_px_before": 34834,
+   "column_px_after": 22177,
+   "moved_to_detached": 12657
+  },
+  "15": {
+   "column_px_before": 19904,
+   "column_px_after": 19078,
+   "moved_to_detached": 826
+  },
+  "16": {
+   "column_px_before": 18110,
+   "column_px_after": 15219,
+   "moved_to_detached": 2891
+  },
+  "17": {
+   "column_px_before": 18817,
+   "column_px_after": 17222,
+   "moved_to_detached": 1595
+  },
+  "18": {
+   "column_px_before": 3871,
+   "column_px_after": 3871,
+   "moved_to_detached": 0
+  },
+  "19": {
+   "column_px_before": 4153,
+   "column_px_after": 4153,
+   "moved_to_detached": 0
+  }
+ }
+}

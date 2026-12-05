@@ -1,0 +1,200 @@
+{
+ "n_viirs_fires": 417,
+ "box": [
+  44.01900863647461,
+  49.99892044067383,
+  -119.10692596435547,
+  -114.5081787109375
+ ],
+ "per_track": {
+  "01": {
+   "column_px_each_within_radius_of_viirs_%": 100.0,
+   "master_fire_px": 418,
+   "fire_px_viirs_within_1km_%": 96.9,
+   "fire_px_viirs_within_3km_%": 96.9,
+   "column_px": 0,
+   "column_rule_radius_km": 6.6,
+   "column_px_with_viirs_fire_within_radius_%": null
+  },
+  "02": {
+   "column_px_each_within_radius_of_viirs_%": null,
+   "master_fire_px": 399,
+   "fire_px_viirs_within_1km_%": 96.5,
+   "fire_px_viirs_within_3km_%": 96.5,
+   "column_px": 0,
+   "column_rule_radius_km": 6.7,
+   "column_px_with_viirs_fire_within_radius_%": null
+  },
+  "03": {
+   "column_px_each_within_radius_of_viirs_%": null,
+   "master_fire_px": 440,
+   "fire_px_viirs_within_1km_%": 97.5,
+   "fire_px_viirs_within_3km_%": 97.5,
+   "column_px": 0,
+   "column_rule_radius_km": 6.7,
+   "column_px_with_viirs_fire_within_radius_%": null
+  },
+  "04": {
+   "column_px_each_within_radius_of_viirs_%": 0.0,
+   "master_fire_px": 290,
+   "fire_px_viirs_within_1km_%": 0.0,
+   "fire_px_viirs_within_3km_%": 0.0,
+   "column_px": 122,
+   "column_rule_radius_km": 6.7,
+   "column_px_with_viirs_fire_within_radius_%": 0.0
+  },
+  "05": {
+   "column_px_each_within_radius_of_viirs_%": 0.0,
+   "master_fire_px": 63,
+   "fire_px_viirs_within_1km_%": 0.0,
+   "fire_px_viirs_within_3km_%": 0.0,
+   "column_px": 52301,
+   "column_rule_radius_km": 6.7,
+   "column_px_with_viirs_fire_within_radius_%": 0.0
+  },
+  "06": {
+   "column_px_each_within_radius_of_viirs_%": 4.7,
+   "master_fire_px": 303,
+   "fire_px_viirs_within_1km_%": 96.0,
+   "fire_px_viirs_within_3km_%": 97.0,
+   "column_px": 1176453,
+   "column_rule_radius_km": 6.7,
+   "column_px_with_viirs_fire_within_radius_%": 11.3
+  },
+  "07": {
+   "column_px_each_within_radius_of_viirs_%": 44.3,
+   "master_fire_px": 442,
+   "fire_px_viirs_within_1km_%": 98.6,
+   "fire_px_viirs_within_3km_%": 100.0,
+   "column_px": 281097,
+   "column_rule_radius_km": 6.7,
+   "column_px_with_viirs_fire_within_radius_%": 81.0
+  },
+  "08": {
+   "column_px_each_within_radius_of_viirs_%": 28.6,
+   "master_fire_px": 1128,
+   "fire_px_viirs_within_1km_%": 97.3,
+   "fire_px_viirs_within_3km_%": 99.6,
+   "column_px": 361911,
+   "column_rule_radius_km": 6.8,
+   "column_px_with_viirs_fire_within_radius_%": 69.5
+  },
+  "09": {
+   "column_px_each_within_radius_of_viirs_%": 17.9,
+   "master_fire_px": 1241,
+   "fire_px_viirs_within_1km_%": 85.8,
+   "fire_px_viirs_within_3km_%": 99.0,
+   "column_px": 574363,
+   "column_rule_radius_km": 6.6,
+   "column_px_with_viirs_fire_within_radius_%": 97.4
+  },
+  "10": {
+   "column_px_each_within_radius_of_viirs_%": 13.0,
+   "master_fire_px": 849,
+   "fire_px_viirs_within_1km_%": 81.3,
+   "fire_px_viirs_within_3km_%": 91.6,
+   "column_px": 831968,
+   "column_rule_radius_km": 6.9,
+   "column_px_with_viirs_fire_within_radius_%": 99.7
+  },
+  "11": {
+   "column_px_each_within_radius_of_viirs_%": 0.0,
+   "master_fire_px": 80,
+   "fire_px_viirs_within_1km_%": 0.0,
+   "fire_px_viirs_within_3km_%": 0.0,
+   "column_px": 0,
+   "column_rule_radius_km": 6.7,
+   "column_px_with_viirs_fire_within_radius_%": null
+  },
+  "12": {
+   "column_px_each_within_radius_of_viirs_%": 98.6,
+   "master_fire_px": 1736,
+   "fire_px_viirs_within_1km_%": 100.0,
+   "fire_px_viirs_within_3km_%": 100.0,
+   "column_px": 3359,
+   "column_rule_radius_km": 6.8,
+   "column_px_with_viirs_fire_within_radius_%": 100.0
+  },
+  "13": {
+   "column_px_each_within_radius_of_viirs_%": 89.9,
+   "master_fire_px": 983,
+   "fire_px_viirs_within_1km_%": 97.4,
+   "fire_px_viirs_within_3km_%": 97.5,
+   "column_px": 9541,
+   "column_rule_radius_km": 6.6,
+   "column_px_with_viirs_fire_within_radius_%": 91.5
+  },
+  "14": {
+   "column_px_each_within_radius_of_viirs_%": 67.7,
+   "master_fire_px": 999,
+   "fire_px_viirs_within_1km_%": 100.0,
+   "fire_px_viirs_within_3km_%": 100.0,
+   "column_px": 1896,
+   "column_rule_radius_km": 6.5,
+   "column_px_with_viirs_fire_within_radius_%": 67.4
+  },
+  "15": {
+   "column_px_each_within_radius_of_viirs_%": 61.3,
+   "master_fire_px": 1551,
+   "fire_px_viirs_within_1km_%": 99.9,
+   "fire_px_viirs_within_3km_%": 99.9,
+   "column_px": 3493,
+   "column_rule_radius_km": 6.7,
+   "column_px_with_viirs_fire_within_radius_%": 89.5
+  },
+  "16": {
+   "column_px_each_within_radius_of_viirs_%": 85.9,
+   "master_fire_px": 943,
+   "fire_px_viirs_within_1km_%": 100.0,
+   "fire_px_viirs_within_3km_%": 100.0,
+   "column_px": 994,
+   "column_rule_radius_km": 6.5,
+   "column_px_with_viirs_fire_within_radius_%": 94.6
+  },
+  "17": {
+   "column_px_each_within_radius_of_viirs_%": 88.4,
+   "master_fire_px": 1988,
+   "fire_px_viirs_within_1km_%": 99.8,
+   "fire_px_viirs_within_3km_%": 100.0,
+   "column_px": 13685,
+   "column_rule_radius_km": 6.8,
+   "column_px_with_viirs_fire_within_radius_%": 93.6
+  },
+  "18": {
+   "column_px_each_within_radius_of_viirs_%": 88.3,
+   "master_fire_px": 1496,
+   "fire_px_viirs_within_1km_%": 99.9,
+   "fire_px_viirs_within_3km_%": 99.9,
+   "column_px": 9346,
+   "column_rule_radius_km": 6.7,
+   "column_px_with_viirs_fire_within_radius_%": 92.0
+  },
+  "19": {
+   "column_px_each_within_radius_of_viirs_%": 91.1,
+   "master_fire_px": 1276,
+   "fire_px_viirs_within_1km_%": 99.5,
+   "fire_px_viirs_within_3km_%": 99.9,
+   "column_px": 8346,
+   "column_rule_radius_km": 6.8,
+   "column_px_with_viirs_fire_within_radius_%": 95.9
+  },
+  "20": {
+   "column_px_each_within_radius_of_viirs_%": 91.5,
+   "master_fire_px": 997,
+   "fire_px_viirs_within_1km_%": 99.5,
+   "fire_px_viirs_within_3km_%": 99.9,
+   "column_px": 5529,
+   "column_rule_radius_km": 6.8,
+   "column_px_with_viirs_fire_within_radius_%": 91.8
+  },
+  "21": {
+   "column_px_each_within_radius_of_viirs_%": null,
+   "master_fire_px": 0,
+   "fire_px_viirs_within_1km_%": null,
+   "fire_px_viirs_within_3km_%": null,
+   "column_px": 0,
+   "column_rule_radius_km": 6.7,
+   "column_px_with_viirs_fire_within_radius_%": null
+  }
+ }
+}
