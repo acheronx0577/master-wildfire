@@ -29,8 +29,11 @@ def decode():
     times, prof = [], []
     for (r0, r1), ta, tb in PANELS:
         sub = im[r0 + 1:r1, X0 + 1:X1]
-        d = np.abs(sub[..., None, :] - bar[None, None]).sum(-1)
-        v = vals[d.argmin(-1)]; v[d.min(-1) > 60] = np.nan
+        v = np.empty(sub.shape[:2]); dmin = np.empty(sub.shape[:2])
+        for c0 in range(0, sub.shape[1], 100):                       # chunked: the full broadcast needs ~10 GB
+            d = np.abs(sub[:, c0:c0 + 100, None, :] - bar[None, None]).sum(-1)
+            v[:, c0:c0 + 100] = vals[d.argmin(-1)]; dmin[:, c0:c0 + 100] = d.min(-1)
+        v[dmin > 60] = np.nan
         v[(sub.sum(-1) > 740)] = SAT                                # white = saturated
         v[(sub.sum(-1) < 25)] = np.nan                              # black = no data
         prof.append(v); n = sub.shape[1]

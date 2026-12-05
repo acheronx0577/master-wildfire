@@ -15,7 +15,11 @@ import selflearn as S
 
 PAT, OUT, TITLE = sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else ""
 os.makedirs(OUT, exist_ok=True)
-model = pickle.load(open("out/selflearn/model.pkl", "rb"))
+MODEL = os.environ.get("MODEL", "out/selflearn/model.pkl")       # e.g. out/v2/fire_column_water/model.pkl
+for k in os.environ.get("V2", "").split(","):                       # e.g. V2=fire_ctx,column_from_fire,open_water
+    if k: S.V2[k] = 1
+print("model", MODEL, "V2", S.V2, flush=True)
+model = pickle.load(open(MODEL, "rb"))
 files = sorted(glob.glob(PAT)); assert files, PAT
 cm = ListedColormap(["#000", "#ff2222", "#ffee55", "#d9b26f", "#2e9e3c", "#1e5aff", "#ff9900", "#33ddff"])
 summ, thumbs = {}, []

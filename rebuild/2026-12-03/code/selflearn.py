@@ -113,6 +113,7 @@ def features(b, mu):
     F[~np.isfinite(F)] = 0
     return F                                                                    # (n_feat, L, P)
 
+V2 = dict(fire_ctx=1, column_from_fire=1, open_water=1)   # model v2 shipped 2026-12-04 (all 0 = model v1). See FINDINGS "model v2".
 SZA_MAX = 75.1   # highest solar zenith angle in the training flight 26-681-00 (32.4-75.0 deg) plus float margin. Not tuned: the data's limit.
 TEACHER_OK = 0.95  # a track whose model-vs-teacher agreement falls below this is flagged: scene unlike the training flight
 
@@ -128,7 +129,10 @@ def fire_mask(b):
     bt39, bt11 = b[30], b[47]
     ctx = ndi.median_filter(bt39, 15)
     # Hades 2026-12-04: BT11 > 320 K counts only with a 3.9 um excess (> 10 K); without it, it is sun-heated ground
-    absolute = (bt39 > 360) | ((bt11 > 320) & (bt39 - bt11 > 10))
+    warm = (bt11 > 320) & (bt39 - bt11 > 10)
+    if V2["fire_ctx"]:   # v2: must also stand out from its 15x15 surroundings (bright sunlit ground does not; VIIRS check 28 Aug)
+        warm &= (bt39 - ctx > 15)
+    absolute = (bt39 > 360) | warm
     context = (bt39 > 330) & (bt39 - bt11 > 25) & (bt11 > 285) & (bt39 - ctx > 15)
     return absolute | context
 
@@ -165,6 +169,8 @@ def water_mask(b):
     ndwi = (r054 - r087) / (r054 + r087 + 1e-4)
     w = ((r087 <= 0.09) & (r221 <= 0.035) & (r160 <= 0.07) & (ndwi >= 0) & (r087 / (r065 + 1e-4) <= 1.3)
          & (loc - bt >= 14) & (bt >= 275) & (b[17] < 0.015))
+    if V2["open_water"]:   # v2: open sea has no warmer land around it; spectra alone (10 Sep ocean: r087 0.013, r160 0.005)
+        w |= ((r087 <= 0.03) & (r160 <= 0.015) & (r221 <= 0.015) & (ndwi >= 0.3) & (bt >= 275) & (b[17] < 0.015))
     lab, _ = ndi.label(w); a = np.bincount(lab.ravel()); a[0] = 0
     return w & (a[lab] >= 30)
 
@@ -183,6 +189,8 @@ def autolabel(b):
     r046, r065, r087, r193, r216, bt11, bt12 = b[0], b[4], b[8], b[17], b[20], b[47], b[48]
     bt = ndi.median_filter(bt11, 3); r19 = ndi.median_filter(r193, 3); btd = ndi.median_filter(bt11 - bt12, 5)
     hot = ndi.binary_dilation(bt11 > 320, iterations=5)
+    if V2["column_from_fire"]:   # v2: 'fire-connected' means near a fire-mask pixel, not near any ground hotter than 320 K
+        hot = ndi.binary_dilation(fire_mask(b), iterations=5)
     rat = r065 / (r216 + 1e-4); br = r046 / (r065 + 1e-4)
     ex = ndi.median_filter(blue_excess(b), 3)
     T = TEACH
@@ -291,15 +299,29 @@ def predict(model, F, b=None, chunk=200):
         prob[~ok, ci.index(5)] = 0; prob /= prob.sum(-1, keepdims=True).clip(1e-9)
     return prob
 
-def main(click_keep=None, out=OUT, heldout=True, click_path=CLICK_FILE):
+EXTRA_FLIGHTS = []   # 2026-12-04 model v2: [(tag, "l1b_xxxx/MASTERL1B_*.hdf"), ...] - every track trains (teacher labels only)
+
+def main(click_keep=None, out=OUT, heldout=True, click_path=CLICK_FILE, extra=None):
     t0 = time.time(); os.makedirs(out, exist_ok=True)
     files = sorted(glob.glob("l1b/MASTERL1B_2668100_*.hdf"))
     tracks = {os.path.basename(f).split("_")[2]: f for f in files}
     train = [t for t in tracks if t not in HELD]
+    extra = EXTRA_FLIGHTS if extra is None else extra
+    n_sc = len(train)
+    for tag, pat in extra:                       # other flights: keys 'tag:NN'; per-track sample scaled so each flight
+        for f in sorted(glob.glob(pat)):         # weighs about as much as Sand Creek's training tracks in total
+            k = f"{tag}:{os.path.basename(f).split('_')[2]}"; tracks[k] = f; train.append(k)
     print("train", train, "held", [t for t in HELD if t in tracks])
     X, y, wts, cache = [], [], [], {}
     for t in train:
         b, mu, *_ = load(tracks[t]); F = features(b, mu); lab, hot = autolabel(b)
+        lab[out_of_domain(mu)] = 0                # never teach from pixels lit by a sun lower than Sand Creek's
+        if ":" in t:
+            nfl = sum(1 for u in train if u.split(":")[0] == t.split(":")[0])
+            per = max(2000, int(PER_CLASS * n_sc / nfl))
+            i = sample(lab, per); X.append(F.reshape(F.shape[0], -1)[:, i].T); y.append(lab.ravel()[i]); wts.append(np.ones(len(i)))
+            cnt = {CLASSES[k]: int((lab == k).sum()) for k in range(len(CLASSES))}
+            print(t, "auto-label counts", cnt, f"{time.time()-t0:.0f}s", flush=True); del F; continue
         i = sample(lab, PER_CLASS); X.append(F.reshape(F.shape[0], -1)[:, i].T); y.append(lab.ravel()[i]); wts.append(np.ones(len(i)))
         ci, cy = click_samples(t, lab.shape, click_keep, click_path)
         if len(ci):

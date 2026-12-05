@@ -242,10 +242,22 @@ E = [
  "ocean; aged high smoke.",
  [("disk:out/f0828/flight_contact_sheet.png", "28 Aug (fresh): plumes on tracks 12-20 mapped as smoke; orange cumulus on 05-10 is the open column-rule question."),
   ("disk:out/f0910/flight_contact_sheet.png", "10 Sep (fresh test): ocean and marine haze on tracks 06-09 called land.")]),
+("2026-12-05 ~03:00", "Model v2: VIIRS fire referee, three physics fixes, blind test on two new flights",
+ "Hades: 'merge and start steps 1 and 2'. PRs #1/#2 merged. New referee: VIIRS 375 m fire (NOAA public). It confirms 96 % of "
+ "Sand Creek fire, and showed the 28 Aug false fires were sunlit hot ground. Fixes: the warm-ground fire test must stand out from "
+ "its surroundings; the column rule keys on the fire mask, not on any ground above 320 K; an open-sea water branch. "
+ "Multi-flight training failed a lidar guardrail and was rejected. Sand Creek: lidar 73.2 / 68.3 % (was 73.3 / 67.1), odd-pass "
+ "clear 88 -> 92 %. Fire precision on 28 Aug 72 -> 95 % with the same recall. 10 Sep: ocean is water, lidar clear 91 -> 99 %. "
+ "Blind flights (once): 20 Aug lidar 46 %, GOES smoke 77 %; 26 Aug lidar 71 %, GOES cloud height 92 %; fire VIIRS-confirmed "
+ "85 -> 88 % and 63 -> 86 %.",
+ "v2 shipped (v1 kept). Left for Hades: column rule per connected cloud body; high cloud on 20 Aug; aged high smoke.",
+ [("disk:out/blind/f0820_v2/flight_contact_sheet.png", "20 Aug (blind), v2: smoky flight; GOES finds 77 % of its smoke in MASTER."),
+  ("disk:out/blind/f0826_v2/flight_contact_sheet.png", "26 Aug (blind), v2: cloudy flight; lidar 71 %, GOES cloud height 92 %."),
+  ("disk:out/v2f0910/flight_contact_sheet.png", "10 Sep with v2: the ocean is now water.")]),
 ]
 
 STATE = [
-("Current model", "Physics teacher only (clicks dropped: they are one reviewer's opinion), gradient boosting on 68 "
+("Current model", "v2 (2026-12-05): VIIRS-checked fire mask with a context test, column rule keyed on the fire mask, open-sea water. Physics teacher only (clicks dropped: they are one reviewer's opinion), gradient boosting on 68 "
  "features, plus the thin-cloud-over-smoke rule (1.88 µm and 5.26 µm, tuned by the lidar). Column radius 200 px, "
  "30 px no-land gap, 100 px plume guard, interim fire mask."),
 ("Held-out shares (%)", "05: column 2.6 / cloud 5.4 / veil 9.3 / smoke 41.1 / land 41.7. "
@@ -254,7 +266,7 @@ STATE = [
  "GOES-18: finds 96.7 % of GOES smoke; 0.2 % of clear calls are GOES smoke. Knob tuning has stalled at this level."),
 ("Checks done", "26-691-00 one-time test: lidar 20.6 % (balanced 49.9 %), GOES smoke found 11.6 %. Left-edge specks are real cloud. Faint-layer filter: 74 % overall, 85 % smoke. ACHA confirms the "
  "thin-cloud rule (27 -> 51 %, no false alarms). Fire: 87.7 % of GOES fire within one ABI pixel."),
-("Open", "Thin-cloud misses (52 %) need new information. Other flights: sun-angle guard added; still open (Hades): column rule near small hot spots, open ocean, aged high smoke. Repo visibility. Merging PRs #1/#2 (Hades only)."),
+("Open", "Thin-cloud misses (52 %) need new information. Still open (Hades): column rule per connected cloud body, high cloud on 20 Aug, aged high smoke. Repo visibility. PRs #1/#2 merged."),
 ]
 
 def md():
