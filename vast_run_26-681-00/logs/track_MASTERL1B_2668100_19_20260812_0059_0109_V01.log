@@ -1,96 +1,0 @@
-/workspace/mf/env-gpu/.pixi/envs/default/lib/python3.11/site-packages/x_transformers/x_transformers.py:439: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
-  @autocast(enabled = False)
-/workspace/mf/env-gpu/.pixi/envs/default/lib/python3.11/site-packages/x_transformers/x_transformers.py:461: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
-  @autocast(enabled = False)
-2026-12-03 05:52:48,570 - learnergy.models.deep.dbn — INFO — Overriding class: Model -> DBN.
-2026-12-03 05:52:48,571 - learnergy.core.model — DEBUG — Device: cuda.
-2026-12-03 05:52:48,572 - learnergy.models.gaussian.gaussian_rbm — INFO — Overriding class: GaussianRBM -> GaussianSeluRBM.
-2026-12-03 05:52:48,573 - learnergy.models.gaussian.gaussian_rbm — INFO — Overriding class: RBM -> GaussianRBM.
-2026-12-03 05:52:48,573 - learnergy.models.bernoulli.rbm — INFO — Overriding class: Model -> RBM.
-2026-12-03 05:52:48,573 - learnergy.core.model — DEBUG — Device: cuda.
-2026-12-03 05:52:49,092 - learnergy.models.bernoulli.rbm — INFO — Class overrided.
-2026-12-03 05:52:49,092 - learnergy.models.bernoulli.rbm — DEBUG — Size: (450, 2000) | Learning: CD-1 | Hyperparameters: lr = 1e-05, momentum = 0.95, decay = 0.0001, T = 1.0.
-2026-12-03 05:52:49,092 - learnergy.models.gaussian.gaussian_rbm — INFO — Class overrided.
-2026-12-03 05:52:49,092 - learnergy.models.gaussian.gaussian_rbm — INFO — Class overrided.
-2026-12-03 05:52:49,093 - learnergy.models.gaussian.gaussian_rbm — INFO — Overriding class: GaussianRBM -> GaussianSeluRBM.
-2026-12-03 05:52:49,093 - learnergy.models.gaussian.gaussian_rbm — INFO — Overriding class: RBM -> GaussianRBM.
-2026-12-03 05:52:49,093 - learnergy.models.bernoulli.rbm — INFO — Overriding class: Model -> RBM.
-2026-12-03 05:52:49,093 - learnergy.core.model — DEBUG — Device: cuda.
-2026-12-03 05:52:49,117 - learnergy.models.bernoulli.rbm — INFO — Class overrided.
-2026-12-03 05:52:49,117 - learnergy.models.bernoulli.rbm — DEBUG — Size: (2000, 1000) | Learning: CD-1 | Hyperparameters: lr = 1e-05, momentum = 0.95, decay = 0.0001, T = 1.0.
-2026-12-03 05:52:49,117 - learnergy.models.gaussian.gaussian_rbm — INFO — Class overrided.
-2026-12-03 05:52:49,117 - learnergy.models.gaussian.gaussian_rbm — INFO — Class overrided.
-2026-12-03 05:52:49,117 - learnergy.models.deep.dbn — INFO — Class overrided.
-2026-12-03 05:52:49,118 - learnergy.models.deep.dbn — DEBUG — Number of layers: 2.
-/workspace/mf/env-gpu/.pixi/envs/default/lib/python3.11/site-packages/pytorch_lightning/utilities/parsing.py:213: Attribute 'encoder' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['encoder'])`.
-PARAMS 1 3708250
-PARAMS 2 3708250
-PARAMS 3 3879800
-/workspace/mf/env-gpu/.pixi/envs/default/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.2.2 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
-https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
-  warnings.warn(
-HERE UTILS False _chunk_MASTERL1B_2668100_19_20260812_0059_0109_V01_firedgrid_0.tif gtiff runs/tracks/MASTERL1B_2668100_19_20260812_0059_0109_V01/_chunk_MASTERL1B_2668100_19_20260812_0059_0109_V01_firedgrid_0.tif
-(50, 238, 1002)
-SCENE 0 (238, 1002) valid samples: 236000
-SCENE PASS RUNTIME 0.4140354539267719 TOTAL VALID 236000
-DATA (236000, 450) (236000, 3)
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:01<00:13,  1.24s/it] 17%|█▋        | 2/12 [00:01<00:05,  1.71it/s] 25%|██▌       | 3/12 [00:01<00:03,  2.68it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.65it/s] 42%|████▏     | 5/12 [00:01<00:01,  4.55it/s] 50%|█████     | 6/12 [00:01<00:01,  5.33it/s] 58%|█████▊    | 7/12 [00:01<00:00,  5.96it/s] 67%|██████▋   | 8/12 [00:02<00:00,  6.49it/s] 75%|███████▌  | 9/12 [00:02<00:00,  6.78it/s] 83%|████████▎ | 10/12 [00:02<00:00,  6.81it/s] 92%|█████████▏| 11/12 [00:02<00:00,  6.77it/s]100%|██████████| 12/12 [00:02<00:00,  6.76it/s]100%|██████████| 12/12 [00:02<00:00,  4.47it/s]
-AVERAGE INFERENCE 0.06767245133717854
-{"core": [0, 1000], "read": [0, 1002], "valid": 235764, "sec": 8.09}
-/workspace/mf/env-gpu/.pixi/envs/default/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.2.2 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
-https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
-  warnings.warn(
-HERE UTILS False _chunk_MASTERL1B_2668100_19_20260812_0059_0109_V01_firedgrid_1000.tif gtiff runs/tracks/MASTERL1B_2668100_19_20260812_0059_0109_V01/_chunk_MASTERL1B_2668100_19_20260812_0059_0109_V01_firedgrid_1000.tif
-(50, 238, 1004)
-SCENE 0 (238, 1004) valid samples: 236472
-SCENE PASS RUNTIME 0.42908847494982183 TOTAL VALID 236472
-DATA (236472, 450) (236472, 3)
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:09,  1.14it/s] 17%|█▋        | 2/12 [00:01<00:04,  2.30it/s] 25%|██▌       | 3/12 [00:01<00:02,  3.36it/s] 33%|███▎      | 4/12 [00:01<00:01,  4.23it/s] 42%|████▏     | 5/12 [00:01<00:01,  5.06it/s] 50%|█████     | 6/12 [00:01<00:01,  5.77it/s] 58%|█████▊    | 7/12 [00:01<00:00,  6.25it/s] 67%|██████▋   | 8/12 [00:01<00:00,  6.65it/s] 75%|███████▌  | 9/12 [00:01<00:00,  7.01it/s] 83%|████████▎ | 10/12 [00:02<00:00,  7.24it/s] 92%|█████████▏| 11/12 [00:02<00:00,  7.47it/s]100%|██████████| 12/12 [00:02<00:00,  7.33it/s]100%|██████████| 12/12 [00:02<00:00,  5.18it/s]
-AVERAGE INFERENCE 0.038969178994496666
-{"core": [1000, 2000], "read": [998, 2002], "valid": 236000, "sec": 7.82}
-/workspace/mf/env-gpu/.pixi/envs/default/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.2.2 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
-https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
-  warnings.warn(
-HERE UTILS False _chunk_MASTERL1B_2668100_19_20260812_0059_0109_V01_firedgrid_2000.tif gtiff runs/tracks/MASTERL1B_2668100_19_20260812_0059_0109_V01/_chunk_MASTERL1B_2668100_19_20260812_0059_0109_V01_firedgrid_2000.tif
-(50, 238, 1004)
-SCENE 0 (238, 1004) valid samples: 236472
-SCENE PASS RUNTIME 0.3692116111051291 TOTAL VALID 236472
-DATA (236472, 450) (236472, 3)
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:10,  1.05it/s] 17%|█▋        | 2/12 [00:01<00:04,  2.15it/s] 25%|██▌       | 3/12 [00:01<00:02,  3.26it/s] 33%|███▎      | 4/12 [00:01<00:01,  4.28it/s] 42%|████▏     | 5/12 [00:01<00:01,  5.19it/s] 50%|█████     | 6/12 [00:01<00:01,  5.95it/s] 58%|█████▊    | 7/12 [00:01<00:00,  6.59it/s] 67%|██████▋   | 8/12 [00:01<00:00,  7.08it/s] 75%|███████▌  | 9/12 [00:01<00:00,  7.49it/s] 83%|████████▎ | 10/12 [00:02<00:00,  7.62it/s] 92%|█████████▏| 11/12 [00:02<00:00,  7.77it/s]100%|██████████| 12/12 [00:02<00:00,  7.91it/s]100%|██████████| 12/12 [00:02<00:00,  5.26it/s]
-AVERAGE INFERENCE 0.03293520212173462
-{"core": [2000, 3000], "read": [1998, 3002], "valid": 236000, "sec": 7.4}
-/workspace/mf/env-gpu/.pixi/envs/default/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.2.2 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
-https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
-  warnings.warn(
-HERE UTILS False _chunk_MASTERL1B_2668100_19_20260812_0059_0109_V01_firedgrid_3000.tif gtiff runs/tracks/MASTERL1B_2668100_19_20260812_0059_0109_V01/_chunk_MASTERL1B_2668100_19_20260812_0059_0109_V01_firedgrid_3000.tif
-(50, 238, 536)
-SCENE 0 (238, 536) valid samples: 125828
-SCENE PASS RUNTIME 0.20731196994893253 TOTAL VALID 125828
-DATA (125828, 450) (125828, 3)
-  0%|          | 0/7 [00:00<?, ?it/s] 14%|█▍        | 1/7 [00:00<00:03,  1.90it/s] 29%|██▊       | 2/7 [00:00<00:01,  3.49it/s] 43%|████▎     | 3/7 [00:00<00:00,  4.79it/s] 57%|█████▋    | 4/7 [00:00<00:00,  5.82it/s] 71%|███████▏  | 5/7 [00:00<00:00,  6.57it/s] 86%|████████▌ | 6/7 [00:01<00:00,  7.10it/s]100%|██████████| 7/7 [00:01<00:00,  7.45it/s]100%|██████████| 7/7 [00:01<00:00,  5.67it/s]
-AVERAGE INFERENCE 0.0333406925201416
-{"core": [3000, 3534], "read": [2998, 3534], "valid": 125592, "sec": 3.87}
-{"input": "ingest/MASTERL1B_2668100_19_20260812_0059_0109_V01/MASTERL1B_2668100_19_20260812_0059_0109_V01_firedgrid.tif", "size": [3534, 238], "device": "cuda", "torch": "2.13.0", "cuda": "12.9", "gpu": "Quadro RTX 6000", "valid_px": 833356, "n_clusters": 70, "elapsed_s": 28.8, "peak_rss_mb": 7745.0390625, "peak_vram_mb": 549.60107421875, "outputs": {"MASTERL1B_2668100_19_20260812_0059_0109_V01_firedgrid.heir_id.tif": "9a5b316c7963f2af0eb37200cc4aae70a6d7bccf719c1cf5e3ea7525d99fc828", "MASTERL1B_2668100_19_20260812_0059_0109_V01_firedgrid.heir_prob.tif": "402a0d2febc01fce5e3d9b55eaa0062aa3bb1f70a94b8d8e7bbee29ff2b5ae18", "MASTERL1B_2668100_19_20260812_0059_0109_V01_firedgrid.pca8.tif": "8155179a41c312893ff7a98e38a906637ef6ddd25b844bd62c73cb69e080f257", "MASTERL1B_2668100_19_20260812_0059_0109_V01_firedgrid.cluster_stats.npz": "a01aad1cdb8fc4870b6ca0f572d80c2dff87ac0d6a62252ae7fb2ed9392f0d68"}}
-	Command being timed: "/workspace/mf/env-gpu/.pixi/envs/default/bin/python scripts/run_track.py ingest/MASTERL1B_2668100_19_20260812_0059_0109_V01/MASTERL1B_2668100_19_20260812_0059_0109_V01_firedgrid.tif runs/tracks/MASTERL1B_2668100_19_20260812_0059_0109_V01 --device cuda --pca runs/pca_basis_track11.npz"
-	User time (seconds): 22.25
-	System time (seconds): 15.99
-	Percent of CPU this job got: 99%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:38.35
-	Average shared text size (kbytes): 0
-	Average unshared data size (kbytes): 0
-	Average stack size (kbytes): 0
-	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 7930920
-	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 1
-	Minor (reclaiming a frame) page faults: 2413795
-	Voluntary context switches: 789
-	Involuntary context switches: 447
-	Swaps: 0
-	File system inputs: 3264
-	File system outputs: 349392
-	Socket messages sent: 0
-	Socket messages received: 0
-	Signals delivered: 0
-	Page size (bytes): 4096
-	Exit status: 0
