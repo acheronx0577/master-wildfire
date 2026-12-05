@@ -1,205 +1,233 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MASTER — Smoke / cloud / fire</title>
-    <link rel="stylesheet" href="/static/css/globals.css" />
-    <link rel="stylesheet" href="/static/css/app.css" />
-  </head>
-  <body class="appShell">
-    <header class="topBar">
-      <div class="titleRow">
-        <h1 class="appTitle">MASTER classifier</h1>
-        <span class="mono-sm titleTag">Sand Creek</span>
-      </div>
-      <div class="statChips" id="statChips" aria-live="polite">
-        <span class="statChip muted" id="chipIdle">Ready when you are</span>
-        <span class="statChip" id="chipDevice" hidden></span>
-        <span class="statChip" id="chipTracks" hidden></span>
-        <span class="statChip statChipWide" id="chipModel" hidden></span>
-      </div>
-    </header>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Smoke &amp; Fire Map — Sand Creek</title>
+<link rel="stylesheet" href="/static/css/v3.css" />
+</head>
+<body data-state="idle" data-source="sample">
+<a class="skip mono-sm" href="#stage">Skip to the map</a>
+<div class="progress" aria-hidden="true"><span class="progress-fill"></span></div>
 
-    <div class="appFrame">
-      <aside class="sidebar">
-        <div class="sidebarScroll">
-          <div id="modelBanner" class="modelBanner" hidden role="status"></div>
+<header class="nav container">
+  <a class="brand" href="#" aria-label="Smoke and Fire Map, start">
+    <span class="brand-word">Smoke &amp; Fire Map</span><span class="brand-sub mono-sm">NASA airborne photos</span>
+  </a>
+  <button class="nav-link mono-sm" type="button" id="ownDataBtn" aria-haspopup="dialog" aria-controls="ownData">
+    <span class="nav-link-label src-sample">Use your own data</span>
+    <span class="nav-link-label src-file">Using: your file · Change</span>
+    <span class="ul" aria-hidden="true"></span>
+  </button>
+</header>
 
-          <section class="step">
-            <header class="stepHead">
-              <span class="stepNum">1</span>
-              <div>
-                <h2 class="stepTitle">Choose data</h2>
-                <p class="stepHint">Bundled Sand Creek flight is selected by default — you can run right away.</p>
-              </div>
-            </header>
-            <div class="field">
-              <label class="choiceRow">
-                <input type="radio" name="dataMode" value="sandcreek" checked />
-                <span>Sand Creek sample flight (recommended)</span>
-              </label>
-              <label class="choiceRow">
-                <input type="radio" name="dataMode" value="upload" />
-                <span>Upload my own L1B file(s)</span>
-              </label>
-            </div>
-            <label class="fileDrop" id="fileDrop" hidden>
-              <input id="fileInput" type="file" accept=".hdf,.he5" multiple />
-              <span>Tap or drop HDF granules here</span>
-              <span class="fileList" id="fileList">No files yet</span>
-            </label>
-            <input id="pathText" type="hidden" value="l1b/MASTERL1B_2668100_*.hdf" />
-          </section>
 
-          <section class="step">
-            <header class="stepHead">
-              <span class="stepNum">2</span>
-              <div>
-                <h2 class="stepTitle">Pick a track</h2>
-                <p class="stepHint">One track is quickest (~30 seconds). Choose “All tracks” only if you need the full flight.</p>
-              </div>
-            </header>
-            <select id="runTrackChoice" class="select"></select>
-          </section>
+<main>
+  <section class="stage" id="stage" tabindex="-1" aria-label="Sand Creek, Track 01: photo and labelled map, north up">
+    <div class="layer" data-layer="true" data-q="0"><div class="track"><img class="img-layer" data-src="photo" alt="Aerial photo of the Sand Creek fire, 11 August 2026, Track 01, true colour" draggable="false" /></div><p class="tile-cap"><span class="mono-sm">True colour</span> <span class="tile-line">What your eye would see from the plane.</span></p></div>
+    <div class="layer" data-layer="ir" data-q="1"><div class="track"><img class="img-layer" data-src="swir" alt="Same view in short-wave infrared" draggable="false" /></div><p class="tile-cap"><span class="mono-sm">Infrared</span> <span class="tile-line">Sees through thin smoke. Cloud stays white, plants look green.</span></p></div>
+    <div class="layer" data-layer="heat" data-q="2"><div class="track"><img class="img-layer" data-src="thermal" alt="Same view as a heat picture" draggable="false" /></div><p class="tile-cap"><span class="mono-sm">Heat</span> <span class="tile-line">Ground temperature. Cold cloud tops look dark, hot ground bright.</span></p></div>
+    <div class="layer" data-layer="labels" data-q="3"><div class="track"><img class="img-layer" data-src="classes" alt="Labelled map: fire, smoke, cloud, land, water" draggable="false" /></div><p class="tile-cap"><span class="mono-sm">Labels</span> <span class="tile-line">What the app decided for each pixel.</span></p></div>
+    <div class="shade shade-hero" aria-hidden="true"></div>
+    <div class="shade shade-run" aria-hidden="true"></div>
 
-          <section class="step stepRun">
-            <header class="stepHead">
-              <span class="stepNum">3</span>
-              <div>
-                <h2 class="stepTitle">Run</h2>
-                <p class="stepHint">We’ll label smoke, clouds, fire, land, and water on your swath.</p>
-              </div>
-            </header>
-
-            <div id="errorBox" class="errorBox" role="alert"></div>
-
-            <div id="progressBlock" class="progressBlock">
-              <p id="progressPhase" class="progressPhase">Ready</p>
-              <div class="progressTrack" aria-hidden="true">
-                <div id="progressFill" class="progressFill"></div>
-              </div>
-              <p id="progressEta" class="progressEta"></p>
-            </div>
-
-            <button id="runBtn" class="runBtnPrimary" type="button">Run classification</button>
-          </section>
-
-          <details class="advancedDetails">
-            <summary>Advanced options</summary>
-            <div class="advancedBody">
-              <div class="field">
-                <span class="fieldLabel">Custom L1B path or folder</span>
-                <input id="customPath" class="input" type="text" placeholder="Optional glob, e.g. l1b_0828/MASTERL1B_*.hdf" />
-              </div>
-              <div class="field">
-                <span class="fieldLabel">Model file</span>
-                <input id="modelPath" class="input" type="text" />
-              </div>
-              <div class="field">
-                <span class="fieldLabel">Device</span>
-                <div class="deviceRow" role="radiogroup" aria-label="Device">
-                  <label class="chip"
-                    ><input type="radio" name="device" value="Auto" checked /><span>Auto</span></label
-                  >
-                  <label class="chip"
-                    ><input type="radio" name="device" value="CPU" /><span>CPU</span></label
-                  >
-                  <label class="chip"
-                    ><input type="radio" name="device" value="GPU" /><span>GPU</span></label
-                  >
-                </div>
-              </div>
-              <label class="checkRow">
-                <input id="writeGeotiff" type="checkbox" checked />
-                <span>Save GeoTIFF map files</span>
-              </label>
-              <details class="samplesDetails" id="samplesDetails" hidden>
-                <summary>Local L1B paths on disk</summary>
-                <p id="samplesList" class="samplesList mono-sm"></p>
-              </details>
-            </div>
-          </details>
-
-          <div class="field" id="resultTrackField" hidden>
-            <span class="fieldLabel">View another processed track</span>
-            <select id="trackChoice" class="select"></select>
-          </div>
-        </div>
-      </aside>
-
-      <main class="workspace">
-        <section class="compareCard">
-          <header class="compareHead">
-            <div class="compareHeadLeft">
-              <span class="compareTitle">Image compare</span>
-              <div class="viewToggle" role="tablist">
-                <button type="button" class="viewBtn active" data-view="slider" id="viewSlider">Drag slider</button>
-                <button type="button" class="viewBtn" data-view="side" id="viewSide">Side by side</button>
-              </div>
-            </div>
-            <div class="dlWrap">
-              <div class="dlIcons" id="dlIcons" aria-label="Downloads"></div>
-              <details class="dlMenu" id="dlMenu" hidden>
-                <summary class="dlMenuBtn">Download</summary>
-                <div class="dlMenuList" id="dlMenuList"></div>
-              </details>
-            </div>
-          </header>
-
-          <div class="compareStage" id="compareStage">
-            <div class="comparePlaceholder" id="comparePlaceholder">
-              <div class="placeholderGlyph" aria-hidden="true"></div>
-              <p class="placeholderTitle">Your map will appear here</p>
-              <p class="placeholderHint">Choose data and tap Run — drag the slider to compare photo and color classes.</p>
-            </div>
-
-            <div class="sliderView" id="sliderView" hidden>
-              <div class="sliderLabels">
-                <span class="edgeLabel">Photo + labels</span>
-                <span class="edgeLabel">Color map</span>
-              </div>
-              <div class="sliderFrame" id="sliderFrame">
-                <img id="maskImg" class="compareImg" alt="" />
-                <div class="overlayClip" id="overlayClip">
-                  <img id="overlayImg" class="compareImg" alt="" />
-                </div>
-                <div
-                  class="sliderDivider"
-                  id="sliderDivider"
-                  role="separator"
-                  aria-orientation="vertical"
-                  aria-valuemin="5"
-                  aria-valuemax="95"
-                  aria-valuenow="50"
-                >
-                  <span class="sliderHandle"></span>
-                </div>
-              </div>
-            </div>
-
-            <div class="sideView" id="sideView" hidden>
-              <div class="sidePane">
-                <span class="paneLabel">Photo + labels</span>
-                <img id="overlayImgSide" class="compareImg" alt="" />
-              </div>
-              <div class="sidePane">
-                <span class="paneLabel">Color map</span>
-                <img id="maskImgSide" class="compareImg" alt="" />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <aside class="classPanel" id="classPanel">
-          <p class="panelTitle">What we found</p>
-          <p class="panelHint">Share of each class in this track</p>
-          <div class="stackBar" id="stackBar" title="Class share"></div>
-          <ul class="classGrid" id="classGrid"></ul>
-        </aside>
-      </main>
+    <div class="divider" aria-hidden="true"><span class="divider-line"></span></div>
+    <div class="handle" role="slider" tabindex="0" aria-label="Compare the left and right pictures" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% photo">
+      <span class="mono-sm h-left">True colour</span><span class="handle-arrows" aria-hidden="true">‹ ›</span><span class="mono-sm h-right">Labels</span>
     </div>
 
-    <script src="/static/js/app.js" type="module"></script>
-  </body>
+
+    <div class="minimap" aria-label="Where you are on the track">
+      <div class="minimap-strip" role="slider" tabindex="0" aria-label="Move along the track" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40">
+        <img class="img-mini" src="/static/img/map-mini.png" alt="" draggable="false" />
+        <span class="minimap-box" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- map frame row (Oreana mono corners): orientation · what to look at · zoom -->
+    <div class="mapbar" aria-label="Map tools">
+      <div class="orient">
+        <span class="north mono-sm" aria-label="North is up"><span class="north-arrow" aria-hidden="true">↑</span> N</span>
+        <span class="scale mono-sm"><span class="scale-bar" aria-hidden="true"></span><span class="scale-label">10 km</span></span>
+        <span class="mono-sm flight">Flew west → east</span>
+      </div>
+      <!-- Results: what to look at. Air version-compare (pick each side + view toggle), Apple map layer thumbnails -->
+    <div class="viewbar" role="group" aria-label="Choose pictures">
+      <button type="button" class="vpick" id="pickL" aria-haspopup="menu" aria-expanded="false" aria-controls="layerMenu"><span class="mono-sm vside">Left</span><span class="vname">True colour</span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="vmode" role="group" aria-label="View">
+        <button type="button" class="vm" data-mode="compare" aria-pressed="true"><span class="mono-sm">Compare</span></button>
+        <button type="button" class="vm" data-mode="grid" aria-pressed="false"><span class="mono-sm">All four</span></button>
+      </div>
+      <button type="button" class="vpick" id="pickR" aria-haspopup="menu" aria-expanded="false" aria-controls="layerMenu"><span class="mono-sm vside">Right</span><span class="vname">Labels</span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="layer-menu" id="layerMenu" role="menu" aria-labelledby="layerMenuTitle">
+        <p class="mono-sm lm-title" id="layerMenuTitle">Left side shows</p>
+        <ul role="none">
+            <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="lopt" data-layer="true"><img src="/static/img/thumb-photo.png" alt="" /><span class="lopt-txt"><span class="lopt-name">True colour</span><span class="lopt-line">What your eye would see from the plane.</span></span></button></li>
+            <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="lopt" data-layer="ir"><img src="/static/img/thumb-swir.png" alt="" /><span class="lopt-txt"><span class="lopt-name">Infrared</span><span class="lopt-line">Sees through thin smoke. Cloud stays white, plants look green.</span></span></button></li>
+            <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="lopt" data-layer="heat"><img src="/static/img/thumb-thermal.png" alt="" /><span class="lopt-txt"><span class="lopt-name">Heat</span><span class="lopt-line">Ground temperature. Cold cloud tops look dark, hot ground bright.</span></span></button></li>
+            <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="lopt" data-layer="labels"><img src="/static/img/thumb-classes.png" alt="" /><span class="lopt-txt"><span class="lopt-name">Labels</span><span class="lopt-line">What the app decided for each pixel.</span></span></button></li>
+        </ul>
+      </div>
+    </div>
+      <div class="zoom">
+        <button type="button" class="zbtn" id="zoomOut" aria-label="Zoom out">−</button>
+        <span class="mono-sm zlabel" aria-live="polite">Whole track</span>
+        <button type="button" class="zbtn" id="zoomIn" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+
+
+  <!-- IDLE: Oreana home hero + Leonardo AI one-button hero -->
+  <section class="hero container" aria-labelledby="heroTitle">
+    <div class="hero-cols">
+      <div class="hero-tagline">
+        <h1 id="heroTitle" class="reveal">Where does the smoke end and the fire begin?</h1>
+      </div>
+      <aside class="hero-aside">
+        <div class="aside-top">
+          <p class="h5 reveal src-sample">On 11 August 2026 a NASA plane photographed the Sand Creek fire in Montana. Press the button and every pixel gets a label: fire, smoke, cloud, land or water.</p>
+          <p class="h5 reveal src-file">Your file is ready: <span class="file-name">MASTERL1B_2668100_11_…_V01.hdf</span>. Press the button and every pixel gets a label.</p>
+          <button class="cta cta-run" type="button" id="runBtn">
+            <span class="cta-label src-sample">Classify Sand Creek</span>
+            <span class="cta-label src-file">Classify your file</span>
+            <span class="cta-meta mono-sm">About 30 s</span>
+          </button>
+        </div>
+        <div class="aside-bottom">
+          <p class="mono-sm">Sand Creek, Montana · Track 01</p>
+          <p class="mono-sm">11 Aug 2026 · 20:37–20:45 UTC</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RUNNING: real pipeline stages, elapsed time, no countdown -->
+  <section class="running container" aria-live="polite" aria-labelledby="runTitle">
+    <div class="run-cols">
+      <div class="run-count">
+        <p class="mono-sm run-k" id="runTitle">Time so far</p>
+        <p class="run-num">0:14</p>
+      </div>
+      <div class="run-side">
+        <p class="mono-sm run-meta">Stage 4 of 5 · Track 1 of 1</p>
+        <ol class="run-steps">
+          <li class="done">Getting the map maker ready</li>
+          <li class="done">Reading the flight file</li>
+          <li class="done">Measuring every pixel</li>
+          <li class="now" aria-current="step">Labelling every pixel</li>
+          <li>Saving your maps</li>
+        </ol>
+        <p class="run-note">One track usually takes about half a minute. All 19 tracks take about 10 minutes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ERRORS -->
+  <section class="error container err-file" role="alert" aria-labelledby="errFileT">
+    <p class="mono-sm err-k">Nothing was changed</p>
+    <h2 id="errFileT" class="err-h">We can’t read that file.</h2>
+    <p class="err-p">“notes-renamed.hdf” is empty or isn’t a NASA flight photo file. Pick another file, or go back to the Sand Creek sample.</p>
+    <div class="err-actions">
+      <button class="cta" type="button" id="errFilePick"><span class="cta-label">Choose another file</span></button>
+      <button class="ghost" type="button" id="errFileSample"><span>Use the Sand Creek sample</span><span class="ul" aria-hidden="true"></span></button>
+    </div>
+  </section>
+  <section class="error container err-model" role="alert" aria-labelledby="errModelT">
+    <p class="mono-sm err-k">One-time setup needed</p>
+    <h2 id="errModelT" class="err-h">The map maker isn’t set up on this computer yet.</h2>
+    <p class="err-p">It needs a one-time setup that takes about 20 minutes. Run the setup, then press Check again. You don’t need to reload the page.</p>
+    <div class="err-actions">
+      <button class="cta" type="button" id="errModelCheck"><span class="cta-label">Check again</span></button>
+      <button class="ghost" type="button" id="errModelHelp"><span>Show me how to set it up</span><span class="ul" aria-hidden="true"></span></button>
+    </div>
+  </section>
+
+  <!-- DONE: results band -->
+  <section class="band" aria-label="What the map shows">
+    <div class="band-cols container">
+      <div class="stat">
+        <p class="stat-num">45.3<span>%</span></p>
+        <p class="stat-text">of this 104 km strip is smoke. Fire covers 0.6%, in the western third.</p>
+      </div>
+      <div class="legend" aria-label="Legend: share of Track 01">
+        <div class="share" aria-hidden="true">
+          <span style="--w:45.3;--c:#d9b26f"></span><span style="--w:0.6;--c:#ff2222"></span><span style="--w:0.7;--c:#33ddff"></span><span style="--w:53.5;--c:#2e9e3c"></span>
+        </div>
+        <ul class="groups">
+          <li class="g">
+            <p class="g-head"><span class="sw" style="--c:#d9b26f"></span><span class="sw sw-in" style="--c:#ff9900"></span><span class="g-name">Smoke</span><b>45.3%</b></p>
+            <p class="g-sub">Haze 44.8 · Column 0.5</p>
+          </li>
+          <li class="g">
+            <p class="g-head"><span class="sw" style="--c:#ff2222"></span><span class="g-name">Fire</span><b>0.6%</b></p>
+            <p class="g-sub">Hot spots</p>
+          </li>
+          <li class="g">
+            <p class="g-head"><span class="sw" style="--c:#ffee55"></span><span class="sw sw-in" style="--c:#33ddff"></span><span class="g-name">Cloud</span><b>0.7%</b></p>
+            <p class="g-sub">Thin 0.2 · Broken off 0.5</p>
+          </li>
+          <li class="g">
+            <p class="g-head"><span class="sw" style="--c:#2e9e3c"></span><span class="g-name">Land</span><b>53.5%</b></p>
+            <p class="g-sub">Water: none here</p>
+          </li>
+        </ul>
+      </div>
+      <div class="dl">
+        <div class="dl-menu" id="dlMenu" role="menu" aria-label="Download formats">
+          <a role="menuitem" href="#"><span>Photo</span><span class="mono-sm">PNG</span></a>
+          <a role="menuitem" href="#"><span>Labelled map</span><span class="mono-sm">PNG</span></a>
+          <a role="menuitem" href="#"><span>Map for GIS apps</span><span class="mono-sm">GeoTIFF</span></a>
+          <a role="menuitem" href="#"><span>How sure, per pixel</span><span class="mono-sm">GeoTIFF</span></a>
+          <a role="menuitem" href="#"><span>Raw numbers</span><span class="mono-sm">NPZ</span></a>
+        </div>
+        <button class="cta cta-dl" type="button" id="dlBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="dlMenu">
+          <span class="cta-label">Download</span><span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <p class="caveat">How sure? On flights it never saw, it matched NASA’s laser check 68% of the time — 45% for thin cloud. This track was used to teach it.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Phone / small-screen dock: the one action is always on screen (Photoroom bottom bar) -->
+<div class="dock" aria-label="Actions">
+  <div class="dock-idle">
+    <button class="cta cta-run" type="button"><span class="cta-label src-sample">Classify Sand Creek</span><span class="cta-label src-file">Classify your file</span><span class="cta-meta mono-sm">About 30 s</span></button>
+  </div>
+  <div class="dock-done">
+    <button class="cta cta-dl2" type="button" id="dlBtn2" aria-haspopup="menu" aria-expanded="false" aria-controls="dlMenu"><span class="cta-label">Download</span><span class="chev" aria-hidden="true">▾</span></button>
+  </div>
+</div>
+
+<!-- "Use your own data": Oreana full-screen Menu composition -->
+<div class="own" id="ownData" role="dialog" aria-modal="true" aria-labelledby="ownTitle" inert>
+  <div class="own-body container">
+    <div class="own-col">
+      <p class="mono-sm own-kicker" id="ownTitle">What should we classify?</p>
+      <ul class="own-links" role="radiogroup" aria-label="Data to classify">
+        <li><button type="button" role="radio" class="own-big opt-sample">Sand Creek sample <span class="mono-sm tag">Using</span></button></li>
+        <li><button type="button" role="radio" class="own-big opt-file">Your own file <span class="mono-sm tag tag-file">Using</span><span class="mono-sm hint">NASA MASTER .hdf</span></button></li>
+      </ul>
+      <input type="file" id="fileInput" accept=".hdf,.he5" hidden />
+      <p class="own-file mono-sm src-file-only" hidden>Picked: <span class="file-name"></span></p>
+    </div>
+    <div class="own-col own-side">
+      <div class="own-field src-sample-only">
+        <label class="mono-sm" for="trackSel">Which part of the flight</label>
+        <select id="trackSel" class="own-select"><option>Track 01 — about 30 seconds</option><option>All 19 tracks — about 10 minutes</option></select>
+      </div>
+      <details class="own-more"><summary class="mono-sm">More settings</summary>
+        <p>Save maps for GIS apps (GeoTIFF): on</p>
+        <p>Map maker file: the one set up on this computer</p>
+        <p>Runs on this computer’s processor</p>
+      </details>
+      <button class="cta" type="button" id="ownRun"><span class="cta-label src-sample">Classify Sand Creek</span><span class="cta-label src-file">Classify your file</span></button>
+    </div>
+  </div>
+  <button class="nav-link mono-sm own-close" type="button" id="ownClose"><span class="nav-link-label">Close</span><span class="ul" aria-hidden="true"></span></button>
+</div>
+
+<script src="/static/js/app.js?v=3"></script>
+</body>
 </html>

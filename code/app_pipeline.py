@@ -8,9 +8,10 @@ import glob
 import json
 import os
 import pickle
+import shutil
 import sys
 from dataclasses import dataclass
-from typing import Callable, Iterable, Optional
+from typing import Any, Callable, Iterable, Optional
 
 import numpy as np
 import rasterio
@@ -26,8 +27,21 @@ if _CODE not in sys.path:
 import selflearn as S  # noqa: E402
 
 DEFAULT_MODEL = os.path.join(_ROOT, "out", "selflearn", "model.pkl")
-MODEL_SETUP_COMMAND = "python code/selflearn.py"
+MODEL_SETUP_COMMAND = "python3 code/selflearn.py"
 DEFAULT_SAND_CREEK_GLOB = "l1b/MASTERL1B_2668100_*.hdf"
+
+ACCURACY_CAVEAT = (
+    "How sure? On flights it never saw, it matched NASA’s laser check 68% of the time "
+    "— 45% for thin cloud. This track was used to teach it."
+)
+
+
+class AppUserError(Exception):
+    """Friendly, screen-safe errors (no Python trace text)."""
+
+    def __init__(self, kind: str, message: str) -> None:
+        self.kind = kind
+        super().__init__(message)
 
 CLASS_FRIENDLY: dict[str, tuple[str, str]] = {
     "not_classified": ("Not classified", "Sun was too low here, so this pixel was skipped."),
@@ -107,10 +121,9 @@ def track_id_from_path(hdf_path: str) -> str:
 def ensure_model(model_path: str) -> str:
     model_path = os.path.expanduser(model_path or DEFAULT_MODEL)
     if not os.path.isfile(model_path):
-        raise FileNotFoundError(
-            "We could not find the classifier model (model.pkl). "
-            f"From the repo folder, run: {MODEL_SETUP_COMMAND} "
-            "(needs Sand Creek L1B in l1b/; takes a few minutes on CPU)."
+        raise AppUserError(
+            "model_missing",
+            "The map maker isn’t set up on this computer yet.",
         )
     return model_path
 
@@ -159,7 +172,7 @@ def predict_one_track(
     share = {name: round(100 * float((fin == k).mean()), 2) for k, name, _, _ in CLASS_INFO}
 
     rgb = np.dstack([np.clip(b[i] / np.percentile(b[i], 98), 0, 1) for i in (4, 2, 0)]) ** 0.8
-    tick(1.0, "Done")
+    tick(0.82, "Classifier predict")
     return TrackResult(
         track_id=t,
         hdf_path=hdf_path,
@@ -320,6 +333,249 @@ def sand_creek_track_ids() -> list[str]:
     return ids if ids else [f"{i:02d}" for i in range(1, 20)]
 
 
+def _stretch(a: np.ndarray, lo: float = 2, hi: float = 98) -> np.ndarray:
+    v = np.nanpercentile(a, [lo, hi])
+    return np.clip((a - v[0]) / (v[1] - v[0] + 1e-9), 0, 1)
+
+
+def _radiometric_views(b: np.ndarray) -> dict[str, np.ndarray]:
+    """Same formulas as code/make_click_tool.py."""
+    return {
+        "true": np.dstack([_stretch(b[i]) for i in (4, 2, 0)]) ** 0.8,
+        "swir": np.dstack([_stretch(b[i]) for i in (20, 8, 4)]),
+        "thermal": np.repeat(_stretch(b[47], 1, 99)[..., None], 3, -1),
+    }
+
+
+def _north_up_grid(lat: np.ndarray, lon: np.ndarray) -> tuple[int, int, float, float, float, float, float]:
+    ok = np.isfinite(lat) & np.isfinite(lon) & (np.abs(lat) <= 90)
+    lat0 = float(np.nanmean(lat[ok]))
+    kx = np.cos(np.radians(lat0))
+    dy = np.nanmedian(np.hypot(np.diff(lat, axis=0), np.diff(lon, axis=0) * kx))
+    dx = np.nanmedian(np.hypot(np.diff(lat, axis=1), np.diff(lon, axis=1) * kx))
+    res = float(min(dx, dy))
+    w, e, s, n = float(lon[ok].min()), float(lon[ok].max()), float(lat[ok].min()), float(lat[ok].max())
+    nx = int(np.ceil((e - w) * kx / res)) + 1
+    ny = int(np.ceil((n - s) / res)) + 1
+    resx = res / kx
+    m_px = res * 111_320.0
+    return ny, nx, res, resx, w, n, m_px
+
+
+def _regrid_rgba(
+    lat: np.ndarray,
+    lon: np.ndarray,
+    rgb: np.ndarray,
+    *,
+    ny: int,
+    nx: int,
+    res: float,
+    resx: float,
+    w: float,
+    n: float,
+    max_dist: float,
+) -> np.ndarray:
+    from PIL import Image
+
+    ok = np.isfinite(lat) & np.isfinite(lon) & (np.abs(lat) <= 90)
+    lat0 = float(np.nanmean(lat[ok]))
+    kx = np.cos(np.radians(lat0))
+    tree = cKDTree(np.c_[lat[ok], lon[ok] * kx])
+    gy, gx = np.mgrid[0:ny, 0:nx]
+    glat = n - (gy + 0.5) * res
+    glon = w + (gx + 0.5) * resx
+    dist, idx = tree.query(np.c_[glat.ravel(), glon.ravel() * kx], distance_upper_bound=max_dist)
+    hit = np.isfinite(dist)
+    flat = np.asarray(rgb, dtype=np.uint8).reshape(-1, 3)[ok.ravel()]
+    out = np.zeros((ny * nx, 4), np.uint8)
+    out[hit, :3] = flat[idx[hit]]
+    out[hit, 3] = 255
+    return out.reshape(ny, nx, 4)
+
+
+def _fire_focus(classes: np.ndarray, lat: np.ndarray, lon: np.ndarray) -> dict[str, float]:
+    ok = np.isfinite(lat) & np.isfinite(lon)
+    fire = (classes == 1) & ok
+    if not fire.any():
+        smoke = (classes == 3) & ok
+        if smoke.any():
+            y, x = np.where(smoke)
+            cy, cx = int(y.mean()), int(x.mean())
+        else:
+            cy, cx = classes.shape[0] // 2, classes.shape[1] // 2
+    else:
+        y, x = np.where(fire)
+        cy, cx = int(y.mean()), int(x.mean())
+    return {"x": cx / classes.shape[1], "y": cy / classes.shape[0]}
+
+
+def build_results_summary(result: TrackResult, *, strip_km: float) -> dict[str, Any]:
+    s = result.share_pct
+    smoke = s.get("smoke", 0) + s.get("column_smoke", 0)
+    cloud = s.get("veil", 0) + s.get("detached_cloud", 0)
+    fire = s.get("fire_interim", 0)
+    land = s.get("land", 0)
+    water = s.get("water", 0)
+
+    fire_lon = np.nan
+    ok = np.isfinite(result.lon) & (result.classes == 1)
+    if ok.any():
+        fire_lon = float(np.nanmean(result.lon[ok]))
+    elif np.isfinite(result.lon).any():
+        fire_lon = float(np.nanpercentile(result.lon[np.isfinite(result.lon)], 25))
+    if np.isfinite(fire_lon):
+        lon_span = result.lon[np.isfinite(result.lon)]
+        third = "eastern" if fire_lon > np.nanmedian(lon_span) else "western" if fire_lon < np.nanmedian(lon_span) else "middle"
+    else:
+        third = "western"
+
+    main = round(smoke, 1)
+    stat_text = (
+        f"of this {strip_km:.0f} km strip is smoke. "
+        f"Fire covers {fire:.1f}%, in the {third} third."
+    )
+    groups = [
+        {
+            "name": "Smoke",
+            "pct": round(smoke, 1),
+            "colors": ["#d9b26f", "#ff9900"],
+            "sub": f"Haze {s.get('smoke', 0):.1f} · Column {s.get('column_smoke', 0):.1f}",
+        },
+        {
+            "name": "Fire",
+            "pct": round(fire, 1),
+            "colors": ["#ff2222"],
+            "sub": "Hot spots",
+        },
+        {
+            "name": "Cloud",
+            "pct": round(cloud, 1),
+            "colors": ["#ffee55", "#33ddff"],
+            "sub": f"Thin {s.get('veil', 0):.1f} · Broken off {s.get('detached_cloud', 0):.1f}",
+        },
+        {
+            "name": "Land",
+            "pct": round(land, 1),
+            "colors": ["#2e9e3c"],
+            "sub": "Water: none here" if water < 0.05 else f"Water {water:.1f}%",
+        },
+    ]
+    share_bar = [
+        ("smoke", smoke, "#d9b26f"),
+        ("fire", fire, "#ff2222"),
+        ("cloud", cloud, "#33ddff"),
+        ("land", land, "#2e9e3c"),
+    ]
+    return {
+        "stat_num": main,
+        "stat_text": stat_text,
+        "groups": groups,
+        "share_bar": [{"key": k, "pct": round(v, 1), "color": c} for k, v, c in share_bar if v > 0],
+        "caveat": ACCURACY_CAVEAT,
+    }
+
+
+def export_track_layers(
+    result: TrackResult,
+    work_dir: str,
+    job_id: str,
+    *,
+    progress: Optional[ProgressCb] = None,
+) -> dict[str, Any]:
+    """North-up registered PNG/WebP layers for the v3 UI."""
+    from PIL import Image
+
+    def tick(p: float, msg: str) -> None:
+        if progress:
+            progress(p, msg)
+
+    tick(0.86, "Saving your maps")
+    try:
+        b, _mu, _lat_h, _lon_h = S.load(result.hdf_path)
+    except Exception as e:
+        raise AppUserError("bad_file", "We can’t read that file.") from e
+
+    d = np.load(result.npz_path)
+    cls = d["classes"]
+    lat = d["lat"].astype(np.float64)
+    lon = d["lon"].astype(np.float64)
+    views = _radiometric_views(b)
+    lut = _class_lut_rgb()
+    labels_rgb = lut[cls.clip(0, len(lut) - 1)]
+
+    ok = np.isfinite(lat) & np.isfinite(lon) & (np.abs(lat) <= 90)
+    lat0 = float(np.nanmean(lat[ok]))
+    kx = np.cos(np.radians(lat0))
+    dy = np.nanmedian(np.hypot(np.diff(lat, axis=0), np.diff(lon, axis=0) * kx))
+    dx = np.nanmedian(np.hypot(np.diff(lat, axis=1), np.diff(lon, axis=1) * kx))
+    max_dist = 1.5 * max(dx, dy)
+    ny, nx, res, resx, w, n, m_px = _north_up_grid(lat, lon)
+
+    prefix = f"t{result.track_id}"
+    layer_files: dict[str, dict[str, str]] = {}
+    mapping = {
+        "photo": (views["true"], True),
+        "swir": (views["swir"], True),
+        "thermal": (views["thermal"], True),
+        "classes": (labels_rgb, False),
+    }
+    for key, (rgb, use_webp) in mapping.items():
+        src = (np.nan_to_num(rgb) * 255).astype(np.uint8) if rgb.dtype != np.uint8 else rgb
+        rgba = _regrid_rgba(
+            lat, lon, src, ny=ny, nx=nx, res=res, resx=resx, w=w, n=n, max_dist=max_dist
+        )
+        stem = f"{prefix}_map-{key}"
+        png_path = os.path.join(work_dir, f"{stem}.png")
+        Image.fromarray(rgba, mode="RGBA").save(png_path, optimize=True)
+        urls: dict[str, str] = {"png": f"/api/jobs/{job_id}/file/{os.path.basename(png_path)}"}
+        if use_webp:
+            webp_path = os.path.join(work_dir, f"{stem}.webp")
+            Image.fromarray(rgba, mode="RGBA").save(webp_path, quality=88, method=6)
+            urls["webp"] = f"/api/jobs/{job_id}/file/{os.path.basename(webp_path)}"
+        vert_path = os.path.join(work_dir, f"{stem}-v.png")
+        Image.fromarray(rgba, mode="RGBA").rotate(-90, expand=True).save(vert_path, optimize=True)
+        urls["v_png"] = f"/api/jobs/{job_id}/file/{os.path.basename(vert_path)}"
+        if use_webp:
+            vert_webp = os.path.join(work_dir, f"{stem}-v.webp")
+            Image.fromarray(rgba, mode="RGBA").rotate(-90, expand=True).save(
+                vert_webp, quality=88, method=6
+            )
+            urls["v_webp"] = f"/api/jobs/{job_id}/file/{os.path.basename(vert_webp)}"
+        thumb_path = os.path.join(work_dir, f"{prefix}_thumb-{key}.png")
+        Image.fromarray(rgba, mode="RGBA").resize((120, 46), Image.Resampling.LANCZOS).save(thumb_path)
+        urls["thumb"] = f"/api/jobs/{job_id}/file/{os.path.basename(thumb_path)}"
+        layer_files[key] = urls
+
+    mini_path = os.path.join(work_dir, f"{prefix}_map-mini.png")
+    photo_rgba = Image.open(os.path.join(work_dir, f"{prefix}_map-photo.png")).convert("RGBA")
+    photo_rgba.resize((max(120, nx // 8), max(46, ny // 8)), Image.Resampling.LANCZOS).save(mini_path)
+
+    lon_ok = lon[ok]
+    lat_ok = lat[ok]
+    strip_km = float(
+        np.hypot((lon_ok.max() - lon_ok.min()) * kx * 111.32, (lat_ok.max() - lat_ok.min()) * 111.32)
+    )
+
+    overlay_dl = os.path.join(work_dir, f"{prefix}_labelled.png")
+    P_overlay = os.path.join(work_dir, f"{prefix}_overlay.png")
+    render_overlay_png(result, P_overlay)
+    shutil.copy(P_overlay, overlay_dl)
+
+    tick(1.0, "Saving your maps")
+    return {
+        "layers": layer_files,
+        "mini_url": f"/api/jobs/{job_id}/file/{os.path.basename(mini_path)}",
+        "grid": {
+            "mw": nx,
+            "mh": ny,
+            "m_px": round(m_px, 2),
+            "fire": _fire_focus(cls, lat, lon),
+        },
+        "summary": build_results_summary(result, strip_km=strip_km),
+        "labelled_png": f"/api/jobs/{job_id}/file/{os.path.basename(overlay_dl)}",
+    }
+
+
 def run_batch(
     hdf_paths: Iterable[str],
     model_path: str,
@@ -327,11 +583,14 @@ def run_batch(
     *,
     write_geotiff: bool = True,
     progress: Optional[ProgressCb] = None,
+    on_track: Optional[Callable[[int, int], None]] = None,
 ) -> list[TrackResult]:
     paths = list(hdf_paths)
     results: list[TrackResult] = []
     n = len(paths)
     for i, p in enumerate(paths):
+        if on_track:
+            on_track(i + 1, n)
         base = 0.0 if n == 1 else i / n
         span = 1.0 if n == 1 else 1.0 / n
 
