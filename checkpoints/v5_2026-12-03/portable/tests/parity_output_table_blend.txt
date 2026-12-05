@@ -1,2 +1,0 @@
-cluster-table map vs pipeline class5_v4_table.tif: mismatches 0 of 4813200
-v5 blend (package) vs pipeline class5_v5.tif: mismatches 0 of 4813200
