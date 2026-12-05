@@ -50,10 +50,16 @@ def index() -> HTMLResponse:
 
 @app.get("/api/config")
 def api_config() -> dict[str, Any]:
+    model_path = P.DEFAULT_MODEL
     return {
-        "default_model": P.DEFAULT_MODEL,
+        "default_model": model_path,
+        "model_ready": os.path.isfile(model_path),
+        "model_setup_command": P.MODEL_SETUP_COMMAND,
+        "default_data_glob": P.DEFAULT_SAND_CREEK_GLOB,
+        "sand_creek_tracks": P.sand_creek_track_ids(),
         "legend": P.legend_items(),
         "samples": _list_samples(),
+        "eta_seconds": 30,
     }
 
 
@@ -164,7 +170,7 @@ async def create_job(
     try:
         P.ensure_model(model_path)
     except FileNotFoundError as e:
-        raise HTTPException(status_code=400, detail=str(e)) from e
+        raise HTTPException(status_code=400, detail=str(e), headers={"X-Error-Kind": "model_missing"}) from e
 
     upload_dir = None
     if uploads:

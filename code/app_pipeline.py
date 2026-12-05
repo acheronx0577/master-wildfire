@@ -26,6 +26,19 @@ if _CODE not in sys.path:
 import selflearn as S  # noqa: E402
 
 DEFAULT_MODEL = os.path.join(_ROOT, "out", "selflearn", "model.pkl")
+MODEL_SETUP_COMMAND = "python code/selflearn.py"
+DEFAULT_SAND_CREEK_GLOB = "l1b/MASTERL1B_2668100_*.hdf"
+
+CLASS_FRIENDLY: dict[str, tuple[str, str]] = {
+    "not_classified": ("Not classified", "Sun was too low here, so this pixel was skipped."),
+    "fire_interim": ("Fire (hot spots)", "Active fire detected by heat — interim mask, not the official fire product."),
+    "veil": ("Thin cloud", "High, wispy cloud (veil) over the scene."),
+    "smoke": ("Smoke", "The smoke plume — haze above land, not including the column directly over fire."),
+    "land": ("Land", "Clear ground with no smoke or cloud."),
+    "water": ("Water", "Lakes, rivers, or open water."),
+    "column_smoke": ("Column smoke", "The plume column connected to fire — the rising core above heat."),
+    "detached_cloud": ("Detached cloud", "Cold cloud tops that are not tied to the fire plume."),
+}
 
 CLASS_INFO = [
     (0, "not_classified", "Not classified (sun too low)", "#000000"),
@@ -95,8 +108,9 @@ def ensure_model(model_path: str) -> str:
     model_path = os.path.expanduser(model_path or DEFAULT_MODEL)
     if not os.path.isfile(model_path):
         raise FileNotFoundError(
-            f"Model not found at {model_path}. Train first: python -I code/selflearn.py "
-            f"(needs Sand Creek L1B in l1b/; writes out/selflearn/model.pkl)."
+            "We could not find the classifier model (model.pkl). "
+            f"From the repo folder, run: {MODEL_SETUP_COMMAND} "
+            "(needs Sand Creek L1B in l1b/; takes a few minutes on CPU)."
         )
     return model_path
 
@@ -251,10 +265,26 @@ def legend_markdown() -> str:
 
 
 def legend_items() -> list[dict]:
-    return [
-        {"code": k, "key": name, "label": label, "color": color}
-        for k, name, label, color in CLASS_INFO
-    ]
+    out: list[dict] = []
+    for k, name, label, color in CLASS_INFO:
+        title, help_text = CLASS_FRIENDLY.get(name, (label, ""))
+        out.append(
+            {
+                "code": k,
+                "key": name,
+                "label": label,
+                "title": title,
+                "help": help_text,
+                "color": color,
+            }
+        )
+    return out
+
+
+def sand_creek_track_ids() -> list[str]:
+    paths = resolve_hdf_paths(os.path.join(_ROOT, DEFAULT_SAND_CREEK_GLOB))
+    ids = sorted({track_id_from_path(p) for p in paths})
+    return ids if ids else [f"{i:02d}" for i in range(1, 20)]
 
 
 def run_batch(

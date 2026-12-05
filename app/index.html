@@ -7,165 +7,192 @@
     <link rel="stylesheet" href="/static/css/globals.css" />
     <link rel="stylesheet" href="/static/css/app.css" />
   </head>
-  <body>
-    <header class="nav">
-      <div class="navInner">
-        <div class="brand">
-          <span class="brandTitle">MASTER classifier</span>
-          <span class="mono-sm brandTag">Sand Creek model v2</span>
-        </div>
-        <span class="mono-sm">Local run</span>
+  <body class="appShell">
+    <header class="topBar">
+      <div class="titleRow">
+        <h1 class="appTitle">MASTER classifier</h1>
+        <span class="mono-sm titleTag">Sand Creek</span>
+      </div>
+      <div class="statChips" id="statChips" aria-live="polite">
+        <span class="statChip muted" id="chipIdle">Ready when you are</span>
+        <span class="statChip" id="chipDevice" hidden></span>
+        <span class="statChip" id="chipTracks" hidden></span>
+        <span class="statChip statChipWide" id="chipModel" hidden></span>
       </div>
     </header>
 
-    <main class="shell">
-      <section class="hero">
-        <h1>Run the wildfire pipeline</h1>
-        <p>
-          Point at MASTER L1B data or upload granules. Inference uses the same steps as
-          <span class="mono-sm">code/run_flight.py</span>.
-          <em>Column smoke</em> is the plume column connected to fire; other cold tops are detached cloud.
-        </p>
-      </section>
+    <div class="appFrame">
+      <aside class="sidebar">
+        <div class="sidebarScroll">
+          <div id="modelBanner" class="modelBanner" hidden role="status"></div>
 
-      <p id="samples" class="samples mono-sm" hidden></p>
-
-      <div class="layout">
-        <section class="panel">
-          <div class="panelInner">
+          <section class="step">
+            <header class="stepHead">
+              <span class="stepNum">1</span>
+              <div>
+                <h2 class="stepTitle">Choose data</h2>
+                <p class="stepHint">Bundled Sand Creek flight is selected by default — you can run right away.</p>
+              </div>
+            </header>
             <div class="field">
-              <span class="mono-sm sectionLabel">L1B path</span>
-              <input
-                id="pathText"
-                class="input"
-                type="text"
-                placeholder="l1b/MASTERL1B_2668100_01_*.hdf or l1b/"
-                autocomplete="off"
-              />
-            </div>
-
-            <div class="field">
-              <span class="mono-sm sectionLabel">Upload</span>
-              <label class="fileDrop" id="fileDrop">
-                <input id="fileInput" type="file" accept=".hdf,.he5" multiple />
-                <span class="mono-sm">Drop HDF granules or click to browse</span>
-                <span class="fileList" id="fileList">No files selected</span>
+              <label class="choiceRow">
+                <input type="radio" name="dataMode" value="sandcreek" checked />
+                <span>Sand Creek sample flight (recommended)</span>
+              </label>
+              <label class="choiceRow">
+                <input type="radio" name="dataMode" value="upload" />
+                <span>Upload my own L1B file(s)</span>
               </label>
             </div>
-
-            <div class="field">
-              <span class="mono-sm sectionLabel">Model pickle</span>
-              <input id="modelPath" class="input" type="text" />
-            </div>
-
-            <div class="field">
-              <span class="mono-sm sectionLabel">Device</span>
-              <div class="deviceRow" role="radiogroup" aria-label="Device">
-                <label class="chip"
-                  ><input type="radio" name="device" value="Auto" checked /><span>Auto</span></label
-                >
-                <label class="chip"
-                  ><input type="radio" name="device" value="CPU" /><span>CPU</span></label
-                >
-                <label class="chip"
-                  ><input type="radio" name="device" value="GPU" /><span>GPU</span></label
-                >
-              </div>
-              <p class="progressMsg" style="margin-top: 0.35rem">
-                HistGradientBoosting runs on CPU (GPU option uses CPU today).
-              </p>
-            </div>
-
-            <label class="checkRow">
-              <input id="writeGeotiff" type="checkbox" checked />
-              <span>Write GeoTIFF outputs (EPSG:4326)</span>
+            <label class="fileDrop" id="fileDrop" hidden>
+              <input id="fileInput" type="file" accept=".hdf,.he5" multiple />
+              <span>Tap or drop HDF granules here</span>
+              <span class="fileList" id="fileList">No files yet</span>
             </label>
+            <input id="pathText" type="hidden" value="l1b/MASTERL1B_2668100_*.hdf" />
+          </section>
 
-            <div class="field" id="trackField" hidden>
-              <span class="mono-sm sectionLabel">Preview track</span>
-              <select id="trackChoice" class="select"></select>
-            </div>
+          <section class="step">
+            <header class="stepHead">
+              <span class="stepNum">2</span>
+              <div>
+                <h2 class="stepTitle">Pick a track</h2>
+                <p class="stepHint">One track is quickest (~30 seconds). Choose “All tracks” only if you need the full flight.</p>
+              </div>
+            </header>
+            <select id="runTrackChoice" class="select"></select>
+          </section>
+
+          <section class="step stepRun">
+            <header class="stepHead">
+              <span class="stepNum">3</span>
+              <div>
+                <h2 class="stepTitle">Run</h2>
+                <p class="stepHint">We’ll label smoke, clouds, fire, land, and water on your swath.</p>
+              </div>
+            </header>
 
             <div id="errorBox" class="errorBox" role="alert"></div>
 
             <div id="progressBlock" class="progressBlock">
-              <p class="mono-sm sectionLabel">Progress</p>
+              <p id="progressPhase" class="progressPhase">Ready</p>
               <div class="progressTrack" aria-hidden="true">
                 <div id="progressFill" class="progressFill"></div>
               </div>
-              <p id="progressMsg" class="progressMsg mono-sm">Idle</p>
+              <p id="progressEta" class="progressEta"></p>
             </div>
 
-            <button id="runBtn" class="runBtn" type="button">Run inference</button>
+            <button id="runBtn" class="runBtnPrimary" type="button">Run classification</button>
+          </section>
+
+          <details class="advancedDetails">
+            <summary>Advanced options</summary>
+            <div class="advancedBody">
+              <div class="field">
+                <span class="fieldLabel">Custom L1B path or folder</span>
+                <input id="customPath" class="input" type="text" placeholder="Optional glob, e.g. l1b_0828/MASTERL1B_*.hdf" />
+              </div>
+              <div class="field">
+                <span class="fieldLabel">Model file</span>
+                <input id="modelPath" class="input" type="text" />
+              </div>
+              <div class="field">
+                <span class="fieldLabel">Device</span>
+                <div class="deviceRow" role="radiogroup" aria-label="Device">
+                  <label class="chip"
+                    ><input type="radio" name="device" value="Auto" checked /><span>Auto</span></label
+                  >
+                  <label class="chip"
+                    ><input type="radio" name="device" value="CPU" /><span>CPU</span></label
+                  >
+                  <label class="chip"
+                    ><input type="radio" name="device" value="GPU" /><span>GPU</span></label
+                  >
+                </div>
+              </div>
+              <label class="checkRow">
+                <input id="writeGeotiff" type="checkbox" checked />
+                <span>Save GeoTIFF map files</span>
+              </label>
+              <details class="samplesDetails" id="samplesDetails" hidden>
+                <summary>Local L1B paths on disk</summary>
+                <p id="samplesList" class="samplesList mono-sm"></p>
+              </details>
+            </div>
+          </details>
+
+          <div class="field" id="resultTrackField" hidden>
+            <span class="fieldLabel">View another processed track</span>
+            <select id="trackChoice" class="select"></select>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="compareCard">
+          <header class="compareHead">
+            <div class="compareHeadLeft">
+              <span class="compareTitle">Image compare</span>
+              <div class="viewToggle" role="tablist">
+                <button type="button" class="viewBtn active" data-view="slider" id="viewSlider">Drag slider</button>
+                <button type="button" class="viewBtn" data-view="side" id="viewSide">Side by side</button>
+              </div>
+            </div>
+            <div class="dlIcons" id="dlIcons" aria-label="Downloads"></div>
+          </header>
+
+          <div class="compareStage" id="compareStage">
+            <div class="comparePlaceholder" id="comparePlaceholder">
+              <div class="placeholderGlyph" aria-hidden="true"></div>
+              <p class="placeholderTitle">Your map will appear here</p>
+              <p class="placeholderHint">Choose data and tap Run — drag the slider to compare photo and color classes.</p>
+            </div>
+
+            <div class="sliderView" id="sliderView" hidden>
+              <div class="sliderLabels">
+                <span class="edgeLabel">Photo + labels</span>
+                <span class="edgeLabel">Color map</span>
+              </div>
+              <div class="sliderFrame" id="sliderFrame">
+                <img id="maskImg" class="compareImg" alt="" />
+                <div class="overlayClip" id="overlayClip">
+                  <img id="overlayImg" class="compareImg" alt="" />
+                </div>
+                <div
+                  class="sliderDivider"
+                  id="sliderDivider"
+                  role="separator"
+                  aria-orientation="vertical"
+                  aria-valuemin="5"
+                  aria-valuemax="95"
+                  aria-valuenow="50"
+                >
+                  <span class="sliderHandle"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sideView" id="sideView" hidden>
+              <div class="sidePane">
+                <span class="paneLabel">Photo + labels</span>
+                <img id="overlayImgSide" class="compareImg" alt="" />
+              </div>
+              <div class="sidePane">
+                <span class="paneLabel">Color map</span>
+                <img id="maskImgSide" class="compareImg" alt="" />
+              </div>
+            </div>
           </div>
         </section>
 
-        <aside class="panel legendPanel">
-          <div class="panelInner">
-            <p class="mono-sm sectionLabel">Class legend</p>
-            <ul id="legendList" class="legendList"></ul>
-          </div>
+        <aside class="classPanel" id="classPanel">
+          <p class="panelTitle">What we found</p>
+          <p class="panelHint">Share of each class in this track</p>
+          <div class="stackBar" id="stackBar" title="Class share"></div>
+          <ul class="classGrid" id="classGrid"></ul>
         </aside>
-      </div>
-
-      <section id="results" class="results">
-        <div class="metaGrid">
-          <div class="metaCard">
-            <p class="mono-sm">Device</p>
-            <p id="metaDevice">—</p>
-          </div>
-          <div class="metaCard">
-            <p class="mono-sm">Tracks</p>
-            <p id="metaTracks">—</p>
-          </div>
-          <div class="metaCard">
-            <p class="mono-sm">Model</p>
-            <p id="metaModel" class="mono-sm" style="word-break: break-all">—</p>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panelInner">
-            <p class="mono-sm sectionLabel">Class shares</p>
-            <table class="sharesTable">
-              <thead>
-                <tr>
-                  <th>Class</th>
-                  <th>Share (%)</th>
-                </tr>
-              </thead>
-              <tbody id="sharesBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="previewRow">
-          <article class="previewCard">
-            <div class="previewHead">
-              <h3>Overlay</h3>
-              <p class="mono-sm">True colour + classes</p>
-            </div>
-            <div class="previewFrame">
-              <img id="overlayImg" alt="True colour with class overlay" />
-            </div>
-          </article>
-          <article class="previewCard">
-            <div class="previewHead">
-              <h3>Mask</h3>
-              <p class="mono-sm">Per-pixel classes</p>
-            </div>
-            <div class="previewFrame">
-              <img id="maskImg" alt="Class mask" />
-            </div>
-          </article>
-        </div>
-
-        <div class="field">
-          <span class="mono-sm sectionLabel">Downloads</span>
-          <div id="downloads" class="downloads"></div>
-        </div>
-      </section>
-    </main>
+      </main>
+    </div>
 
     <script src="/static/js/app.js" type="module"></script>
   </body>
