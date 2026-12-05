@@ -17,7 +17,7 @@ The current work is the rebuild in [`rebuild/2026-12-03/`](rebuild/2026-12-03/RE
 - **Headline:** 68.3 % lidar agreement on hidden Sand Creek passes (was 61.4 %). Beats SIT-FUSE overall (64.4 vs 62.6 %) and balanced (67.1 vs 54.1 %); SIT-FUSE is better on thin cloud.
 - **Strong:** smoke plumes over active fire, fire, clear ground and water, thick and high cloud.
 - **Weak:** thin cloud (45–52 % on the lidar), old high smoke with no fire, high cloud on smoky days.
-- **Decision log:** [`rebuild/2026-12-03/FINDINGS.md`](rebuild/2026-12-03/FINDINGS.md). Shipped model: `rebuild/2026-12-03/model/model.pkl`.
+- **Decision log:** [`rebuild/2026-12-03/FINDINGS.md`](rebuild/2026-12-03/FINDINGS.md). Model weights are not in git; `rebuild/2026-12-03/code/selflearn.py` retrains them.
 
 Everything below this section describes the earlier checkpoints (2–3 December) and is kept as history. `STATUS.md` and `RESULTS.md` describe those checkpoints too, not the current model.
 

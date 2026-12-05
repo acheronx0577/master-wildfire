@@ -73,7 +73,7 @@ All 19 tracks: `results/flight_summary.json`. Low-confidence pixels: 0.3–3.5 %
 
 ## Files
 - `code/`: everything. Main pieces: `selflearn.py` (teacher, classifier, rules), `predict_all.py`, `write_geotiff.py`, `instrument_loop.py` and `v2_eval.py` (grading on Sand Creek), `run_flight.py` + `referee_flight.py` + `viirs_fire.py` (other flights), `column_pp_apply.py`, `build_record.py`.
-- `model/model.pkl`: the shipped v2 classifier.
+- The shipped v2 classifier is **not in git** (`*.pkl` is ignored). `code/selflearn.py` retrains it in minutes on CPU; the shipped file is `out/selflearn/model.pkl`, sha256 `ee15449565d0c4fdc97108f508ea6fe51184de2e1dc6e21ba7160ac2fb984923`.
 - `results/`: scores and summaries (`v2/`, `blind/`, `colpp/`, `f691*/`, `v2f0828/`, `v2f0910/`, `goes_score.json`, `cpl_score.json`, `sitfuse_vs_model.json`, …).
 - `figures/`: contact sheets and comparison pictures (`v2/` for the newest).
 - Not in git: L1B granules, class maps and GeoTIFFs (`out/final/`, `out/geotiff/`; index in `results/geotiff_index.json`), hand clicks.
