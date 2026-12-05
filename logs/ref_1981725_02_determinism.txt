@@ -1,7 +1,0 @@
-  warnings.warn(
-*79046clusters.zarr.full_geo.tif DIFF max abs 46.907, n diff 54
-*no_heir.clust.data_790clusters.zarr.full_geo.tif DIFF max abs 0.569, n diff 25
-*clust.data_proba.zarr.full_geo.tif DIFF max abs 0.569612, n diff 353
-*79046clusters.zarr.full_geo.tif det1 vs det2: identical | det1 vs 6-thread run: n diff 14
-*no_heir.clust.data_790clusters.zarr.full_geo.tif det1 vs det2: identical | det1 vs 6-thread run: n diff 6
-*clust.data_proba.zarr.full_geo.tif det1 vs det2: identical | det1 vs 6-thread run: n diff 182

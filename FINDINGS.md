@@ -3,8 +3,8 @@
 Flight 26-681-00 only. Nothing touches 26-691-00. FIRE stays frozen to official v0 (the `fire` class here is a diagnostic only). No commits or pushes.
 
 ## Provenance (all verified)
-- L1B tracks 09, 13 and 18 were streamed from the public `asapdata.arc.nasa.gov/share/INSPYRE/MASTERL1BV01_20260811.tgz`. All 3 SHA-256 values match `repo/manifests/sandcreek_26-681-00_granule_inventory.json`.
-- SIT-FUSE code is `nlahaye/SIT_FUSE@e961d28`. The weights are HF `njlahaye/FIREX_AQ_2019_Fire_Smoke@da6b863`, and all 5 file hashes match `repo/manifests/model_assets.json`.
+- L1B tracks 09, 13 and 18 were streamed from the public `asapdata.arc.nasa.gov/share/INSPYRE/MASTERL1BV01_20260811.tgz`. All 3 SHA-256 values match `manifests/sandcreek_26-681-00_granule_inventory.json`.
+- SIT-FUSE code is `nlahaye/SIT_FUSE@e961d28`. The weights are HF `njlahaye/FIREX_AQ_2019_Fire_Smoke@da6b863`, and all 5 file hashes match `manifests/model_assets.json`.
 - The pickled assets were loaded with a restricted unpickler (`code/safe_load.py`), so no code from the downloads runs.
 - The encoder chain was re-implemented from the source (`code/encode_track.py`) and runs on CPU in about 60–70 s per track. Track 09 uses 240 fine clusters; the handoff figure reports 238.
 

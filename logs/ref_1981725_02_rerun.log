@@ -1,50 +1,0 @@
-/workspace/master-fire/env/.pixi/envs/default/lib/python3.11/site-packages/x_transformers/x_transformers.py:439: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
-  @autocast(enabled = False)
-/workspace/master-fire/env/.pixi/envs/default/lib/python3.11/site-packages/x_transformers/x_transformers.py:461: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
-  @autocast(enabled = False)
-SIT-FUSE compute: limiting to 6 of 8 available CPU threads
-2026-12-02 20:13:48,849 - learnergy.models.deep.dbn — INFO — Overriding class: Model -> DBN.
-2026-12-02 20:13:48,849 - learnergy.core.model — DEBUG — Device: cpu.
-2026-12-02 20:13:48,850 - learnergy.models.gaussian.gaussian_rbm — INFO — Overriding class: GaussianRBM -> GaussianSeluRBM.
-2026-12-02 20:13:48,850 - learnergy.models.gaussian.gaussian_rbm — INFO — Overriding class: RBM -> GaussianRBM.
-2026-12-02 20:13:48,850 - learnergy.models.bernoulli.rbm — INFO — Overriding class: Model -> RBM.
-2026-12-02 20:13:48,850 - learnergy.core.model — DEBUG — Device: cpu.
-2026-12-02 20:13:48,854 - learnergy.models.bernoulli.rbm — INFO — Class overrided.
-2026-12-02 20:13:48,855 - learnergy.models.bernoulli.rbm — DEBUG — Size: (450, 2000) | Learning: CD-1 | Hyperparameters: lr = 1e-05, momentum = 0.95, decay = 0.0001, T = 1.0.
-2026-12-02 20:13:48,855 - learnergy.models.gaussian.gaussian_rbm — INFO — Class overrided.
-2026-12-02 20:13:48,855 - learnergy.models.gaussian.gaussian_rbm — INFO — Class overrided.
-2026-12-02 20:13:48,855 - learnergy.models.gaussian.gaussian_rbm — INFO — Overriding class: GaussianRBM -> GaussianSeluRBM.
-2026-12-02 20:13:48,855 - learnergy.models.gaussian.gaussian_rbm — INFO — Overriding class: RBM -> GaussianRBM.
-2026-12-02 20:13:48,855 - learnergy.models.bernoulli.rbm — INFO — Overriding class: Model -> RBM.
-2026-12-02 20:13:48,855 - learnergy.core.model — DEBUG — Device: cpu.
-2026-12-02 20:13:48,864 - learnergy.models.bernoulli.rbm — INFO — Class overrided.
-2026-12-02 20:13:48,864 - learnergy.models.bernoulli.rbm — DEBUG — Size: (2000, 1000) | Learning: CD-1 | Hyperparameters: lr = 1e-05, momentum = 0.95, decay = 0.0001, T = 1.0.
-2026-12-02 20:13:48,864 - learnergy.models.gaussian.gaussian_rbm — INFO — Class overrided.
-2026-12-02 20:13:48,864 - learnergy.models.gaussian.gaussian_rbm — INFO — Class overrided.
-2026-12-02 20:13:48,864 - learnergy.models.deep.dbn — INFO — Class overrided.
-2026-12-02 20:13:48,864 - learnergy.models.deep.dbn — DEBUG — Number of layers: 2.
-/workspace/master-fire/env/.pixi/envs/default/lib/python3.11/site-packages/pytorch_lightning/utilities/parsing.py:213: Attribute 'encoder' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['encoder'])`.
-/workspace/master-fire/env/.pixi/envs/default/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.2.2 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
-https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
-  warnings.warn(
-/workspace/master-fire/env/.pixi/envs/default/lib/python3.11/site-packages/osgeo/gdal.py:606: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
-  warnings.warn(
-PARAMS 1 3708250
-PARAMS 2 3708250
-PARAMS 3 3879800
-HERE UTILS False MASTERL1B_1981725_02_20190817_0025_0026_V01.tif gtiff /workspace/master-fire/data/fired/MASTERL1B_1981725_02_20190817_0025_0026_V01.tif
-(50, 538, 634)
-SCENE 0 (538, 634) valid samples: 181141
-SCENE PASS RUNTIME 0.3722309199984011 TOTAL VALID 181141
-DATA (181141, 450) (181141, 3)
-  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:00<00:02,  3.32it/s] 20%|██        | 2/10 [00:00<00:02,  3.32it/s] 30%|███       | 3/10 [00:00<00:02,  3.14it/s] 40%|████      | 4/10 [00:01<00:01,  3.21it/s] 50%|█████     | 5/10 [00:01<00:01,  2.92it/s] 60%|██████    | 6/10 [00:01<00:01,  3.00it/s] 70%|███████   | 7/10 [00:02<00:01,  2.93it/s] 80%|████████  | 8/10 [00:02<00:00,  2.99it/s] 90%|█████████ | 9/10 [00:02<00:00,  3.11it/s]100%|██████████| 10/10 [00:03<00:00,  2.77it/s]100%|██████████| 10/10 [00:03<00:00,  2.96it/s]
-AVERAGE INFERENCE 0.33562915325164794
-SAVING /workspace/master-fire/runs/ref_1981725_02_rerun/MASTERL1B_1981725_02_20190817_0025_0026_V01.tif.clust.data (181141, 3) torch.Size([181141, 1])
-ASSIGNING LABELS 0 79046
-FINISHED WITH LABEL ASSIGNMENT
-  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:00<00:01,  7.13it/s] 20%|██        | 2/10 [00:00<00:01,  7.37it/s] 30%|███       | 3/10 [00:00<00:00,  7.39it/s] 40%|████      | 4/10 [00:00<00:00,  7.42it/s] 50%|█████     | 5/10 [00:00<00:00,  7.32it/s] 60%|██████    | 6/10 [00:00<00:00,  7.35it/s] 70%|███████   | 7/10 [00:00<00:00,  7.37it/s] 80%|████████  | 8/10 [00:01<00:00,  7.42it/s] 90%|█████████ | 9/10 [00:01<00:00,  7.37it/s]100%|██████████| 10/10 [00:01<00:00,  7.16it/s]100%|██████████| 10/10 [00:01<00:00,  7.30it/s]
-AVERAGE INFERENCE 0.13583056926727294
-SAVING /workspace/master-fire/runs/ref_1981725_02_rerun/MASTERL1B_1981725_02_20190817_0025_0026_V01.tif.no_heir.clust.data (181141, 3) torch.Size([181141, 1])
-ASSIGNING LABELS 0 790
-FINISHED WITH LABEL ASSIGNMENT
-resource.struct_rusage(ru_utime=29.11873, ru_stime=9.524315, ru_maxrss=1724088, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=5590996, ru_majflt=14, ru_nswap=0, ru_inblock=6016, ru_oublock=27120, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=643, ru_nivcsw=1913)

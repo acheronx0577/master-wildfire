@@ -1,57 +1,33 @@
-# Raw data and derived rasters (re-download / regenerate; see README.md)
+# Data, outputs and model weights (public inputs re-download; outputs regenerate; see README.md)
 data/
-ingest/
-bg_*/
-**/bg_*/
-
-# Installed environments and caches
-env/.pixi/
-env-gpu/.pixi/
-**/.pixi/
-__pycache__/
-*.pyc
-*.pyo
-.ipynb_checkpoints/
-.DS_Store
-
-# Phase 3 is developed in the working tree, not this checkpoint
-phase3/
-
-# Large rasters, arrays, and model weights
-
-*.tif
-*.tiff
-*.nc
-*.h5
+l1b*/
+dl_*/
+out/
+labels/
 *.hdf
 *.he5
-*.ckpt
+*.h5
+*.nc
+*.tif
+*.tiff
+*.npz
+*.pkl
 *.pt
 *.pth
-*.pkl
+*.ckpt
 
-# Exception: the v5 portable head is a small MLP (~80 KB / ~3 MB sample), not the SIT-FUSE encoder.
-!checkpoints/**/*.pt
-!checkpoints/**/*.onnx
-!checkpoints/**/*.npy
-# npz over a few MB are outputs; ignore all npz in git (regenerate from the run)
-*.npz
+# Environments and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+node_modules/
 
-# Vast run products that do not belong in a source checkpoint
-vast_run_26-681-00/ingest/
-vast_run_26-681-00/runs/
-# Per-track class/mask rasters stay out; v0 table, src, and viewer are committed
-vast_run_26-681-00/layers4/tracks/
-vast/parity/*.tif
-vast_run_26-681-00/parity_box/*.tif
-
-# v1 work in progress (checkpoint includes v0 only).
-# Do not use a bare *v1* glob — that would also match MASTER ...V01... granule names.
+# Kept out on purpose: v1 work files (a bare *v1* would also match MASTER ...V01... granule names)
 **/*_v1*
 **/*-v1*
-
-# The website is a separate repo; never checkpoint it here
-wildfire-showcase/
 
 # Secrets and keys (never commit)
 .env
@@ -63,14 +39,6 @@ id_rsa
 id_dsa
 id_ecdsa
 id_ed25519
-*.ssh
 .ssh/
 **/credentials*
 **/*secret*
-**/authorized_keys
-known_hosts
-config_vast*
-
-# Tooling
-.venv/
-node_modules/

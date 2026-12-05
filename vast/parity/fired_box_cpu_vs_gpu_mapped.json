@@ -1,1 +1,0 @@
-{"n_valid": 181141, "background": {"a_px": 173214, "b_px": 173215, "disagree_px": 29, "iou": 0.9998325915406774}, "burnscar": {"a_px": 144487, "b_px": 144515, "disagree_px": 196, "iou": 0.9986445272788885}, "fire": {"a_px": 4210, "b_px": 4209, "disagree_px": 1, "iou": 0.9997624703087886}, "smoke": {"a_px": 41216, "b_px": 41200, "disagree_px": 162, "iou": 0.996076436823367}}

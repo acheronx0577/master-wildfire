@@ -1,7 +1,0 @@
-ERROR 1: missing [
-{"ok": true, "granule": "MASTERL1B_2668100_11_20260811_2310_2320_V01", "elapsed_s": 33.82, "outputs": {"radiance": {"path": "MASTERL1B_2668100_11_20260811_2310_2320_V01.radiance.tif", "sha256": "059d569fc640e6e3cf44abdd779ed3ff386960b30a897ba0779665540c4dfb68"}, "geoloc": {"path": "MASTERL1B_2668100_11_20260811_2310_2320_V01.geoloc.tif", "sha256": "eb72bb6c31ae2badc911b6ab9119f976c40e1443c4f6e36c9b07e46269fbd7c5"}, "utm": {"path": "MASTERL1B_2668100_11_20260811_2310_2320_V01.utm.tif", "sha256": "3e4978bde4a56ea8193bcecd57c053f218590660ccf1071cfa831522bbaf1a1a"}}}
-peak_rss_MB 1733.2734375
-
-real	0m34.514s
-user	0m41.147s
-sys	0m4.134s

@@ -1,160 +1,103 @@
-# master-wildfire
+# Smoke / cloud / fire model for MASTER, graded by instruments (model v2, 5 December 2026)
 
-Private checkpoint repo for the MASTER wildfire project. We use NASA MASTER airborne imagery of the **Sand Creek (MT)** fire, flight **26-681-00** (11 August 2026), and the published SIT-FUSE fire/smoke model to map **land, fire, smoke, and cloud** as separate layers.
+This repo holds the current model: **model v2 with the per-pixel column rule**. It started as a rebuild on 3 December 2026. Earlier work (the SIT-FUSE checkpoints) is kept in git history; see [History](#history).
+Training flight: **26-681-00** (Sand Creek, MT, 11 August 2026, 19 tracks). Other flights were used only to test the frozen model.
 
-The working tree lives at `/workspace/master-fire/` on the project machine. This repository is a lean checkpoint: code, pins, manifests, logs, and figures. It does **not** contain raw granules, the SIT-FUSE encoder weights, or large rasters. The v5 portable folder includes only the small MLP head (`head_state.pt`, `head.onnx`, about 80 KB each).
+The full decision log, with every number, is [`FINDINGS.md`](FINDINGS.md). Decisions marked "Hades" are the project lead's.
 
-Checkpoint 1 (`cp1-gpu-inference`) is **Phase 1 setup + frozen GPU inference on all 19 tracks of 26-681-00 + result figures**. Checkpoint 2 (`cp2-layers4-v0`) adds the **provisional v0 four-layer map** (LAND, FIRE, SMOKE, CLOUD), the cluster-to-class table, overview figures, and a simple HTML viewer with on/off toggles. Checkpoint 3 (`checkpoints/v5_2026-12-03/`) adds the **v4 SIT-FUSE head + v5 v0-plume blend**, a portable CPU/GPU/auto runner (small MLP weights and ONNX, not the frozen SIT-FUSE encoder), build/eval scripts, metrics, and comparison figures. Later work and anything under `phase3/` stay out of this repo until they are frozen. The public website (`wildfire-showcase`) is a separate project and is never copied here.
+## What the model does
+It labels every MASTER pixel as **fire, column smoke, detached cloud, thin cloud (veil), smoke, land or water**.
+Pixels lit by a sun lower than anything in training (solar zenith > 75°) are left **not classified**.
 
-For the current model, see the next section. `STATUS.md` and `RESULTS.md` cover the early checkpoints.
+1. **Physics teacher.** Physics tests label only pixels where independent tests agree; edges and unclear pixels stay unlabelled.
+   - Cold top: BT 11.2 µm < 278 K and 1.93 µm reflectance > 0.02.
+   - Thin cloud: BT11 − BT12 > 1.8 K, 1.93 µm > 0.018, 280–290 K; **or** thin cloud over smoke: 1.88 µm > 0.022 and 5.26 µm at least 0.17 K colder than the track's own clear sky (tuned on the lidar's steering passes).
+   - Smoke: thick (0.65/2.16 µm > 1.6, blue/red < 1.25) or thin (blue excess over a per-track clear-land baseline > 0.045).
+   - Land: 0.65/2.16 µm < 1.35, blue/red > 1.3, blue excess < 0.02. No physics land within 30 px of smoke or cold top.
+   - Water: a lake rule (dark NIR/SWIR, ≥ 14 K cooler than land around it) plus an open-sea rule (v2).
+   - Hand clicks are **not** used for training (Hades, 4 Dec: one reviewer's opinion).
+2. **Classifier.** Gradient boosting (scikit-learn `HistGradientBoostingClassifier`) on **65 features** per pixel: the 50 bands as reflectance or brightness temperature, plus ratios, blue excess and 5×5 / 15×15 texture. Trained on 15 tracks; **tracks 05, 09, 13 and 18 are held out**.
+3. **Physics gate.** Cold top and thin cloud only where the pixel is cold or carries a water signal; water only where it is dark in NIR/SWIR. Thin-cloud specks under 25 px are removed. Smoke more than 100 px from any physics plume, with no smoke signal of its own, takes its second-best class.
+4. **Column rule (Hades).** A cold-top pixel within **200 px (~6.6 km) of the fire mask** is column smoke; every other cold-top pixel is detached cloud. Since 5 Dec this is decided **per pixel**, not per connected cloud body (`selflearn.V2["column_per_pixel"]`).
+5. **Fire** is an **interim** physics hot-pixel mask (MODIS-style 3.9 / 11 µm tests; v2: a warm-ground fire must also stand out from its 15×15 surroundings). It overrides every other class. It is not the official v0 fire product.
 
-## Current state (5 December 2026): start here
+## How it is graded
+No hand labels. Every change was kept only if it improved the lidar on the steering passes and broke no satellite guardrail.
 
-The current work is the rebuild in [`rebuild/2026-12-03/`](rebuild/2026-12-03/README.md): **model v2 with the per-pixel column rule**. It replaces the SIT-FUSE-based layers below for smoke and cloud.
+| Referee | Public source | Use |
+|---|---|---|
+| CPL lidar (ER-2, same flight) | NASA CPL quicklooks | Even passes steer; **odd passes are a hidden test** |
+| GOES-18 ADP / ACM / FDC | NOAA, AWS open data | Guardrails: smoke kept, no smoke called clear, cloud confirmed |
+| GOES-18 ACHA cloud-top height | NOAA, AWS open data | Never used for tuning |
+| VIIRS 375 m active fire (S-NPP, NOAA-20, NOAA-21) | NOAA, AWS open data | Fire check (v2) |
 
-- **What it is:** a physics-taught gradient-boosting classifier on 65 MASTER features that maps fire, column smoke, detached cloud, thin cloud, smoke, land and water. No hand labels in training.
-- **How it was graded:** independent public instruments, not clicks: CPL lidar (odd passes kept hidden), GOES-18 smoke, cloud, fire and cloud-top height, and VIIRS 375 m fire.
-- **Headline:** 68.3 % lidar agreement on hidden Sand Creek passes (was 61.4 %). Beats SIT-FUSE overall (64.4 vs 62.6 %) and balanced (67.1 vs 54.1 %); SIT-FUSE is better on thin cloud.
-- **Strong:** smoke plumes over active fire, fire, clear ground and water, thick and high cloud.
-- **Weak:** thin cloud (45–52 % on the lidar), old high smoke with no fire, high cloud on smoky days.
-- **Decision log:** [`rebuild/2026-12-03/FINDINGS.md`](rebuild/2026-12-03/FINDINGS.md). Model weights are not in git; `rebuild/2026-12-03/code/selflearn.py` retrains them.
+## Results (model v2, per-pixel column rule)
+**Sand Creek, lidar agreement:** steering passes 73.2 %, **hidden passes 68.3 %** (the click-tuned model it replaced: 61.4 %).
+Hidden passes by lidar class: clear 91.8 %, smoke 68.4 %, thin cloud 44.6 %.
 
-Everything below this section describes the earlier checkpoints (2–3 December) and is kept as history. `STATUS.md` and `RESULTS.md` describe those checkpoints too, not the current model.
+| Check | Score |
+|---|---|
+| GOES smoke the model also calls smoke (Sand Creek) | 96.7 % |
+| Model clear where GOES flags smoke | 0.3 % |
+| ACHA high cloud called cloud (Sand Creek) | 27 → 51 % with the thin-cloud rule, no false alarms |
+| Against SIT-FUSE, same hidden lidar columns (clusters named by the lidar) | overall 64.4 vs 62.6 %, balanced 67.1 vs 54.1 %; SIT-FUSE better on thin cloud (57 vs 45 %) |
 
-## 3 December 2026 handoff (v0–v9c review package)
+**Other flights, frozen model** (nothing tuned on 20 Aug, 26 Aug or 8 Sep):
 
-A self-contained package of later work — what we did, what failed, the challenges, and every source cited on disk — is in [`handoff/2026-12-03/`](handoff/2026-12-03/MASTER_PROJECT_SUMMARY.md). Start at [`handoff/README.md`](handoff/README.md).
+| Flight | Scene | Result |
+|---|---|---|
+| 26-684-00, 20 Aug (blind) | smoky | lidar 46 %; GOES smoke found 77 %; high cloud missed |
+| 26-687-00, 26 Aug (blind) | cloudy | lidar 71 %; ACHA high cloud 92 %; 86 % of MASTER fire has a VIIRS fire within 1 km |
+| 26-688-00, 28 Aug | active fire | GOES smoke found 80 %; fire precision vs VIIRS 72 → 95 % (v2) |
+| 26-692-00, 10 Sep | no smoke, ocean | clear 99 % with v2; ocean is water |
+| 26-691-00, 8 Sep (one-time test, Hades's go) | old smoke at 11–12 km, no fire | lidar 21 %: high smoke called clear |
 
-That package is the entry point for a new reader continuing the smoke/cloud work. It does not replace the earlier checkpoints in this repo, and it does not include L1B granules, class rasters, or model weights. (At the time, flight **26-691-00** was still off limits; see below.)
+Held-out Sand Creek tracks, share of each track (%):
 
+| track | fire (interim) | column smoke | detached cloud | thin cloud | smoke | land |
+|---|---|---|---|---|---|---|
+| 05 | 0.6 | 2.2 | 6.1 | 8.8 | 40.3 | 42.1 |
+| 09 | 0.8 | 1.6 | 3.1 | 19.7 | 31.1 | 43.8 |
+| 13 | 0.7 | 1.2 | 2.9 | 15.3 | 47.9 | 32.0 |
+| 18 | 0.6 | 0.2 | 0.2 | 0.3 | 78.9 | 19.9 |
 
-## What works, and what does not
+All 19 tracks: `results/flight_summary.json`. Low-confidence pixels: 0.3–3.5 % per track.
 
-- **Fire looks good.** On the Aug 11 flight, the model's fire pixels line up with the glowing fire front in every track (about 12 pixels on track 16 up to about 38,000 on track 10). GPU and CPU outputs on the test crop differ on only 3 of 884,069 pixels. This is not yet checked against independent ground-truth fire maps.
-- **Smoke from the 2019 table is broken.** The original FIREX cluster-to-label list calls 98–100% of every Sand Creek track smoke, including clear green land.
-- **v0 four-layer map is provisional.** A new cluster-to-class table labels LAND, FIRE, SMOKE, and CLOUD from spectral rules plus the upstream fire list. Thresholds were picked from the data and are not expert-validated. Cluster-level labels can mix thin smoke with land. Phase 3 expert spots are meant to replace this.
+## Known limits
+- **Thin cloud** is the real gap (45–52 % on the lidar). Knob tuning has stalled; it needs new information.
+- **Old high smoke with no fire** (8 Sep) is mostly called clear. The model is built for smoke plumes over an active fire.
+- **High cloud on smoky days** (20 Aug) is often missed.
+- **Column vs detached cloud is a rule, not a measurement.** Column tops that drift more than 200 px downwind are cut, and their tails become detached cloud (`figures/v2/column_pp_compare.png`).
+- Many lidar "misses" are layers too faint for any imager: leaving out top layers weaker than 0.003 sr⁻¹ km⁻¹ at 1064 nm lifts agreement from 65 to 74 %.
+- Fire is interim. B31 (3.9 µm) saturates at 299.92 K on part of track 09.
 
-## Pinned versions
+## Files
+- `code/`: everything. Main pieces: `selflearn.py` (teacher, classifier, rules), `predict_all.py`, `write_geotiff.py`, `instrument_loop.py` and `v2_eval.py` (grading on Sand Creek), `run_flight.py` + `referee_flight.py` + `viirs_fire.py` (other flights), `column_pp_apply.py`, `build_record.py`.
+- The shipped v2 classifier is **not in git** (`*.pkl` is ignored). `code/selflearn.py` retrains it in minutes on CPU; the shipped file is `out/selflearn/model.pkl`, sha256 `ee15449565d0c4fdc97108f508ea6fe51184de2e1dc6e21ba7160ac2fb984923`.
+- `results/`: scores and summaries (`v2/`, `blind/`, `colpp/`, `f691*/`, `v2f0828/`, `v2f0910/`, `goes_score.json`, `cpl_score.json`, `sitfuse_vs_model.json`, …).
+- `figures/`: contact sheets and comparison pictures (`v2/` for the newest).
+- Not in git: L1B granules, class maps and GeoTIFFs (`out/final/`, `out/geotiff/`; index in `results/geotiff_index.json`), hand clicks.
 
-| Piece | Pin | Notes |
-| --- | --- | --- |
-| SIT-FUSE | [`nlahaye/SIT_FUSE`](https://github.com/nlahaye/SIT_FUSE) `@ e961d28fb0cade78b5d577c2d7750a53d7a459d4` | Apply `patches/sitfuse_e961d28_multiprototypes_batchnorm_compat.diff` and set `SITFUSE_MP_NORM=batch`. The 2019 checkpoint uses BatchNorm1d; unpatched e961d28 uses LayerNorm and will not load. |
-| FIREX-AQ 2019 model | Hugging Face [`njlahaye/FIREX_AQ_2019_Fire_Smoke`](https://huggingface.co/njlahaye/FIREX_AQ_2019_Fire_Smoke) `@ da6b863aa994a3cf5b2c6692f3deb7698a5459c4` | `MASTER/` folder only. File hashes are in `logs/sha256_hf_master.txt` and `manifests/model_assets.json`. |
-| CPU env | `env/pixi.toml` + `env/pixi.lock` | sha256 `664f501d7c69ac91b9593b5b8fbcf4c36e8152018ff3e2d82cc82bf82aaae613` (lock), `4eab489dbb6d9f1812edf1e1ab375c4b4702a0f02bdeca198610d762218b70a7` (toml) |
-| GPU env | `env-gpu/pixi.toml` + `env-gpu/pixi.lock` | Used on the Vast.ai run (PyTorch 2.13, CUDA 12.9). Fresh solve; not frozen to the CPU lock. |
+## Reproduce
+Inputs are public. Run everything from the repo root; `l1b/` and `out/` are created there and kept out of git.
 
-## The Sept 8 flight (26-691-00): used once, as a frozen test
+1. Download the Sand Creek L1B archive, `https://asapdata.arc.nasa.gov/share/INSPYRE/MASTERL1BV01_20260811.tgz` (3,821,902,302 bytes, sha256 `ceb0b990338cf2ea5037ff27ff914275b97047e2a85eba0069de92e053e815f0`), and extract the 19 `MASTERL1B_2668100_*.hdf` granules into `l1b/`. Per-granule hashes are in `manifests/sandcreek_26-681-00_granule_inventory.json`.
+2. Run:
 
-Flight **26-691-00** (8 September 2026, archive `MASTERL1BV01_20260908.tgz`) was the locked test set. On 4 December 2026, with Hades's go, the frozen model was run on it **once**; nothing was trained or tuned on it, and the result is in `rebuild/2026-12-03/results/f691/`. Never train or tune on it. The early ingest scripts still refuse granules whose flight number is `26-691-00` (or filename `*2669100*`) unless `--split locked` is passed; the rebuild code needs `HADES_GO_691` to open it.
-
-## Rebuild the environment
-
-CPU (this machine):
-
-```bash
-cd env
-pixi install --frozen
 ```
-
-GPU (a CUDA 12 machine, for example a future 5090 rental):
-
-```bash
-cd env-gpu
-pixi install --frozen
+python -m venv venv && venv\Scripts\pip install -r requirements.lock.txt
+venv\Scripts\python -I code\selflearn.py        # train on 15 Sand Creek tracks (CPU, minutes) -> out/selflearn/model.pkl
+venv\Scripts\python -I code\predict_all.py      # all 19 tracks -> out/final/
+venv\Scripts\python -I code\write_geotiff.py    # -> out/geotiff/ (EPSG:4326, ~33 m)
+venv\Scripts\python -I code\v2_eval.py column_pp  # grade on Sand Creek: lidar + GOES guardrails -> out/v2/column_pp/
+venv\Scripts\python -I code\run_flight.py "l1b_0828/MASTERL1B_*.hdf" out\f0828 "28 Aug"   # frozen model on another flight
 ```
+Set `selflearn.V2["column_per_pixel"] = 0` to reproduce the per-body v2 maps; all `V2` switches at 0 give model v1.
 
-Do not run `pixi install` without `--frozen` unless you intend to retie the lockfile.
+The SIT-FUSE comparison used `nlahaye/SIT_FUSE@e961d28` with the FIREX-AQ 2019 weights `njlahaye/FIREX_AQ_2019_Fire_Smoke@da6b863` (hashes in `manifests/model_assets.json`).
 
-## Re-download data and code
+## History
+The repo used to hold the earlier SIT-FUSE work: GPU inference on all 19 tracks, the provisional four-layer map, the v4/v5 SIT-FUSE heads, the 3 December handoff package, Vast.ai run logs and the environment locks. It was removed from the main branch on 5 December 2026 to keep the repo to the current model. Nothing is lost:
 
-Create the same directories the working tree uses (`data/`, `ingest/`, `models/`, `upstream/`). None of these are in git.
-
-**1. SIT-FUSE + compat patch**
-
-```bash
-git clone https://github.com/nlahaye/SIT_FUSE.git upstream/SIT_FUSE
-git -C upstream/SIT_FUSE checkout e961d28fb0cade78b5d577c2d7750a53d7a459d4
-git -C upstream/SIT_FUSE worktree add ../SIT_FUSE_e961d28_bncompat e961d28fb0cade78b5d577c2d7750a53d7a459d4
-git -C upstream/SIT_FUSE_e961d28_bncompat apply ../../patches/sitfuse_e961d28_multiprototypes_batchnorm_compat.diff
-export SITFUSE_MP_NORM=batch
-export PYTHONPATH="$PWD/upstream/SIT_FUSE_e961d28_bncompat/src${PYTHONPATH:+:$PYTHONPATH}"
-```
-
-**2. Model weights (Hugging Face)**
-
-```bash
-pixi run --frozen --manifest-path env/pixi.toml \
-  huggingface-cli download njlahaye/FIREX_AQ_2019_Fire_Smoke \
-  --revision da6b863aa994a3cf5b2c6692f3deb7698a5459c4 \
-  --include "MASTER/**" \
-  --local-dir models/hf_da6b863
-(cd models/hf_da6b863 && sha256sum -c ../../logs/sha256_hf_master.txt)
-```
-
-**3. Sand Creek MASTER L1B, flight 26-681-00 only**
-
-```bash
-mkdir -p data/inspyre
-# 3,821,902,302 bytes
-# sha256 ceb0b990338cf2ea5037ff27ff914275b97047e2a85eba0069de92e053e815f0
-curl -L --fail -o data/inspyre/MASTERL1BV01_20260811.tgz \
-  https://asapdata.arc.nasa.gov/share/INSPYRE/MASTERL1BV01_20260811.tgz
-# Then tar -tf / extract the 19 track granules. Inventories: manifests/ and inventory/.
-# Do NOT download https://asapdata.arc.nasa.gov/share/INSPYRE/MASTERL1BV01_20260908.tgz
-```
-
-**4. Fire-D v5 reference scene (engineering only; labels are not independent ground truth)**
-
-From [Zenodo 10.5281/zenodo.15428368](https://doi.org/10.5281/zenodo.15428368), download only:
-
-- `MASTER_Radiances.tgz` (archive md5 `1b088c5ded2cb55cd70d9acdb7b9ab39`)
-- `MASTER_Labels.tgz` (archive md5 `e3a812c4ddfff0c8d4aee1111429aa35`)
-
-Keep the FIREX-AQ 2019 scene `MASTERL1B_1981725_02_20190817_0025_0026_V01`.
-
-**5. Ingest and run**
-
-Commands are in the original working-tree notes and in `scripts/` / `vast_run_26-681-00/scripts/`. A typical CPU ingest of one granule:
-
-```bash
-scripts/ingest.sh data/inspyre/MASTERL1B_2668100_11_20260811_2310_2320_V01.hdf \
-  --out-dir ingest/sandcreek_2668100_11 --split dev --incident "Sand Creek (MT)" --warp
-```
-
-The 19-track GPU pipeline is `vast_run_26-681-00/scripts/run_all.sh` (chunked frozen inference, refuses `2669100`).
-
-## Figures in this checkpoint
-
-Fire-tracking figures under `figures/`, built by `figures/src/make_figures.py` (numbers also in `figures/figure_stats.json`):
-
-- `overview.png` — all 19 tracks, fire in red
-- `closeup_track09.png`, `closeup_track10.png`, `closeup_track11.png`
-- `smoke_problem.png` — upstream mapping calling nearly everything smoke
-- `parity.png` — GPU vs CPU check
-
-Four-layer v0 (LAND / FIRE / SMOKE / CLOUD), provisional:
-
-- `figures/layers4_overview.png`, `figures/layers4_track11.png`
-- Mapping table and counts: `vast_run_26-681-00/layers4/cluster_to_class4_v0.json`, `class4_pixel_counts.json`
-- Build scripts: `vast_run_26-681-00/layers4/src/`
-- Toggleable viewer: `vast_run_26-681-00/viewer/index.html` (open locally; per-track `.tif` masks are not in git)
-
-## How to make the next checkpoint
-
-The working tree at `/workspace/master-fire` is not a git repo. Leave `phase3/`, any `*_v1*` / `*-v1*` files, per-track `.tif` masks, and `/workspace/wildfire-showcase` out until they are ready to freeze in their own place.
-
-1. Get an explicit OK from Hades (one change per commit; no commit/push without OK).
-2. On the project machine:
-
-```bash
-cd /workspace/master-wildfire-repo
-./sync.sh /workspace/master-fire
-git status
-# Confirm no phase3/, no files over 50 MB, no raw rasters, no secrets.
-git add -A
-git commit -m "checkpoint-N: <short description>"
-git tag cpN-<slug>
-git push origin main --tags
-```
-
-`./sync.sh` copies scripts, patches, env locks, manifests, inventories, logs, QA previews under 2 MB, official figures (including `layers4_*.png`), the v0 four-layer table and source, the viewer if it is under ~5 MB, and selected Vast-run logs/stats. It skips `phase3/`, `*_v1*` files, rasters, and the showcase site. It does **not** overwrite `README.md`, `.gitignore`, or the sync scripts, and it never writes back to `/workspace/master-fire`.
+- Tag **`archive-2026-12-05`**: the full repo as it was before the cleanup (`git checkout archive-2026-12-05`).
+- Tags **`cp1-gpu-inference`** and **`cp2-layers4-v0`**: the first two checkpoints.
