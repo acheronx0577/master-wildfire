@@ -198,7 +198,8 @@ function updateStatChips(data) {
   $("chipDevice").textContent = `Device: ${data.device || "cpu"}`;
   $("chipTracks").textContent = `Tracks: ${data.track_ids.join(", ")}`;
   const modelShort = data.model_path.split("/").slice(-2).join("/");
-  $("chipModel").textContent = modelShort;
+  $("chipModel").textContent =
+    window.innerWidth < 900 ? "Model loaded" : modelShort;
   $("chipModel").title = data.model_path;
 }
 
