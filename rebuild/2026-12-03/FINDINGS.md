@@ -566,6 +566,22 @@ Hades: "train by itself and improve, and you watch it".
   - The smoky blind flight finds 77 % of GOES smoke. Its few high clouds are missed (ACHA 0 of 16; CPL cloud 5 %). 27 % of it is unclassified because the sun was too low.
 - **Shipped:** v2 (`out/selflearn/model.pkl`; v1 kept as `model_v1_2026-12-04.pkl`; maps `out/final_v1_2026-12-04`, `out/geotiff_v1_2026-12-04`). Sand Creek maps and GeoTIFFs regenerated.
 - **Open for Hades:**
-  - **Column rule is per connected cloud body:** a whole cloud deck becomes column smoke if any edge is within 200 px of a fire. Only 23-29 % of blind-flight column smoke lies within the radius of a VIIRS fire. This is Hades's policy; the referees cannot judge column vs detached cloud.
+  - ~~**Column rule is per connected cloud body**~~: done 2026-12-05, see "Column rule per pixel" below.
   - High cloud on 20 Aug.
   - Aged high smoke (8 Sep only).
+
+## Column rule per pixel (2026-12-05; Hades: "per-pixel")
+- **Change:** `selflearn.apply_rule` with `V2["column_per_pixel"] = 1` (now the default). Cold-top pixels within `COLUMN_RADIUS_PX` (200 px) of the dilated fire mask are column smoke (6); every other cold-top pixel is detached cloud (7), even in the same connected body. Before: the whole body became column if any of its pixels was within 200 px.
+- **Post-processing only:** the trained model (`out/selflearn/model.pkl`) is unchanged; so are the teacher, training and every other class. Check: `predict_all.py` with the new rule and `column_pp_apply.py` on the old maps give identical Sand Creek maps (0 of 48.6 M pixels differ).
+- **Sand Creek** (`code/v2_eval.py column_pp`, `out/v2/column_pp/`): all guardrails pass. Lidar 73.2 / 68.3 % (unchanged: CPL scores column and detached both as cold top). GOES: smoke found 96.7 % (same), MASTER detached cloud confirmed by GOES 84.2 -> 83.4 %, clear-but-GOES-cloudy 5.8 % (same). Column pixels 1,001,649 -> 533,081 (47 % become detached cloud).
+- **Other flights** (`code/column_pp_apply.py` on the saved v2 maps, `out/colpp/`; same model, re-runs, not blind):
+
+| Flight | Column px v2 -> per pixel | Column px each with a VIIRS fire within radius | GOES |
+|---|---|---|---|
+| 20 Aug | 186,707 -> 107,529 | 23.0 -> 39.8 % | detached cloud confirmed 26.3 -> 25.0 % |
+| 26 Aug | 5,870,313 -> 835,023 | 5.1 -> 31.8 % | MASTER smoke where GOES cloudy 1222 -> 229 ABI px; detached confirmed 91.6 -> 93.3 % |
+| 28 Aug | 3,334,404 -> 824,346 | 16.3 -> 64.8 % | (no CPL panel times recorded; VIIRS only) |
+
+  Lidar on 20/26 Aug unchanged (33.1 / 71.1 %). The rest of the column smoke is near MASTER fire pixels that VIIRS did not see at its overpass. 20 Aug has 27 % low-sun class 0, where hidden fire pixels could make the post-processed map move slightly more column than a full re-run.
+- **Trade-off (open for Hades):** column tops that drift more than 200 px downwind are cut: their tails become detached cloud (Sand Creek tracks 01 and 06, `out/colpp/column_pp_compare.png`). Options if that is wrong: a larger radius, or distance measured along the cloud body from its fire-side end.
+- **Shipped:** per-pixel default. v2 per-body maps kept as `out/final_v2_2026-12-05`, `out/geotiff_v2_2026-12-05`; set `column_per_pixel=0` to reproduce them.
