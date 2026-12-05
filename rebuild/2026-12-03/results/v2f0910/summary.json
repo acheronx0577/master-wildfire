@@ -1,0 +1,152 @@
+{
+ "01": {
+  "share_%": {
+   "not_classified_low_sun": 0.0,
+   "fire_interim": 0.0,
+   "column_smoke": 0.0,
+   "detached_cloud": 0.0,
+   "veil": 0.0,
+   "smoke": 1.27,
+   "land": 95.38,
+   "water": 3.35
+  },
+  "low_conf_%": 0.33,
+  "teacher_agree_%": 99.88,
+  "scene_unlike_training": false
+ },
+ "02": {
+  "share_%": {
+   "not_classified_low_sun": 0.0,
+   "fire_interim": 0.0,
+   "column_smoke": 5.59,
+   "detached_cloud": 51.2,
+   "veil": 15.62,
+   "smoke": 5.56,
+   "land": 22.02,
+   "water": 0.0
+  },
+  "low_conf_%": 1.89,
+  "teacher_agree_%": 99.67,
+  "scene_unlike_training": false
+ },
+ "03": {
+  "share_%": {
+   "not_classified_low_sun": 0.0,
+   "fire_interim": 0.0,
+   "column_smoke": 0.0,
+   "detached_cloud": 10.14,
+   "veil": 4.27,
+   "smoke": 6.59,
+   "land": 57.56,
+   "water": 21.44
+  },
+  "low_conf_%": 0.59,
+  "teacher_agree_%": 99.78,
+  "scene_unlike_training": false
+ },
+ "04": {
+  "share_%": {
+   "not_classified_low_sun": 0.0,
+   "fire_interim": 0.0,
+   "column_smoke": 1.93,
+   "detached_cloud": 0.16,
+   "veil": 2.16,
+   "smoke": 6.2,
+   "land": 89.36,
+   "water": 0.19
+  },
+  "low_conf_%": 0.44,
+  "teacher_agree_%": 99.74,
+  "scene_unlike_training": false
+ },
+ "05": {
+  "share_%": {
+   "not_classified_low_sun": 0.0,
+   "fire_interim": 0.0,
+   "column_smoke": 1.16,
+   "detached_cloud": 0.14,
+   "veil": 0.41,
+   "smoke": 13.14,
+   "land": 79.63,
+   "water": 5.51
+  },
+  "low_conf_%": 0.36,
+  "teacher_agree_%": 94.92,
+  "scene_unlike_training": true
+ },
+ "06": {
+  "share_%": {
+   "not_classified_low_sun": 0.0,
+   "fire_interim": 0.0,
+   "column_smoke": 0.0,
+   "detached_cloud": 0.0,
+   "veil": 0.0,
+   "smoke": 0.0,
+   "land": 50.06,
+   "water": 49.94
+  },
+  "low_conf_%": 0.0,
+  "teacher_agree_%": 59.83,
+  "scene_unlike_training": true
+ },
+ "07": {
+  "share_%": {
+   "not_classified_low_sun": 0.0,
+   "fire_interim": 0.0,
+   "column_smoke": 0.0,
+   "detached_cloud": 0.03,
+   "veil": 0.0,
+   "smoke": 0.0,
+   "land": 14.81,
+   "water": 85.16
+  },
+  "low_conf_%": 0.01,
+  "teacher_agree_%": 85.64,
+  "scene_unlike_training": true
+ },
+ "08": {
+  "share_%": {
+   "not_classified_low_sun": 0.0,
+   "fire_interim": 0.0,
+   "column_smoke": 0.0,
+   "detached_cloud": 0.15,
+   "veil": 0.17,
+   "smoke": 0.0,
+   "land": 13.94,
+   "water": 85.74
+  },
+  "low_conf_%": 0.11,
+  "teacher_agree_%": 88.86,
+  "scene_unlike_training": true
+ },
+ "09": {
+  "share_%": {
+   "not_classified_low_sun": 0.0,
+   "fire_interim": 0.0,
+   "column_smoke": 0.0,
+   "detached_cloud": 0.0,
+   "veil": 0.0,
+   "smoke": 0.0,
+   "land": 9.55,
+   "water": 90.45
+  },
+  "low_conf_%": 0.0,
+  "teacher_agree_%": 90.56,
+  "scene_unlike_training": true
+ },
+ "10": {
+  "share_%": {
+   "not_classified_low_sun": 0.0,
+   "fire_interim": 0.0,
+   "column_smoke": 0.11,
+   "detached_cloud": 2.29,
+   "veil": 6.03,
+   "smoke": 4.71,
+   "land": 79.7,
+   "water": 7.16
+  },
+  "low_conf_%": 0.81,
+  "teacher_agree_%": 99.11,
+  "scene_unlike_training": false
+ }
+}

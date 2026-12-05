@@ -1,0 +1,32 @@
+{
+ "name": "fire_column",
+ "V2": {
+  "fire_ctx": 1,
+  "column_from_fire": 1,
+  "open_water": 0
+ },
+ "extra": [],
+ "cpl_even": 73.2,
+ "cpl_odd": 68.3,
+ "champ_even": 73.3,
+ "champ_odd": 67.1,
+ "even_per": {
+  "aerosol": 67.0,
+  "cloud": 56.0,
+  "clear": 96.6
+ },
+ "odd_per": {
+  "aerosol": 68.4,
+  "cloud": 44.6,
+  "clear": 91.8
+ },
+ "goes": {
+  "goes_smoke_found_by_master_%": 96.7,
+  "master_cloud_confirmed_by_goes_%": 84.2,
+  "goes_fire_found_by_master_%": 54.6,
+  "master_fire_near_goes_fire_%": 56.1,
+  "master_clear_but_goes_smoke_%": 0.3,
+  "master_clear_but_goes_cloudy_%": 5.8
+ },
+ "guard_fail": []
+}

@@ -1,0 +1,73 @@
+{
+ "cpl_even": 73.3,
+ "cpl_even_per": {
+  "aerosol": 67.1,
+  "cloud": 56.2,
+  "clear": 96.6
+ },
+ "cpl_odd": 67.1,
+ "cpl_odd_per": {
+  "aerosol": 68.7,
+  "cloud": 44.6,
+  "clear": 88.1
+ },
+ "goes": {
+  "goes_smoke_found_by_master_%": 96.7,
+  "master_cloud_confirmed_by_goes_%": 83.0,
+  "goes_fire_found_by_master_%": 54.6,
+  "master_fire_near_goes_fire_%": 56.1,
+  "master_clear_but_goes_smoke_%": 0.2,
+  "master_clear_but_goes_cloudy_%": 5.5
+ },
+ "clicks_opinion": "53/67 (not trained on)",
+ "share": {
+  "05": {
+   "column_smoke": 2.64,
+   "detached_cloud": 5.39,
+   "veil": 9.02,
+   "smoke": 40.82,
+   "land": 41.52,
+   "water": 0.0,
+   "fire": 0.61
+  },
+  "09": {
+   "column_smoke": 2.71,
+   "detached_cloud": 1.87,
+   "veil": 19.72,
+   "smoke": 31.49,
+   "land": 43.42,
+   "water": 0.0,
+   "fire": 0.78
+  },
+  "13": {
+   "column_smoke": 1.49,
+   "detached_cloud": 2.68,
+   "veil": 15.26,
+   "smoke": 48.56,
+   "land": 31.32,
+   "water": 0.0,
+   "fire": 0.68
+  },
+  "18": {
+   "column_smoke": 0.1,
+   "detached_cloud": 0.26,
+   "veil": 0.29,
+   "smoke": 79.54,
+   "land": 19.18,
+   "water": 0.0,
+   "fire": 0.63
+  }
+ },
+ "lowconf": {
+  "05": 1.23,
+  "09": 0.44,
+  "13": 0.62,
+  "18": 0.24
+ },
+ "teacher_agree": {
+  "05": 0.9977,
+  "09": 0.9936,
+  "13": 0.9941,
+  "18": 1.0
+ }
+}
