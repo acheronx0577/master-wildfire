@@ -528,3 +528,44 @@ Hades: "train by itself and improve, and you watch it".
   - **Column rule on 28 Aug tracks 05-10:** cumulus fields become column smoke, because the interim fire mask finds 10-23 hot pixels per track there. GOES sees no fire, but track 06 shows smoke in true colour, so they may be small real fires. Tying "fire-connected" to the fire mask changes 2.7 % of Sand Creek cloud tops; dropping only sun-heated ground changes 1.2 % and barely helps 28 Aug. Column vs detached is Hades's policy, and FIRE is frozen to v0.
   - Ocean / marine stratus (needs water and cloud physics for open sea).
   - Aged high smoke (no honest test flight).
+
+## Model v2 (2026-12-04/05; Hades: "merge and start steps 1 and 2")
+- **Merged:** PR #2 into the handoff branch, then PR #1 into main (merge commits 72cbed1, d4f4455). Hades's go.
+- **New fire referee: VIIRS 375 m** (`code/viirs_fire.py`). Source: NOAA enterprise I-band fire EDR, public buckets for S-NPP, NOAA-20 and NOAA-21. GOES-18 fire pixels are 2 km and miss small fires.
+  - Sand Creek: 95.7 % of MASTER interim fire pixels have a VIIRS fire within 1 km, and MASTER finds 97.9 % of VIIRS fires.
+  - 28 Aug: the GOES-only check had called most MASTER fire "unconfirmed". VIIRS confirms 95-100 % on 13 tracks. The false ones (tracks 04/05/11, most of 06) all come from one test: BT11 > 320 K with a 3.9 um excess > 10 K. That is bright sunlit ground reflecting sunlight at 3.9 um.
+- **Three changes** (`selflearn.V2`), each graded on Sand Creek with the instrument-loop guardrails (`code/v2_eval.py`, `out/v2/`):
+  1. `fire_ctx`: the warm-ground fire test must also stand out from its 15x15 surroundings at 3.9 um (> 15 K).
+  2. `column_from_fire`: the column rule's "fire-connected" means near a fire-mask pixel, not near any ground hotter than 320 K.
+  3. `open_water`: an open-sea branch in the teacher (r087 <= 0.03, r160 <= 0.015, r221 <= 0.015, NDWI >= 0.3, no cloud). The lake rule needs warmer land around the water, which open sea lacks.
+  - Also tried: **multi-flight training** (teacher labels from 28 Aug + 10 Sep added). **Rejected:** it failed guardrail GD (CPL clear -3.5 on Sand Creek steering passes; even 73.3 -> 72.1).
+
+| Sand Creek | CPL even / odd | even cloud / aerosol / clear | odd clear | GOES smoke found / clear-but-smoke / cloud confirmed | guardrails |
+|---|---|---|---|---|---|
+| v1 shipped (reproduced) | 73.3 / 67.1 | 56.2 / 67.1 / 96.6 | 88.1 | 96.7 / 0.2 / 83.0 | pass |
+| + fire | 73.3 / 67.1 | same | 88.1 | same | pass |
+| + column (= v2 with water) | 73.2 / **68.3** | 56.0 / 67.0 / 96.6 | **91.8** | 96.7 / 0.3 / 84.2 | pass |
+| + multi-flight | 72.1 / 66.5 | 56.0 / 67.3 / 93.1 | 85.8 | 97.2 / 0.2 / 82.5 | **GD fail** |
+
+- **VIIRS check of fire v2:** Sand Creek precision 95.7 -> 95.9 %, recall unchanged 97.9 %. 28 Aug precision 72.2 -> 95.2 %, recall unchanged 96.2 %.
+- **Dev flights with v2:**
+  - 10 Sep: the ocean becomes water (35 % of the flight, was 0); CPL clear 91.4 -> 99.2 %.
+  - 28 Aug: column smoke -27 %. Column smoke left on tracks 07-20 is mostly next to a VIIRS fire.
+- **Blind test**, once, flights never looked at before (`code/blind_test.sh`, `out/blind/`):
+
+| flight | model | CPL agree (balanced) | CPL smoke / cloud / clear | GOES smoke found | ACHA hit / false alarm | fire px VIIRS-confirmed | column px near a VIIRS fire |
+|---|---|---|---|---|---|---|---|
+| 26-684-00 20 Aug (smoke 85 %) | v1 | 47.3 (49.3) | 51.9 / 5.1 / 90.9 | 77.5 | 0 of 16 / 0 | 84.9 % | 15.2 % |
+| | **v2** | 46.4 (49.1) | 50.9 / 5.4 / 90.9 | 77.2 | 0 of 16 / 0 | **87.9 %** | 23.0 % |
+| 26-687-00 26 Aug (cloud 91 %) | v1 | 71.0 (65.2) | 26.8 / 75.0 / 93.8 | (none) | 92.3 / 5.6 | 63.4 % | 25.7 % |
+| | **v2** | 71.1 (64.7) | 25.2 / 75.3 / 93.8 | (none) | 92.3 / 5.6 | **85.8 %** | 29.2 % |
+
+- **Reading:**
+  - v2 ties v1 on smoke and cloud, and is clearly better on fire (fewer false fires, same real fires found).
+  - The cloudy blind flight scores 71 % with the lidar and 92 % against GOES cloud height: the cloud physics carries.
+  - The smoky blind flight finds 77 % of GOES smoke. Its few high clouds are missed (ACHA 0 of 16; CPL cloud 5 %). 27 % of it is unclassified because the sun was too low.
+- **Shipped:** v2 (`out/selflearn/model.pkl`; v1 kept as `model_v1_2026-12-04.pkl`; maps `out/final_v1_2026-12-04`, `out/geotiff_v1_2026-12-04`). Sand Creek maps and GeoTIFFs regenerated.
+- **Open for Hades:**
+  - **Column rule is per connected cloud body:** a whole cloud deck becomes column smoke if any edge is within 200 px of a fire. Only 23-29 % of blind-flight column smoke lies within the radius of a VIIRS fire. This is Hades's policy; the referees cannot judge column vs detached cloud.
+  - High cloud on 20 Aug.
+  - Aged high smoke (8 Sep only).
