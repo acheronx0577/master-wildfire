@@ -6,13 +6,26 @@ The working tree lives at `/workspace/master-fire/` on the project machine. This
 
 Checkpoint 1 (`cp1-gpu-inference`) is **Phase 1 setup + frozen GPU inference on all 19 tracks of 26-681-00 + result figures**. Checkpoint 2 (`cp2-layers4-v0`) adds the **provisional v0 four-layer map** (LAND, FIRE, SMOKE, CLOUD), the cluster-to-class table, overview figures, and a simple HTML viewer with on/off toggles. Checkpoint 3 (`checkpoints/v5_2026-12-03/`) adds the **v4 SIT-FUSE head + v5 v0-plume blend**, a portable CPU/GPU/auto runner (small MLP weights and ONNX, not the frozen SIT-FUSE encoder), build/eval scripts, metrics, and comparison figures. Later work and anything under `phase3/` stay out of this repo until they are frozen. The public website (`wildfire-showcase`) is a separate project and is never copied here.
 
-See `STATUS.md` for the current summary and `RESULTS.md` for the technical log.
+For the current model, see the next section. `STATUS.md` and `RESULTS.md` cover the early checkpoints.
+
+## Current state (5 December 2026): start here
+
+The current work is the rebuild in [`rebuild/2026-12-03/`](rebuild/2026-12-03/README.md): **model v2 with the per-pixel column rule**. It replaces the SIT-FUSE-based layers below for smoke and cloud.
+
+- **What it is:** a physics-taught gradient-boosting classifier on 65 MASTER features that maps fire, column smoke, detached cloud, thin cloud, smoke, land and water. No hand labels in training.
+- **How it was graded:** independent public instruments, not clicks: CPL lidar (odd passes kept hidden), GOES-18 smoke, cloud, fire and cloud-top height, and VIIRS 375 m fire.
+- **Headline:** 68.3 % lidar agreement on hidden Sand Creek passes (was 61.4 %). Beats SIT-FUSE overall (64.4 vs 62.6 %) and balanced (67.1 vs 54.1 %); SIT-FUSE is better on thin cloud.
+- **Strong:** smoke plumes over active fire, fire, clear ground and water, thick and high cloud.
+- **Weak:** thin cloud (45–52 % on the lidar), old high smoke with no fire, high cloud on smoky days.
+- **Decision log:** [`rebuild/2026-12-03/FINDINGS.md`](rebuild/2026-12-03/FINDINGS.md). Shipped model: `rebuild/2026-12-03/model/model.pkl`.
+
+Everything below this section describes the earlier checkpoints (2–3 December) and is kept as history. `STATUS.md` and `RESULTS.md` describe those checkpoints too, not the current model.
 
 ## 3 December 2026 handoff (v0–v9c review package)
 
 A self-contained package of later work — what we did, what failed, the challenges, and every source cited on disk — is in [`handoff/2026-12-03/`](handoff/2026-12-03/MASTER_PROJECT_SUMMARY.md). Start at [`handoff/README.md`](handoff/README.md).
 
-That package is the entry point for a new reader continuing the smoke/cloud work. It does not replace the earlier checkpoints in this repo, and it does not include L1B granules, class rasters, or model weights. Flight **26-691-00** is still off limits.
+That package is the entry point for a new reader continuing the smoke/cloud work. It does not replace the earlier checkpoints in this repo, and it does not include L1B granules, class rasters, or model weights. (At the time, flight **26-691-00** was still off limits; see below.)
 
 
 ## What works, and what does not
@@ -30,9 +43,9 @@ That package is the entry point for a new reader continuing the smoke/cloud work
 | CPU env | `env/pixi.toml` + `env/pixi.lock` | sha256 `664f501d7c69ac91b9593b5b8fbcf4c36e8152018ff3e2d82cc82bf82aaae613` (lock), `4eab489dbb6d9f1812edf1e1ab375c4b4702a0f02bdeca198610d762218b70a7` (toml) |
 | GPU env | `env-gpu/pixi.toml` + `env-gpu/pixi.lock` | Used on the Vast.ai run (PyTorch 2.13, CUDA 12.9). Fresh solve; not frozen to the CPU lock. |
 
-## Never use the Sept 8 flight (26-691-00)
+## The Sept 8 flight (26-691-00): used once, as a frozen test
 
-Flight **26-691-00** (8 September 2026, archive `MASTERL1BV01_20260908.tgz`) is the locked test set. Do **not** download, open, or ingest it. Ingest scripts refuse granules whose flight number is `26-691-00` (or filename `*2669100*`) unless `--split locked` is passed after the method is frozen. All work so far uses only **26-681-00** (11 August 2026).
+Flight **26-691-00** (8 September 2026, archive `MASTERL1BV01_20260908.tgz`) was the locked test set. On 4 December 2026, with Hades's go, the frozen model was run on it **once**; nothing was trained or tuned on it, and the result is in `rebuild/2026-12-03/results/f691/`. Never train or tune on it. The early ingest scripts still refuse granules whose flight number is `26-691-00` (or filename `*2669100*`) unless `--split locked` is passed; the rebuild code needs `HADES_GO_691` to open it.
 
 ## Rebuild the environment
 

@@ -1,3 +1,5 @@
+> **Historical (2 Dec 2026).** The current model and its results are in [`rebuild/2026-12-03/README.md`](rebuild/2026-12-03/README.md).
+
 # MASTER Wildfire Project: Where We Are (Dec 2, 2026, 10:05 PM PT)
 
 ## Goal

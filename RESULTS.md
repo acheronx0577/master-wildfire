@@ -1,3 +1,5 @@
+> **Historical (2 Dec 2026).** Technical log of the early SIT-FUSE checkpoints. The current model is in [`rebuild/2026-12-03/`](rebuild/2026-12-03/README.md).
+
 # MASTER fire/smoke prototype — Phase 1 + Phase 2.1 (CPU), run 2026-12-02 PST
 
 Workspace: `/workspace/master-fire/`. Env: `env/pixi.toml` + `env/pixi.lock` (sha256 in `logs/sha256_env.txt`); the

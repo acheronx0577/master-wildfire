@@ -1,87 +1,92 @@
-# Checkpoint: self-learning smoke / cloud / veil model, 3 December 2026
+# Smoke / cloud / fire model for MASTER, graded by instruments (model v2, 5 December 2026)
 
-Flight **26-681-00** (Sand Creek, MT) only. Flight 26-691-00 was never downloaded or touched.
+This folder is the **current** work. It started as a rebuild on 3 December 2026 and is now **model v2 with the per-pixel column rule**.
+Training flight: **26-681-00** (Sand Creek, MT, 11 August 2026, 19 tracks). Other flights were used only to test the frozen model.
 
-**FIRE is an INTERIM physics hot-pixel mask, not the official v0 product** (Hades, 3 Dec 2026). The v0 rasters can't be used because their grid's georeference is lost. Swap it for v0 when the GeoTIFFs turn up.
+The full decision log, with every number, is [`FINDINGS.md`](FINDINGS.md). Decisions marked "Hades" are the project lead's.
 
-## What this is
-A per-pixel model that learns mainly from **physics**, plus Hades's clicks for faint haze that physics cannot label (option A, 4 Dec 2026):
-1. **Teacher.** Physics tests label only pixels where independent tests agree. Edges and ambiguous pixels stay unlabelled, about 30–70 % per track.
-   - TOP (cold top): BT 11.2 µm < 278 K and 1.93 µm reflectance > 0.02.
-   - VEIL (thin cloud): BT11−BT12 > 1.8 K, 1.93 µm > 0.018, 280–290 K.
-   - SMOKE, thick: 0.65/2.16 µm > 1.6 and blue/red < 1.25.
-   - SMOKE, thin: blue excess over a per-track clear-land baseline (dark-target idea) > 0.045, with view-angle correction.
-   - LAND: 0.65/2.16 µm < 1.35, blue/red > 1.3, blue excess < 0.02.
-   - WATER: the handoff v3 lake rule (dark NIR/SWIR, NDWI ≥ 0, ≥ 14 K cooler than local land, ≥ 30 px). It finds one lake, at 45.54 N 113.62 W.
-   - Near plumes: no physics LAND within 30 px of physics smoke or top. There, the model and Hades's clicks decide.
-   - Hades's clicks: a 3×3 patch around each click, at weight 100 per pixel. They are local only, never in git.
-2. **Student.** Gradient boosting on 68 features per pixel: 50 bands as reflectance or brightness temperature, ratios, blue excess, and 5×5 / 15×15 texture.
-3. **Physics gate.** The model may only call TOP or VEIL where the pixel is cold or shows a water signal. WATER is allowed only within 3 px of a physics-confirmed water body. Veil specks under 25 px are removed. Smoke more than 100 px from any physics plume, and with no smoke signal of its own, falls back to its second-best class (the plume guard).
-4. **Hades's rule.** A cold top with any part within 200 px (about 6.6 km) of a hot pixel becomes COLUMN SMOKE. Other cold tops become DETACHED CLOUD. The radius was 15 px until 4 Dec 2026.
-5. **Interim FIRE** (`fire_mask`, modelled on MODIS): BT3.9 > 360 K, or BT11 > 320 K with BT3.9 − BT11 > 10 K (added 4 Dec 2026: hot ground without a 3.9 µm excess is not fire), or a contextual hot pixel (BT3.9 > 330 K, BT3.9 − BT11 > 25 K, BT11 > 285 K, more than 15 K above its 15×15 median). Fire overrides every other class.
+## What the model does
+It labels every MASTER pixel as **fire, column smoke, detached cloud, thin cloud (veil), smoke, land or water**.
+Pixels lit by a sun lower than anything in training (solar zenith > 75°) are left **not classified**.
 
-Self-training (learning from its own guesses) was tested and rejected: it drifted thin smoke into land. This model is round 0.
+1. **Physics teacher.** Physics tests label only pixels where independent tests agree; edges and unclear pixels stay unlabelled.
+   - Cold top: BT 11.2 µm < 278 K and 1.93 µm reflectance > 0.02.
+   - Thin cloud: BT11 − BT12 > 1.8 K, 1.93 µm > 0.018, 280–290 K; **or** thin cloud over smoke: 1.88 µm > 0.022 and 5.26 µm at least 0.17 K colder than the track's own clear sky (tuned on the lidar's steering passes).
+   - Smoke: thick (0.65/2.16 µm > 1.6, blue/red < 1.25) or thin (blue excess over a per-track clear-land baseline > 0.045).
+   - Land: 0.65/2.16 µm < 1.35, blue/red > 1.3, blue excess < 0.02. No physics land within 30 px of smoke or cold top.
+   - Water: a lake rule (dark NIR/SWIR, ≥ 14 K cooler than land around it) plus an open-sea rule (v2).
+   - Hand clicks are **not** used for training (Hades, 4 Dec: one reviewer's opinion).
+2. **Classifier.** Gradient boosting (scikit-learn `HistGradientBoostingClassifier`) on **65 features** per pixel: the 50 bands as reflectance or brightness temperature, plus ratios, blue excess and 5×5 / 15×15 texture. Trained on 15 tracks; **tracks 05, 09, 13 and 18 are held out**.
+3. **Physics gate.** Cold top and thin cloud only where the pixel is cold or carries a water signal; water only where it is dark in NIR/SWIR. Thin-cloud specks under 25 px are removed. Smoke more than 100 px from any physics plume, with no smoke signal of its own, takes its second-best class.
+4. **Column rule (Hades).** A cold-top pixel within **200 px (~6.6 km) of the fire mask** is column smoke; every other cold-top pixel is detached cloud. Since 5 Dec this is decided **per pixel**, not per connected cloud body (`selflearn.V2["column_per_pixel"]`).
+5. **Fire** is an **interim** physics hot-pixel mask (MODIS-style 3.9 / 11 µm tests; v2: a warm-ground fire must also stand out from its 15×15 surroundings). It overrides every other class. It is not the official v0 fire product.
 
-## Decisions it encodes (Hades, 3 Dec 2026)
-- The fire-connected column, turret tops included, is smoke.
-- The track 09 outlines of the column, detached puffs and veil are accepted.
-- Thin haze over land is smoke.
-- Track 18's dark bluish area is thin smoke, accepted after the repeat-pass test (`figures/repeat_pass_test.png`).
-- The 8 CLOUD clicks on the column are relabelled SMOKE in labels v2. The labels are not in git (see below).
+## How it is graded
+No hand labels. Every change was kept only if it improved the lidar on the steering passes and broke no satellite guardrail.
 
-## Results
-Held-out tracks 05, 09, 13 and 18 were never trained on. Share of each track (%):
-
-| track | fire (interim) | column smoke | detached cloud | veil | smoke | land |
-|---|---|---|---|---|---|---|
-| 05 | 0.6 | 2.9 | 5.7 | 2.4 | 46.1 | 42.4 |
-| 09 | 0.8 | 2.8 | 3.0 | 3.5 | 46.3 | 43.6 |
-| 13 | 0.7 | 1.5 | 3.0 | 3.9 | 60.0 | 30.9 |
-| 18 | 0.6 | 0.1 | 0.3 | 0.1 | 79.5 | 19.3 |
-
-Water is about 100 px per track on tracks 02–08 (under 0.01 %).
-
-All 19 tracks are in `results/flight_summary.json`. Low-confidence pixels are 0.5–3.1 % per track.
-
-Key negative result: even with perfect naming, SIT-FUSE clusters cannot draw the cloud edges. The best possible IoU against the 11 µm cold mask is 0.36 for parent clusters and 0.55 for fine clusters (`results/sitfuse_cluster_oracle_t09.json`).
-
-## Outputs
-- `out/final/tNN_classes.npz`: raw swath grid.
-- `out/geotiff/tNN_classes.tif` and `tNN_conf.tif`: EPSG:4326, about 33 m, nearest neighbour, made by `code/write_geotiff.py`.
-- `out/clicktool/index.html`: a blind click labeller on the swath grid (`code/make_click_tool.py`). Score with `code/score_clicks.py <export.json>`.
-
-## Check against Hades's clicks (4 Dec 2026)
-67 clicks, all on track 01, an in-sample track. They are now **training data**, so agreeing with them (98.5 %) proves nothing.
-
-The honest check is a line split: train on the clicks above line 950, test on the 40 below.
-
-| class | before clicks | after |
+| Referee | Public source | Use |
 |---|---|---|
-| THIN_SMOKE | 9/15 | 12/15 |
-| SMOKE | 11/13 | 12/13 |
-| COLUMN_SMOKE | 11/12 | 11/12 |
+| CPL lidar (ER-2, same flight) | NASA CPL quicklooks | Even passes steer; **odd passes are a hidden test** |
+| GOES-18 ADP / ACM / FDC | NOAA, AWS open data | Guardrails: smoke kept, no smoke called clear, cloud confirmed |
+| GOES-18 ACHA cloud-top height | NOAA, AWS open data | Never used for tuning |
+| VIIRS 375 m active fire (S-NPP, NOAA-20, NOAA-21) | NOAA, AWS open data | Fire check (v2) |
 
-A real score needs clicks on held-out tracks 05/09/13/18.
+## Results (model v2, per-pixel column rule)
+**Sand Creek, lidar agreement:** steering passes 73.2 %, **hidden passes 68.3 %** (the click-tuned model it replaced: 61.4 %).
+Hidden passes by lidar class: clear 91.8 %, smoke 68.4 %, thin cloud 44.6 %.
 
-## Known gaps
-- Faint haze: improved by the clicks (option A), but checked only within track 01. Track 13 picked up some new smoke speckle on bright ground at its top left, which is unverified.
-- **The column radius margin is thin.** The track 01 column top is 188 px from the fire; the nearest accepted detached puff on track 09 is 236 px. Track 04's downwind blobs that became column are unverified.
-- No held-out click score yet. It needs clicks on tracks 05, 09, 13 and 18, and on the LAND, CLOUD and VEIL classes.
-- The lake on track 09 is missed. VEIL is the weakest class.
-- The interim FIRE mask flags large warm areas on track 01 (2 %), probably hot burn scar. Not yet checked.
-- B31 (3.9 µm) is clipped at 299.92 K on 24 % of track 09.
+| Check | Score |
+|---|---|
+| GOES smoke the model also calls smoke (Sand Creek) | 96.7 % |
+| Model clear where GOES flags smoke | 0.3 % |
+| ACHA high cloud called cloud (Sand Creek) | 27 → 51 % with the thin-cloud rule, no false alarms |
+| Against SIT-FUSE, same hidden lidar columns (clusters named by the lidar) | overall 64.4 vs 62.6 %, balanced 67.1 vs 54.1 %; SIT-FUSE better on thin cloud (57 vs 45 %) |
+
+**Other flights, frozen model** (nothing tuned on 20 Aug, 26 Aug or 8 Sep):
+
+| Flight | Scene | Result |
+|---|---|---|
+| 26-684-00, 20 Aug (blind) | smoky | lidar 46 %; GOES smoke found 77 %; high cloud missed |
+| 26-687-00, 26 Aug (blind) | cloudy | lidar 71 %; ACHA high cloud 92 %; 86 % of MASTER fire has a VIIRS fire within 1 km |
+| 26-688-00, 28 Aug | active fire | GOES smoke found 80 %; fire precision vs VIIRS 72 → 95 % (v2) |
+| 26-692-00, 10 Sep | no smoke, ocean | clear 99 % with v2; ocean is water |
+| 26-691-00, 8 Sep (one-time test, Hades's go) | old smoke at 11–12 km, no fire | lidar 21 %: high smoke called clear |
+
+Held-out Sand Creek tracks, share of each track (%):
+
+| track | fire (interim) | column smoke | detached cloud | thin cloud | smoke | land |
+|---|---|---|---|---|---|---|
+| 05 | 0.6 | 2.2 | 6.1 | 8.8 | 40.3 | 42.1 |
+| 09 | 0.8 | 1.6 | 3.1 | 19.7 | 31.1 | 43.8 |
+| 13 | 0.7 | 1.2 | 2.9 | 15.3 | 47.9 | 32.0 |
+| 18 | 0.6 | 0.2 | 0.2 | 0.3 | 78.9 | 19.9 |
+
+All 19 tracks: `results/flight_summary.json`. Low-confidence pixels: 0.3–3.5 % per track.
+
+## Known limits
+- **Thin cloud** is the real gap (45–52 % on the lidar). Knob tuning has stalled; it needs new information.
+- **Old high smoke with no fire** (8 Sep) is mostly called clear. The model is built for smoke plumes over an active fire.
+- **High cloud on smoky days** (20 Aug) is often missed.
+- **Column vs detached cloud is a rule, not a measurement.** Column tops that drift more than 200 px downwind are cut, and their tails become detached cloud (`figures/v2/column_pp_compare.png`).
+- Many lidar "misses" are layers too faint for any imager: leaving out top layers weaker than 0.003 sr⁻¹ km⁻¹ at 1064 nm lifts agreement from 65 to 74 %.
+- Fire is interim. B31 (3.9 µm) saturates at 299.92 K on part of track 09.
+
+## Files
+- `code/`: everything. Main pieces: `selflearn.py` (teacher, classifier, rules), `predict_all.py`, `write_geotiff.py`, `instrument_loop.py` and `v2_eval.py` (grading on Sand Creek), `run_flight.py` + `referee_flight.py` + `viirs_fire.py` (other flights), `column_pp_apply.py`, `build_record.py`.
+- `model/model.pkl`: the shipped v2 classifier.
+- `results/`: scores and summaries (`v2/`, `blind/`, `colpp/`, `f691*/`, `v2f0828/`, `v2f0910/`, `goes_score.json`, `cpl_score.json`, `sitfuse_vs_model.json`, …).
+- `figures/`: contact sheets and comparison pictures (`v2/` for the newest).
+- Not in git: L1B granules, class maps and GeoTIFFs (`out/final/`, `out/geotiff/`; index in `results/geotiff_index.json`), hand clicks.
 
 ## Reproduce
-Inputs are public, and their hashes are in `repo/manifests/`:
-- L1B `asapdata.arc.nasa.gov/share/INSPYRE/MASTERL1BV01_20260811.tgz`, all 19 SHA-256 values verified.
-- SIT-FUSE `nlahaye/SIT_FUSE@e961d28` and HF `njlahaye/FIREX_AQ_2019_Fire_Smoke@da6b863`, used only for the cluster test.
+Inputs are public; L1B hashes are in `../../manifests/`.
 
 ```
 python -m venv venv && venv\Scripts\pip install -r requirements.lock.txt
-venv\Scripts\python -I code\selflearn.py        # trains on 15 tracks (~2 min CPU), writes out/selflearn/
-venv\Scripts\python -I code\predict_all.py      # maps all 19 tracks to out/final/
-venv\Scripts\python -I code\write_geotiff.py     # out/geotiff/
-venv\Scripts\python -I code\make_click_tool.py   # out/clicktool/index.html (serve the folder, e.g. python -m http.server)
-venv\Scripts\python -I code\score_clicks.py labels\<clicks>.json
+venv\Scripts\python -I code\selflearn.py        # train on 15 Sand Creek tracks (CPU, minutes) -> out/selflearn/model.pkl
+venv\Scripts\python -I code\predict_all.py      # all 19 tracks -> out/final/
+venv\Scripts\python -I code\write_geotiff.py    # -> out/geotiff/ (EPSG:4326, ~33 m)
+venv\Scripts\python -I code\v2_eval.py column_pp  # grade on Sand Creek: lidar + GOES guardrails -> out/v2/column_pp/
+venv\Scripts\python -I code\run_flight.py "l1b_0828/MASTERL1B_*.hdf" out\f0828 "28 Aug"   # frozen model on another flight
 ```
-`SHA256SUMS` covers the local checkpoint, including the class maps, which are not in git.
+Set `selflearn.V2["column_per_pixel"] = 0` to reproduce the per-body v2 maps; all `V2` switches at 0 give model v1.
