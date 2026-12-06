@@ -22,7 +22,7 @@ The shipped model is **model v2** with the **per-pixel column rule** (5 December
 
 ## Problem
 
-During a pyrocumulus event, MASTER sees a bright white column above the fire, detached cumulus, thin veil aloft, and smoke at multiple heights — often in the same swath line. For analysis and mapping you need consistent classes at **native swath resolution** (~33 m geolocation in exported GeoTIFFs), not only a binary smoke mask.
+During a pyrocumulus event, MASTER sees a bright white column above the fire, detached cumulus, thin veil aloft, and smoke at multiple heights, often in the same swath line. For analysis and mapping you need consistent classes at **native swath resolution** (~33 m geolocation in exported GeoTIFFs), not only a binary smoke mask.
 
 **Labeling convention (project policy):**
 
@@ -65,7 +65,7 @@ flowchart LR
 Independent threshold tests label pixels only where they agree; edges and ambiguous pixels stay unlabelled. Hand clicks are **not** used for training (`W_CLICK = 0` in shipped defaults). Examples:
 
 - **Cold top** (candidate cloud column / detached): BT 11.2 µm **< 278 K** and 1.93 µm reflectance **> 0.02**.
-- **Thin cloud veil:** BT11−BT12 **> 1.8 K**, 1.93 µm **> 0.018**, 280–290 K; plus thin cloud over smoke using 1.88 µm and 5.26 µm depression (`TEACH.veil2_r188 > 0.022` in the instrument-loop champion).
+- **Thin cloud veil:** BT11−BT12 **> 1.8 K**, 1.93 µm **> 0.018**, 280-290 K; plus thin cloud over smoke using 1.88 µm and 5.26 µm depression (`TEACH.veil2_r188 > 0.022` in the instrument-loop champion).
 - **Smoke:** thick ratio tests or **thin smoke** via per-track blue excess **> 0.045** above clear land.
 - **Land / water:** spectral land tests; lake and open-sea branches in v2.
 
@@ -92,11 +92,11 @@ From `results/v2/column_pp/metrics.json` (also `results/v2/column_pp/summary.jso
 |---|---:|
 | CPL agreement, even passes (steering) | **73.2 %** |
 | CPL agreement, odd passes (hidden) | **68.3 %** |
-| CPL odd — clear | **91.8 %** |
-| CPL odd — aerosol (smoke) | **68.4 %** |
-| CPL odd — cloud (thin cloud target) | **44.6 %** |
+| CPL odd, clear | **91.8 %** |
+| CPL odd, aerosol (smoke) | **68.4 %** |
+| CPL odd, cloud (thin cloud target) | **44.6 %** |
 | GOES smoke pixels with ≥25 % MASTER smoke | **96.7 %** |
-| MASTER ≥90 % clear where GOES flags smoke | **0.3 %** |
+| GOES smoke among ABI pixels MASTER calls ≥90 % clear | **0.3 %** |
 | GOES-18 ACHA high cloud (≥5 km) called cloud (`results/acha_compare.json`, shipped row) | **32 / 63 (50.8 %)**; **0** false alarms on no-cloud pixels |
 | vs SIT-FUSE, same odd CPL columns (`results/sitfuse_vs_model.json`) | overall **64.4 %** vs **62.6 %**; balanced **67.1 %** vs **54.1 %**; SIT-FUSE higher on thin cloud (**57.0 %** vs **44.6 %**) |
 
@@ -111,7 +111,7 @@ Held-out track class shares (%) from the same metrics file:
 | 13 | 0.68 | 1.24 | 2.91 | 15.27 | 47.91 | 31.99 |
 | 18 | 0.63 | 0.17 | 0.20 | 0.27 | 78.87 | 19.86 |
 
-Low-confidence pixels (< 0.6): **0.30–0.84 %** on those tracks (`results/v2/column_pp/metrics.json`, `lowconf`). All 19 tracks: `results/flight_summary.json`.
+Low-confidence pixels (< 0.6): **0.30-0.84 %** on those tracks (`results/v2/column_pp/metrics.json`, `lowconf`). All 19 tracks: `results/flight_summary.json`.
 
 ### Frozen model on other flights (not tuned on these scenes)
 
@@ -120,9 +120,9 @@ Low-confidence pixels (< 0.6): **0.30–0.84 %** on those tracks (`results/v2/co
 | **26-684-00**, 20 Aug | smoke **84.9 %** aerosol (`results/blind/f0820_v2/referees.json`) | **33.1 %** balanced **29.9 %**; classified columns **46.4 %** | GOES smoke found **77.2 %**; ACHA high-cloud hit **0 / 16** |
 | **26-687-00**, 26 Aug | cloud **91.2 %** (`results/blind/f0826_v2/referees.json`) | **71.1 %** balanced **64.8 %**; CPL cloud class **75.3 %** | GOES detached cloud confirmed **91.6 %**; ACHA high-cloud hit **92.3 %** |
 | **26-688-00**, 28 Aug | fire / smoke plumes (`results/v2f0828/referees.json`) | **30.0 %** all columns (diffuse aerosol aloft) | GOES smoke found **80.3 %**; ACHA high-cloud hit **93.5 %** |
-| **26-692-00**, 10 Sep | smoke-free, ocean (`results/v2f0910/referees.json`) | **36.4 %** all; CPL **clear 99.2 %** | GOES cloud confirmed **89.6 %**; open ocean **water** on tracks 06–09 (e.g. track **09**: **90.45 %** water, `results/v2f0910/summary.json`) |
+| **26-692-00**, 10 Sep | smoke-free, ocean (`results/v2f0910/referees.json`) | **36.4 %** all; CPL **clear 99.2 %** | GOES cloud confirmed **89.6 %**; open ocean **water** on tracks 06-09 (e.g. track **09**: **90.45 %** water, `results/v2f0910/summary.json`) |
 
-**Known limits** (see [`FINDINGS.md`](FINDINGS.md)): thin cloud over smoke (~**45–52 %** on hidden CPL cloud columns); high cloud on smoky 20 Aug; aged high smoke without active fire (8 Sep one-time test **20.6 %** CPL overall in `FINDINGS.md`); column tails **> 200 px** downwind become detached cloud (`figures/v2/column_pp_compare.png`).
+**Known limits** (see [`FINDINGS.md`](FINDINGS.md)): thin cloud over smoke (**44.6 %** on hidden CPL cloud columns, `results/v2/column_pp/metrics.json`); high cloud on smoky 20 Aug; aged high smoke without active fire (8 Sep one-time test **20.6 %** CPL overall in `FINDINGS.md`); column tails **> 200 px** downwind become detached cloud (`figures/v2/column_pp_compare.png`).
 
 ## Figures
 
@@ -171,7 +171,7 @@ Versions are pinned in `requirements.lock.txt` (excerpt).
 | Optional comparison encode | PyTorch **2.15.0+cpu** (SIT-FUSE path only) |
 | Grading | CPL quicklook decode, GOES-18 on `noaa-goes18`, VIIRS on NOAA open buckets |
 
-Training and inference for the shipped model run on **CPU** in minutes (`FINDINGS.md`, `results/stability.json` — held-out map agreement **99.0–99.3 %** across three random seeds).
+Training and inference for the shipped model run on **CPU** in minutes (`FINDINGS.md`, `results/stability.json`: held-out map agreement **98.91-99.25 %** across three random seeds).
 
 ## Quick start
 
@@ -236,7 +236,7 @@ Outputs: `results/blind/f0820_v2/`, `results/blind/f0826_v2/`, etc.
 </details>
 
 ## Run the app
-Local web UI — Oreana / Codegrid styling via FastAPI + static frontend (wraps `code/run_flight.py`; CPU-only):
+Local web UI: Oreana / Codegrid styling via FastAPI + static frontend (wraps `code/run_flight.py`; CPU-only):
 
 ```
 pip install -r requirements.txt
